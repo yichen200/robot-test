@@ -42,11 +42,9 @@
 #studio #pBottom #pSave{flex:1;background:#005a42;color:white;border-radius:24px;font-size:14px}
 #studio.hand.preview #shelf,#studio.hand.preview #pRail,#studio.hand.preview #pPick{display:none}
 #studio.hand.preview #pPreview{background:#d7e6d3}
-@media(max-height:595px){#studio.hand #pocket{grid-template-columns:1fr 152px;grid-template-rows:auto 1fr auto auto}#world{grid-column:1;grid-row:2/4}#shelf{grid-column:2;grid-row:1/4;overflow:auto}#cards{display:grid;grid-template-columns:1fr 1fr;padding:5px;gap:4px}#studio #cards button{width:68px;font-size:10px}#groups{display:none}#pBottom{grid-column:1/-1}#studio.hand.preview #pocket{grid-template-columns:1fr 0}#pStatus{display:none}}
 #studio.hand #pocket{grid-template-columns:minmax(0,1fr);width:100%;min-width:0}
 #studio.hand #pocket>*{min-width:0}
 #studio.hand #pSize{display:block;font:12px system-ui;letter-spacing:0}
-@media(max-height:595px){#studio.hand #pocket{grid-template-columns:minmax(0,1fr) 152px}}
 @media(max-width:365px){#studio #pBottom button{padding:8px 10px}#studio #pBottom #pSave{font-size:13px}#studio .pHead strong{font-size:17px}#studio #pSize{font-size:11px}}
 /* Compact mobile drafting workspace */
 #studio.hand,#pocket,#shelf,#pBottom,.pHead{background:#f8faf9;color:#18352f}
@@ -84,4 +82,63 @@
 #studio.hand #pocket #pSave{color:white;background:#005642;border-color:#005642}
 #studio.hand.preview #pocket #pPreview{background:#daf1e6}
 @media(max-width:355px){#studio.hand #pocket #world button{min-width:32px;padding:4px 6px}#studio.hand #pView{left:5px}#studio.hand #pRail{right:5px}#studio.hand .pHead{padding:7px 6px;gap:4px}#studio.hand #pocket #pBottom button{padding:6px 9px}}
-@media(max-height:595px){#studio.hand #pocket #cards button{width:68px}#cards{padding:4px;gap:4px}#studio.hand #pocket #world #pPick{bottom:3px}}
+#studio.hand #pocket{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);box-sizing:border-box}
+#studio.hand #world{overflow:hidden}
+#studio.hand #pocket #world button{min-height:42px;min-width:40px;padding:5px 8px}
+#studio.hand #pocket #cards button{touch-action:pan-x}
+#studio.hand #pStatus{padding:5px;max-height:45px;overflow:auto}
+#studio.hand #pocket #pClose{width:42px}
+#studio.hand #pocket #world #pPick{bottom:5px}
+#studio.hand #pocket #world #pNight{display:none}
+#studio.hand #pocket #world #pZoom{min-width:45px}
+#studio.hand #pocket #cards button{width:clamp(70px,21vw,104px)}
+#cards{padding:6px;gap:5px}
+#cards canvas{height:47px}
+#shelf{padding:0}
+#studio.hand #pBottom{padding:6px 8px max(6px,env(safe-area-inset-bottom))}
+@media(max-height:759px){
+ #studio.hand #groups{display:none}
+ #studio.hand .pHead{padding:4px 6px;gap:5px}
+ #studio.hand #cards canvas{height:36px}
+ #studio.hand #pocket #cards button{padding:2px 4px 4px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #studio.hand #pocket{grid-template-columns:minmax(0,1fr) clamp(178px,29vw,246px);grid-template-rows:46px minmax(0,1fr) auto auto;padding-bottom:env(safe-area-inset-bottom)}
+ #studio.hand #world{grid-column:1;grid-row:1/5}
+ #studio.hand .pHead,#studio.hand #shelf,#studio.hand #pBottom,#studio.hand #pStatus{grid-column:2;min-width:0}
+ #studio.hand .pHead{grid-row:1;justify-content:space-between;padding:2px 6px}
+ #studio.hand .pHead div{display:none}
+ #studio.hand #shelf{grid-row:2;overflow-y:auto;min-height:0}
+ #studio.hand #cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;height:100%;min-height:118px;box-sizing:border-box}
+ #studio.hand #pocket #cards button{width:100%;font-size:11px;touch-action:pan-y;padding:1px}
+ #studio.hand #cards canvas{height:clamp(33px,12dvh,56px)}
+ #studio.hand #pStatus{grid-row:3;display:block;font-size:11px;max-height:37px;padding:3px;line-height:1.25}
+ #studio.hand #pBottom{grid-row:4;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:4px}
+ #studio.hand #pocket #pBottom button{min-height:38px;padding:4px}
+ #studio.hand #pSave{grid-column:1/-1;grid-row:2}
+ #studio.hand #pView,#studio.hand #pRail{flex-direction:column;top:7px;gap:0}
+ #studio.hand #pView{left:6px}
+ #studio.hand #pRail{right:6px}
+ #studio.hand #pocket #world button+button{border-left:0;border-top:1px solid #52636d}
+ #studio.hand #pocket #world #pPick{left:auto;right:6px;transform:none;flex-direction:column;gap:2px;padding:5px;max-width:76px}
+ #studio.hand #pPick strong{max-width:64px;font-size:11px}
+ #studio.hand #pPick span{display:none}
+ #studio.hand #pPick em{border:0;padding:0}
+ #studio.hand.preview #pStatus{grid-row:2/4;max-height:none;padding:12px}
+ #studio.hand.sheet .studioBody{top:0;bottom:0;left:auto;width:min(380px,84vw);max-height:100%;border-radius:0}
+}
+#studio.hand #pocket #world #pNight{display:flex}
+@media(max-width:380px){
+ #studio.hand #pocket #world #pNight{display:none}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #studio.hand #pocket #world #pNight{display:flex}
+ #studio.hand #pocket #pBottom button{min-height:40px}
+ #studio.hand #pocket #pPick{min-width:55px}
+}
+@media(orientation:landscape) and (max-height:300px){
+ #studio.hand #pocket #world #pNight{display:none}
+ #studio.hand #pocket #pBottom button{min-height:37px}
+ #studio.hand #cards{min-height:106px}
+ #studio.hand #cards canvas{height:29px}
+}

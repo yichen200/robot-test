@@ -1,10 +1,10 @@
-# RobotLab 9.2 | Mobile layout studio
+# RobotLab 9.3 | Mobile layout studio
 
 The computer runs the WebGL 2 simulation. A single approved phone sends text commands and receives status and simulated front-camera stills. This does not operate physical hardware, record real cameras, send SMS, or stream live video to the phone. Keep both browsers awake and the simulation tab in the foreground. Opening the HTML file directly works only for solo simulation.
 
 ## Option A | GitHub Pages
 
-Publish docs/index.html as v9-2.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
+Publish docs/index.html as v9-3.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
 
 ## Option B | Classroom LAN
 
@@ -26,7 +26,7 @@ Publish docs/index.html as v9-2.html in the existing Pages publishing folder. Op
 
 - Open Edit layout on a paired phone, or on a narrow standalone browser (up to 910 CSS pixels wide). The angled view is an isometric drawing of the layout. The computer runs the 3D simulation.
 - Use Floor size to resize or start over. Drag a piece upward from the shelf or select it and tap the floor. Swipe the shelf sideways or filter by category. Select a station, then tap its Edit button to change the name, orientation and crate slots. Place a crate on a station.
-- Move pieces by dragging. Drag empty ground to pan, cycle the zoom button or switch to Top view. Route previews the endpoints chosen under Settings. Settings also contains local save, JSON import/export and layout templates.
+- Move pieces by dragging. Drag empty ground to pan, pinch to zoom, tap Fit to reset the view or switch to Top view. In landscape, drag left from the component tray. Route previews the endpoints chosen under Settings. Settings also contains local save, JSON import/export and layout templates.
 - Send layout submits a copy for review. The computer may adjust it before selecting Apply & reset, or Discard. Until approved, the active facility does not change. In standalone mode Apply layout runs the facility locally. A new plan resets the cargo to the designed starting positions. Save the draft before closing the editor or changing sessions.
 - If pairing drops during review, reconnect before sending again.
 
@@ -56,7 +56,7 @@ Commands are parsed locally using keywords. This is a single-robot simulation wi
 
 Use Node 24 and npm. Run npm ci, then npm run build. Edit src/base.html for the simulation, src/main.tsx for the bridge and the two component modules for the interface. The supplied ChatThread was adapted as a controlled transcript. The supplied AiComposer handles text commands in place of its embedded input. Styles are custom. Attachments and scripted sample replies are disabled. No Pro registry download is required for these supplied-source adaptations.
 
-If GitHub Pages serves /docs, copy docs/index.html to docs/v9-2.html in the published branch to retain the previous edition. For a root publishing directory put v9-2.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
+If GitHub Pages serves /docs, copy docs/index.html to docs/v9-3.html in the published branch to retain the previous edition. For a root publishing directory put v9-3.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
 
 ## Screen layout
 

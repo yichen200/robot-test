@@ -121,9 +121,10 @@ function paint(){
  const g=island.getContext('2d')
  g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,w,h)
  const A=draft.width/2,B=draft.length/2,c=flat?1:.84,s=flat?0:.543,f=flat?1:.68
- const scale=zoomMap*Math.min((w-40)/(2*A*c+2*B*s),(h-(flat?154:92))/(2*f*(A*s+B*c)+(flat?0:2.1)))
- const ox=w/2+panX,oy=h/2+panY+(flat?-8:scale*.62)
- const P=projectMap=(a,b,z=0)=>[ox+scale*(a*c-b*s),oy+scale*((a*s+b*c)*f-(flat?0:z*.86))]
+ const wide=side93(), dx=wide?155:36, dy=wide?32:143
+ const scale=zoomMap*Math.max(.5,Math.min(Math.max(65,w-dx)/(2*A*c+2*B*s+.8),Math.max(65,h-dy)/(2*f*(A*s+B*c)+(flat?.6:2.1))))
+ const ox=w/2+panX,oy=h/2+panY+(flat?-2:scale*.49)
+ const P=projectMap=(a,b,z=0)=>[ox+scale*(a*c-b*s),oy+scale*((a*s+b*c)*f-(flat?0:z*.7332))]
  unprojectMap=([u,v])=>{const x=(u-ox)/scale,y=(v-oy)/(scale*f);return [(x*c+y*s)/(c*c+s*s),(y*c-x*s)/(c*c+s*s)]}
  const {box,quad,line,poly,piece,crateAt}=glyph(g,P,flat)
  g.lineJoin='round';g.save();g.shadowColor='#020b12ac';g.shadowBlur=22;g.shadowOffsetY=16
@@ -149,7 +150,7 @@ function paint(){
   g.restore()
  }
  const off=flat?12/scale:1.65
- if(zoomMap===1&&!panX&&!panY){
+ if(!wide&&zoomMap===1&&!panX&&!panY){
   dimension(P(-A,B+off),P(A,B+off),draft.width+' m')
   dimension(P(A+off,-B),P(A+off,B),draft.length+' m')
  }
@@ -189,7 +190,16 @@ function paint(){
   const route=testRoute.map(([x,y])=>P(x,y))
   line(route,'#133f34',6);line(route,'#73f6cf',3)
  }
- all.sort((a,b)=>a.x*s+a.y*c-b.x*s-b.y*c)
+ // Draw rear footprints first. The center of a long wall can lie in front of its nearer neighbour.
+ const behind=(a,b)=>{
+  const [l,t,r,d]=a.b,[L,T,R,D]=b.b
+  return (r<=L+.0001||d<=T+.0001)&&!(R<=l+.0001||D<=t+.0001)
+ }
+ const pending=all.splice(0).sort((a,b)=>a.x*s+a.y*c-b.x*s-b.y*c)
+ while(pending.length){
+  const i=pending.findIndex(o=>!pending.some(q=>q!==o&&behind(q,o)))
+  all.push(pending.splice(Math.max(0,i),1)[0])
+ }
  for(const {x,y,w:ww,h:hh,i,k,q} of all){
   if(!preview&&i===selected){
    const pts=quad(x,y,ww+.18,hh+.18,0)
@@ -211,7 +221,7 @@ function paint(){
    }
    face(-1,1,.88,1.67,'#fafafa')
    const [a,b]=F(0,1.27),[r,t]=F(1,1.27)
-   g.save();g.transform(r-a,t-b,0,scale*.86,a,b);g.scale(.01,.01)
+   g.save();g.transform(r-a,t-b,0,scale*.7332,a,b);g.scale(.01,.01)
    g.font='bold 31px Arial';g.textBaseline='middle';g.textAlign='center';g.fillStyle='#15161a';g.fillText(q.name,0,-8,182)
    g.font='17px monospace';g.fillText('BAY 0'+i,0,19,154);g.restore()
   }
@@ -224,13 +234,34 @@ function paint(){
    const pts=quad(x,y,ww+.18,hh+.18,0)
    for(const u of flat?pts:pts.slice(1)){g.fillStyle='#053d35';g.fillRect(u[0]-3,u[1]-3,6,6);g.fillStyle='white';g.fillRect(u[0]-2,u[1]-2,4,4)}
   }
-  hotspots.push({i,x,y,uv:P(x,y,k==='tank'||k==='rack'?1.6:k==='wall'?1:.3)})
+  const foot=quad(x,y,ww,hh,0),roof=quad(x,y,ww,hh,flat?0:k==='wall'?1.49:k==='tank'?2:k==='rack'?2.5:.48)
+  const hull=new Path2D()
+  ;[roof[0],roof[1],foot[1],foot[2],foot[3],roof[3]].forEach(([a,b])=>hull.lineTo(a,b));hull.closePath()
+  hotspots.push({i,x,y,hull,uv:P(x,y,k==='tank'||k==='rack'?1.6:k==='wall'?1:.3)})
  }
- for(const obj of all.filter(o=>o.q.name)){
+ const occupied=[]
+ for(const obj of all.filter(o=>o.q.name).sort((a,b)=>(b.i===selected)-(a.i===selected))){
+  const [cx,cy]=P(obj.x,obj.y)
+  if(cx<0||cy<0||cx>w||cy>h)continue
   const [x,y]=P(obj.x,obj.y,obj.i?(flat?1.4:3.2):1.1),name=obj.q.name
   const text=obj.i?name+(draft.cargo.some(o=>o.z===obj.i)?' · '+draft.cargo.filter(o=>o.z===obj.i).map(o=>o.id).join('/'):''):name
   g.font='600 11px system-ui'
-  const len=Math.min(118,g.measureText(text).width+14),u=Math.max(len/2+3,Math.min(w-len/2-3,x)),v=y-10
+  const len=Math.min(112,g.measureText(text).width+14)
+  let u,v
+  const outward=cx<w/2?-1:1
+  const spots=!obj.i?[[cx-39,cy-21],[cx+39,cy-21],[cx,cy-21]]:wide&&scale<16?[[cx+outward*(len/2+18),cy-6],[x,y-9],[cx,cy+18]]:[[x,y-11],[cx,cy+20],[cx+outward*(len/2+17),cy]]
+  for(let delta of [0,-23,23,-46,46]){
+   for(const [a,b] of spots){
+    const left=wide&&b+delta<182?77:1,right=wide?76:1
+    const X=Math.max(left+len/2,Math.min(w-right-len/2,a)),Y=b+delta
+    if(X+len/2>w-right+1||Y<(wide?11:69)||Y>h-(wide?11:61)||occupied.some(([p,q,n])=>Math.abs(p-X)<(len+n)/2+3&&Math.abs(q-Y)<22))continue
+    u=X;v=Y;break
+   }
+   if(u!==undefined)break
+  }
+  if(u===undefined)continue
+  occupied.push([u,v,len])
+  if(Math.hypot(cx-u,cy-v)>23){line([[cx,cy],[u,v]],'#fff9',2.4);line([[cx,cy],[u,v]],'#203640',1)}
   g.fillStyle=obj.i===selected?'#005842':'#102631f2';g.beginPath();g.roundRect(u-len/2,v-9,len,18,3);g.fill()
   label(g,text,u,v,'#fff9e8',11,len-9);hotspots.push({i:obj.i,x:obj.x,y:obj.y,uv:[u,v],len})
  }
@@ -244,7 +275,7 @@ function paint(){
  $('pUndo').disabled=!undo.length;$('pDelete').disabled=!selected
  $('pSave').disabled=awaiting||$('apply').disabled
  $('pSave').textContent=awaiting?'In review':isPhone?'Send layout':'Apply layout'
- $('pZoom').textContent=zoomMap+'×'
+ $('pZoom').textContent=(+zoomMap.toFixed(1))+'×'
  $('pTop').textContent=flat?'Iso view':'Top view'
  for(const b of $('cards').children)b.classList.toggle('chosen',tool===b.dataset.piece)
 }
@@ -264,7 +295,7 @@ function shelf(){
   btn.onpointerdown=e=>{btn.setPointerCapture(e.pointerId);pull={x:e.clientX,y:e.clientY,k}}
   btn.onpointermove=e=>{
    if(!pull)return
-   if(!pull.on&&pull.y-e.clientY>13){pull.on=true;choose(k);paint()}
+   if(!pull.on&&(side93()?pull.x-e.clientX:pull.y-e.clientY)>13){pull.on=true;choose(k);paint()}
    if(pull.on){let p=coords(e);if(inside(p))place(p,true);else paint()}
   }
   btn.onpointercancel=()=>{pull=null;paint()}
@@ -274,17 +305,34 @@ function shelf(){
   }
  }
 }
+function side93(){return matchMedia('(orientation:landscape) and (max-height:600px)').matches}
+const fingers93=new Map()
+let pinch93=null
+function fit93(){zoomMap=1;panX=panY=0;paint()}
+$('fit93').onclick=fit93
+function reset93(){gesture=null;pinch93=null;fingers93.clear();fit93()}
+window.addEventListener('resize',()=>{if(studio.open&&!studio.classList.contains('sheet'))reset93()})
 let pull=null,suppress=0
 function uv(e){const b=island.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
 function coords(e){return unprojectMap(uv(e))}
 function touchHit(p){
  const pt=projectMap(...p)
- const q=hotspots.slice().reverse().find(h=>h.len?Math.abs(pt[0]-h.uv[0])<h.len/2&&Math.abs(pt[1]-h.uv[1])<10:dist(pt,h.uv)<13)
+ const list=hotspots.slice().reverse(),ctx=island.getContext('2d')
+ ctx.save();ctx.resetTransform()
+ const q=list.find(h=>h.len&&Math.abs(pt[0]-h.uv[0])<h.len/2&&Math.abs(pt[1]-h.uv[1])<11)||list.find(h=>h.hull&&ctx.isPointInPath(h.hull,...pt))||list.find(h=>!h.len&&dist(pt,h.uv)<11)
+ ctx.restore()
  return q?q.i:hitAt(p)
 }
 island.onpointerdown=e=>{
- if(gesture)return
  island.setPointerCapture(e.pointerId)
+ fingers93.set(e.pointerId,uv(e))
+ if(fingers93.size>=2){
+  const [a,b]=fingers93.values()
+  if(gesture?.saved&&gesture.move){const q=current();[q.x,q.y]=gesture.start;undo.pop();properties()}
+  gesture=null
+  pinch93={start:Math.max(5,dist(a,b)),zoom:zoomMap,anchor:unprojectMap([(a[0]+b[0])/2,(a[1]+b[1])/2])}
+  return
+ }
  const p=coords(e),hit=touchHit(p),preview=studio.classList.contains('preview')
  if(tool&&!preview){
   if(tool==='crate'&&hit>0&&hit<draft.zones.length&&hitAt(p)!==hit)place(pos(draft.zones[hit]),false)
@@ -296,6 +344,15 @@ island.onpointerdown=e=>{
  paint()
 }
 island.onpointermove=e=>{
+ if(fingers93.has(e.pointerId))fingers93.set(e.pointerId,uv(e))
+ if(pinch93&&fingers93.size===2){
+  const [a,b]=fingers93.values()
+  zoomMap=Math.min(6,Math.max(1,pinch93.zoom*dist(a,b)/pinch93.start))
+  paint()
+  const [x,y]=projectMap(...pinch93.anchor)
+  panX+=(a[0]+b[0])/2-x;panY+=(a[1]+b[1])/2-y
+  paint();return
+ }
  const a=gesture;if(!a||a.id!==e.pointerId)return
  const u=uv(e)
  if(!a.saved&&dist(u,a.screen)<5)return
@@ -312,19 +369,19 @@ island.onpointermove=e=>{
  }
  a.saved=true;paint()
 }
-island.onlostpointercapture=island.onpointerup=island.onpointercancel=e=>{if(gesture?.id===e.pointerId){gesture=null;properties()}}
+island.onlostpointercapture=island.onpointerup=island.onpointercancel=e=>{fingers93.delete(e.pointerId);if(fingers93.size<2)pinch93=null;if(gesture?.id===e.pointerId){gesture=null;properties()}}
 function sheet(mode){
  studio.classList.remove('sheet','mapOnly','itemOnly')
  if(mode){studio.classList.add('sheet',mode);studio.querySelector('.studioBody').scrollTop=0}
  paint()
 }
 function startStudio(l){
- const mobile=isPhone||innerWidth<=910
+ const mobile=isPhone||innerWidth<=910||side93()
  studio.classList.toggle('hand',mobile);studio.classList.remove('preview','sheet','mapOnly','itemOnly')
- $('pocket').inert=false;awaiting=false;gesture=null;zoomMap=1;panX=panY=0;flat=false;patternTab='all'
+ fingers93.clear();pinch93=null; $('pocket').inert=false;awaiting=false;gesture=null;zoomMap=1;panX=panY=0;flat=false;patternTab='all'
  draft=null;undo=[];$('toast').textContent='';loadDraft(l)
  studio.showModal()
- if(mobile){$('pPreview').textContent='Route';shelf();paint();note('Select a piece, then tap the floor. Drag to move.')}
+ if(mobile){$('pPreview').textContent='Route';shelf();paint();note('Drag to build · Pinch to zoom · Fit to reset')}
 }
 $('pDone').onclick=()=>sheet()
 $('pMap').onclick=()=>sheet('mapOnly')
@@ -332,8 +389,8 @@ $('pTools').onclick=()=>sheet('allTools')
 $('pPick').onclick=()=>{if(tool){choose('');feedback()}else sheet('itemOnly')}
 $('pClose').onclick=()=>$('closeEdit').click()
 $('pSave').onclick=()=>$('apply').click()
-$('pTop').onclick=()=>{flat=!flat;panX=panY=0;paint()}
-$('pZoom').onclick=()=>{zoomMap=zoomMap===1?2:zoomMap===2?4:1;panX=panY=0;paint()
+$('pTop').onclick=()=>{flat=!flat;fit93()}
+$('pZoom').onclick=()=>{zoomMap=zoomMap<2?2:zoomMap<4?4:1;panX=panY=0;paint()
  if(zoomMap>1){
   const hit=hotspots.find(o=>o.i===selected)
   if(hit){const [x,y]=projectMap(hit.x,hit.y,.8);panX=island.clientWidth/2-x;panY=island.clientHeight/2-y;paint()}

@@ -302,11 +302,9 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 #studio #pBottom #pSave{flex:1;background:#005a42;color:white;border-radius:24px;font-size:14px}
 #studio.hand.preview #shelf,#studio.hand.preview #pRail,#studio.hand.preview #pPick{display:none}
 #studio.hand.preview #pPreview{background:#d7e6d3}
-@media(max-height:595px){#studio.hand #pocket{grid-template-columns:1fr 152px;grid-template-rows:auto 1fr auto auto}#world{grid-column:1;grid-row:2/4}#shelf{grid-column:2;grid-row:1/4;overflow:auto}#cards{display:grid;grid-template-columns:1fr 1fr;padding:5px;gap:4px}#studio #cards button{width:68px;font-size:10px}#groups{display:none}#pBottom{grid-column:1/-1}#studio.hand.preview #pocket{grid-template-columns:1fr 0}#pStatus{display:none}}
 #studio.hand #pocket{grid-template-columns:minmax(0,1fr);width:100%;min-width:0}
 #studio.hand #pocket>*{min-width:0}
 #studio.hand #pSize{display:block;font:12px system-ui;letter-spacing:0}
-@media(max-height:595px){#studio.hand #pocket{grid-template-columns:minmax(0,1fr) 152px}}
 @media(max-width:365px){#studio #pBottom button{padding:8px 10px}#studio #pBottom #pSave{font-size:13px}#studio .pHead strong{font-size:17px}#studio #pSize{font-size:11px}}
 /* Compact mobile drafting workspace */
 #studio.hand,#pocket,#shelf,#pBottom,.pHead{background:#f8faf9;color:#18352f}
@@ -344,13 +342,72 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 #studio.hand #pocket #pSave{color:white;background:#005642;border-color:#005642}
 #studio.hand.preview #pocket #pPreview{background:#daf1e6}
 @media(max-width:355px){#studio.hand #pocket #world button{min-width:32px;padding:4px 6px}#studio.hand #pView{left:5px}#studio.hand #pRail{right:5px}#studio.hand .pHead{padding:7px 6px;gap:4px}#studio.hand #pocket #pBottom button{padding:6px 9px}}
-@media(max-height:595px){#studio.hand #pocket #cards button{width:68px}#cards{padding:4px;gap:4px}#studio.hand #pocket #world #pPick{bottom:3px}}
+#studio.hand #pocket{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);box-sizing:border-box}
+#studio.hand #world{overflow:hidden}
+#studio.hand #pocket #world button{min-height:42px;min-width:40px;padding:5px 8px}
+#studio.hand #pocket #cards button{touch-action:pan-x}
+#studio.hand #pStatus{padding:5px;max-height:45px;overflow:auto}
+#studio.hand #pocket #pClose{width:42px}
+#studio.hand #pocket #world #pPick{bottom:5px}
+#studio.hand #pocket #world #pNight{display:none}
+#studio.hand #pocket #world #pZoom{min-width:45px}
+#studio.hand #pocket #cards button{width:clamp(70px,21vw,104px)}
+#cards{padding:6px;gap:5px}
+#cards canvas{height:47px}
+#shelf{padding:0}
+#studio.hand #pBottom{padding:6px 8px max(6px,env(safe-area-inset-bottom))}
+@media(max-height:759px){
+ #studio.hand #groups{display:none}
+ #studio.hand .pHead{padding:4px 6px;gap:5px}
+ #studio.hand #cards canvas{height:36px}
+ #studio.hand #pocket #cards button{padding:2px 4px 4px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #studio.hand #pocket{grid-template-columns:minmax(0,1fr) clamp(178px,29vw,246px);grid-template-rows:46px minmax(0,1fr) auto auto;padding-bottom:env(safe-area-inset-bottom)}
+ #studio.hand #world{grid-column:1;grid-row:1/5}
+ #studio.hand .pHead,#studio.hand #shelf,#studio.hand #pBottom,#studio.hand #pStatus{grid-column:2;min-width:0}
+ #studio.hand .pHead{grid-row:1;justify-content:space-between;padding:2px 6px}
+ #studio.hand .pHead div{display:none}
+ #studio.hand #shelf{grid-row:2;overflow-y:auto;min-height:0}
+ #studio.hand #cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;height:100%;min-height:118px;box-sizing:border-box}
+ #studio.hand #pocket #cards button{width:100%;font-size:11px;touch-action:pan-y;padding:1px}
+ #studio.hand #cards canvas{height:clamp(33px,12dvh,56px)}
+ #studio.hand #pStatus{grid-row:3;display:block;font-size:11px;max-height:37px;padding:3px;line-height:1.25}
+ #studio.hand #pBottom{grid-row:4;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:4px}
+ #studio.hand #pocket #pBottom button{min-height:38px;padding:4px}
+ #studio.hand #pSave{grid-column:1/-1;grid-row:2}
+ #studio.hand #pView,#studio.hand #pRail{flex-direction:column;top:7px;gap:0}
+ #studio.hand #pView{left:6px}
+ #studio.hand #pRail{right:6px}
+ #studio.hand #pocket #world button+button{border-left:0;border-top:1px solid #52636d}
+ #studio.hand #pocket #world #pPick{left:auto;right:6px;transform:none;flex-direction:column;gap:2px;padding:5px;max-width:76px}
+ #studio.hand #pPick strong{max-width:64px;font-size:11px}
+ #studio.hand #pPick span{display:none}
+ #studio.hand #pPick em{border:0;padding:0}
+ #studio.hand.preview #pStatus{grid-row:2/4;max-height:none;padding:12px}
+ #studio.hand.sheet .studioBody{top:0;bottom:0;left:auto;width:min(380px,84vw);max-height:100%;border-radius:0}
+}
+#studio.hand #pocket #world #pNight{display:flex}
+@media(max-width:380px){
+ #studio.hand #pocket #world #pNight{display:none}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #studio.hand #pocket #world #pNight{display:flex}
+ #studio.hand #pocket #pBottom button{min-height:40px}
+ #studio.hand #pocket #pPick{min-width:55px}
+}
+@media(orientation:landscape) and (max-height:300px){
+ #studio.hand #pocket #world #pNight{display:none}
+ #studio.hand #pocket #pBottom button{min-height:37px}
+ #studio.hand #cards{min-height:106px}
+ #studio.hand #cards canvas{height:29px}
+}
 </style>
 <dialog id="studio"><div id="reviewNote" hidden style="background:#ffe6b0;padding:10px;text-align:center">Phone layout · Review the floor, then Apply &amp; reset or Discard.</div><div id="pocket">
 <div class="pHead"><button id="pClose" aria-label="Discard edits" title="Discard edits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div><strong>Layout studio</strong><small id="pSize"></small></div><button id="pMap">Floor size</button></div>
 <div id="world">
 <canvas id="island" aria-label="Isometric layout editor"></canvas>
-<div id="pView"><button id="pTop">Top view</button><button id="pZoom" aria-label="Zoom">1×</button><button id="pNight" aria-label="Toggle lighting" title="Toggle lighting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18M12 3v18M15 5v14M18 7v10"/></svg></button></div>
+<div id="pView"><button id="pTop">Top view</button><button id="pZoom" aria-label="Zoom">1×</button><button id="fit93" aria-label="Fit floor">Fit</button><button id="pNight" aria-label="Toggle lighting" title="Toggle lighting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18M12 3v18M15 5v14M18 7v10"/></svg></button></div>
 <div id="pRail"><button id="pRotate" aria-label="Rotate" title="Rotate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button id="pDelete" aria-label="Delete" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></svg></button><button id="pUndo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L2 10l6 6M3 10h11q7 0 7 9"/></svg></button></div>
 <button id="pPick"></button>
 </div>
@@ -384,7 +441,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <div id="toast"></div>
 </div></div>
 </dialog>
-<main id="lab"><nav><h1>Facility designer <em>RobotLab 9.2</em></h1><div class="row"><button id="openChat">Missions</button><button id="pair">Pair phone</button><button id="edit">Edit layout</button><select id="count" aria-label="Scenario"><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option><option value="custom" disabled>My layout</option><option value="4">Lab transfer · R2 in A</option><option value="2">Two red crates</option><option value="1">Single red crate</option><option value="0">Missing red crate</option><option value="3">Obstructed camera</option></select><button id="reset">↺ Reset</button><button id="showGuide">Guide</button></div></nav>
+<main id="lab"><nav><h1>Facility designer <em>RobotLab 9.3</em></h1><div class="row"><button id="openChat">Missions</button><button id="pair">Pair phone</button><button id="edit">Edit layout</button><select id="count" aria-label="Scenario"><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option><option value="custom" disabled>My layout</option><option value="4">Lab transfer · R2 in A</option><option value="2">Two red crates</option><option value="1">Single red crate</option><option value="0">Missing red crate</option><option value="3">Obstructed camera</option></select><button id="reset">↺ Reset</button><button id="showGuide">Guide</button></div></nav>
 <section><article><div class="bar"><b>AGV–01 &nbsp; / &nbsp; <span id="state"></span></b><div class="row"><button id="play">Run route</button><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="view" aria-label="Camera"><option value="general">General view</option><option value="auto">Director</option><option value="arm">Arm detail</option><option value="chase">Follow</option><option value="top">Overhead</option><option value="multi">Four cameras</option><option value="front">Front</option><option value="left">Left</option><option value="right">Right</option><option value="rear">Rear</option></select><button id="full" aria-label="Expand view">⛶</button></div></div>
 <div id="stage"><canvas id="scene"></canvas><canvas id="cargoLabels" hidden role="img"></canvas><span id="badge">01 / DIRECTOR</span><canvas id="mini" width="250" height="312" title="Toggle overhead view"></canvas><div id="quad" hidden><i>FRONT</i><i>LEFT</i><i>REAR</i><i>RIGHT</i></div><div id="general" hidden>
 <button data-camera="top"><b>Bird’s-Eye View (BEV)</b><span></span></button>
@@ -1200,7 +1257,7 @@ function addPiece(k,p){
  }else{
  if(draft.boxes.length>=36)return 'Maximum of 36 obstacles.'
  selected=z+draft.boxes.length
- draft.boxes.push(ob(k,a,b,k==='tank'?2:3.2,k==='wall'?.6:k==='tank'?2:1.2))
+ draft.boxes.push(ob(k,a,b,k==='tank'?2:3.2,k==='wall'?.8:k==='tank'?2:1.2))
  }
 }
 function place(p,preview){
@@ -1868,9 +1925,10 @@ function paint(){
  const g=island.getContext('2d')
  g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,w,h)
  const A=draft.width/2,B=draft.length/2,c=flat?1:.84,s=flat?0:.543,f=flat?1:.68
- const scale=zoomMap*Math.min((w-40)/(2*A*c+2*B*s),(h-(flat?154:92))/(2*f*(A*s+B*c)+(flat?0:2.1)))
- const ox=w/2+panX,oy=h/2+panY+(flat?-8:scale*.62)
- const P=projectMap=(a,b,z=0)=>[ox+scale*(a*c-b*s),oy+scale*((a*s+b*c)*f-(flat?0:z*.86))]
+ const wide=side93(), dx=wide?155:36, dy=wide?32:143
+ const scale=zoomMap*Math.max(.5,Math.min(Math.max(65,w-dx)/(2*A*c+2*B*s+.8),Math.max(65,h-dy)/(2*f*(A*s+B*c)+(flat?.6:2.1))))
+ const ox=w/2+panX,oy=h/2+panY+(flat?-2:scale*.49)
+ const P=projectMap=(a,b,z=0)=>[ox+scale*(a*c-b*s),oy+scale*((a*s+b*c)*f-(flat?0:z*.7332))]
  unprojectMap=([u,v])=>{const x=(u-ox)/scale,y=(v-oy)/(scale*f);return [(x*c+y*s)/(c*c+s*s),(y*c-x*s)/(c*c+s*s)]}
  const {box,quad,line,poly,piece,crateAt}=glyph(g,P,flat)
  g.lineJoin='round';g.save();g.shadowColor='#020b12ac';g.shadowBlur=22;g.shadowOffsetY=16
@@ -1896,7 +1954,7 @@ function paint(){
   g.restore()
  }
  const off=flat?12/scale:1.65
- if(zoomMap===1&&!panX&&!panY){
+ if(!wide&&zoomMap===1&&!panX&&!panY){
   dimension(P(-A,B+off),P(A,B+off),draft.width+' m')
   dimension(P(A+off,-B),P(A+off,B),draft.length+' m')
  }
@@ -1936,7 +1994,16 @@ function paint(){
   const route=testRoute.map(([x,y])=>P(x,y))
   line(route,'#133f34',6);line(route,'#73f6cf',3)
  }
- all.sort((a,b)=>a.x*s+a.y*c-b.x*s-b.y*c)
+ // Draw rear footprints first. The center of a long wall can lie in front of its nearer neighbour.
+ const behind=(a,b)=>{
+  const [l,t,r,d]=a.b,[L,T,R,D]=b.b
+  return (r<=L+.0001||d<=T+.0001)&&!(R<=l+.0001||D<=t+.0001)
+ }
+ const pending=all.splice(0).sort((a,b)=>a.x*s+a.y*c-b.x*s-b.y*c)
+ while(pending.length){
+  const i=pending.findIndex(o=>!pending.some(q=>q!==o&&behind(q,o)))
+  all.push(pending.splice(Math.max(0,i),1)[0])
+ }
  for(const {x,y,w:ww,h:hh,i,k,q} of all){
   if(!preview&&i===selected){
    const pts=quad(x,y,ww+.18,hh+.18,0)
@@ -1958,7 +2025,7 @@ function paint(){
    }
    face(-1,1,.88,1.67,'#fafafa')
    const [a,b]=F(0,1.27),[r,t]=F(1,1.27)
-   g.save();g.transform(r-a,t-b,0,scale*.86,a,b);g.scale(.01,.01)
+   g.save();g.transform(r-a,t-b,0,scale*.7332,a,b);g.scale(.01,.01)
    g.font='bold 31px Arial';g.textBaseline='middle';g.textAlign='center';g.fillStyle='#15161a';g.fillText(q.name,0,-8,182)
    g.font='17px monospace';g.fillText('BAY 0'+i,0,19,154);g.restore()
   }
@@ -1971,13 +2038,34 @@ function paint(){
    const pts=quad(x,y,ww+.18,hh+.18,0)
    for(const u of flat?pts:pts.slice(1)){g.fillStyle='#053d35';g.fillRect(u[0]-3,u[1]-3,6,6);g.fillStyle='white';g.fillRect(u[0]-2,u[1]-2,4,4)}
   }
-  hotspots.push({i,x,y,uv:P(x,y,k==='tank'||k==='rack'?1.6:k==='wall'?1:.3)})
+  const foot=quad(x,y,ww,hh,0),roof=quad(x,y,ww,hh,flat?0:k==='wall'?1.49:k==='tank'?2:k==='rack'?2.5:.48)
+  const hull=new Path2D()
+  ;[roof[0],roof[1],foot[1],foot[2],foot[3],roof[3]].forEach(([a,b])=>hull.lineTo(a,b));hull.closePath()
+  hotspots.push({i,x,y,hull,uv:P(x,y,k==='tank'||k==='rack'?1.6:k==='wall'?1:.3)})
  }
- for(const obj of all.filter(o=>o.q.name)){
+ const occupied=[]
+ for(const obj of all.filter(o=>o.q.name).sort((a,b)=>(b.i===selected)-(a.i===selected))){
+  const [cx,cy]=P(obj.x,obj.y)
+  if(cx<0||cy<0||cx>w||cy>h)continue
   const [x,y]=P(obj.x,obj.y,obj.i?(flat?1.4:3.2):1.1),name=obj.q.name
   const text=obj.i?name+(draft.cargo.some(o=>o.z===obj.i)?' · '+draft.cargo.filter(o=>o.z===obj.i).map(o=>o.id).join('/'):''):name
   g.font='600 11px system-ui'
-  const len=Math.min(118,g.measureText(text).width+14),u=Math.max(len/2+3,Math.min(w-len/2-3,x)),v=y-10
+  const len=Math.min(112,g.measureText(text).width+14)
+  let u,v
+  const outward=cx<w/2?-1:1
+  const spots=!obj.i?[[cx-39,cy-21],[cx+39,cy-21],[cx,cy-21]]:wide&&scale<16?[[cx+outward*(len/2+18),cy-6],[x,y-9],[cx,cy+18]]:[[x,y-11],[cx,cy+20],[cx+outward*(len/2+17),cy]]
+  for(let delta of [0,-23,23,-46,46]){
+   for(const [a,b] of spots){
+    const left=wide&&b+delta<182?77:1,right=wide?76:1
+    const X=Math.max(left+len/2,Math.min(w-right-len/2,a)),Y=b+delta
+    if(X+len/2>w-right+1||Y<(wide?11:69)||Y>h-(wide?11:61)||occupied.some(([p,q,n])=>Math.abs(p-X)<(len+n)/2+3&&Math.abs(q-Y)<22))continue
+    u=X;v=Y;break
+   }
+   if(u!==undefined)break
+  }
+  if(u===undefined)continue
+  occupied.push([u,v,len])
+  if(Math.hypot(cx-u,cy-v)>23){line([[cx,cy],[u,v]],'#fff9',2.4);line([[cx,cy],[u,v]],'#203640',1)}
   g.fillStyle=obj.i===selected?'#005842':'#102631f2';g.beginPath();g.roundRect(u-len/2,v-9,len,18,3);g.fill()
   label(g,text,u,v,'#fff9e8',11,len-9);hotspots.push({i:obj.i,x:obj.x,y:obj.y,uv:[u,v],len})
  }
@@ -1991,7 +2079,7 @@ function paint(){
  $('pUndo').disabled=!undo.length;$('pDelete').disabled=!selected
  $('pSave').disabled=awaiting||$('apply').disabled
  $('pSave').textContent=awaiting?'In review':isPhone?'Send layout':'Apply layout'
- $('pZoom').textContent=zoomMap+'×'
+ $('pZoom').textContent=(+zoomMap.toFixed(1))+'×'
  $('pTop').textContent=flat?'Iso view':'Top view'
  for(const b of $('cards').children)b.classList.toggle('chosen',tool===b.dataset.piece)
 }
@@ -2011,7 +2099,7 @@ function shelf(){
   btn.onpointerdown=e=>{btn.setPointerCapture(e.pointerId);pull={x:e.clientX,y:e.clientY,k}}
   btn.onpointermove=e=>{
    if(!pull)return
-   if(!pull.on&&pull.y-e.clientY>13){pull.on=true;choose(k);paint()}
+   if(!pull.on&&(side93()?pull.x-e.clientX:pull.y-e.clientY)>13){pull.on=true;choose(k);paint()}
    if(pull.on){let p=coords(e);if(inside(p))place(p,true);else paint()}
   }
   btn.onpointercancel=()=>{pull=null;paint()}
@@ -2021,17 +2109,34 @@ function shelf(){
   }
  }
 }
+function side93(){return matchMedia('(orientation:landscape) and (max-height:600px)').matches}
+const fingers93=new Map()
+let pinch93=null
+function fit93(){zoomMap=1;panX=panY=0;paint()}
+$('fit93').onclick=fit93
+function reset93(){gesture=null;pinch93=null;fingers93.clear();fit93()}
+window.addEventListener('resize',()=>{if(studio.open&&!studio.classList.contains('sheet'))reset93()})
 let pull=null,suppress=0
 function uv(e){const b=island.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
 function coords(e){return unprojectMap(uv(e))}
 function touchHit(p){
  const pt=projectMap(...p)
- const q=hotspots.slice().reverse().find(h=>h.len?Math.abs(pt[0]-h.uv[0])<h.len/2&&Math.abs(pt[1]-h.uv[1])<10:dist(pt,h.uv)<13)
+ const list=hotspots.slice().reverse(),ctx=island.getContext('2d')
+ ctx.save();ctx.resetTransform()
+ const q=list.find(h=>h.len&&Math.abs(pt[0]-h.uv[0])<h.len/2&&Math.abs(pt[1]-h.uv[1])<11)||list.find(h=>h.hull&&ctx.isPointInPath(h.hull,...pt))||list.find(h=>!h.len&&dist(pt,h.uv)<11)
+ ctx.restore()
  return q?q.i:hitAt(p)
 }
 island.onpointerdown=e=>{
- if(gesture)return
  island.setPointerCapture(e.pointerId)
+ fingers93.set(e.pointerId,uv(e))
+ if(fingers93.size>=2){
+  const [a,b]=fingers93.values()
+  if(gesture?.saved&&gesture.move){const q=current();[q.x,q.y]=gesture.start;undo.pop();properties()}
+  gesture=null
+  pinch93={start:Math.max(5,dist(a,b)),zoom:zoomMap,anchor:unprojectMap([(a[0]+b[0])/2,(a[1]+b[1])/2])}
+  return
+ }
  const p=coords(e),hit=touchHit(p),preview=studio.classList.contains('preview')
  if(tool&&!preview){
   if(tool==='crate'&&hit>0&&hit<draft.zones.length&&hitAt(p)!==hit)place(pos(draft.zones[hit]),false)
@@ -2043,6 +2148,15 @@ island.onpointerdown=e=>{
  paint()
 }
 island.onpointermove=e=>{
+ if(fingers93.has(e.pointerId))fingers93.set(e.pointerId,uv(e))
+ if(pinch93&&fingers93.size===2){
+  const [a,b]=fingers93.values()
+  zoomMap=Math.min(6,Math.max(1,pinch93.zoom*dist(a,b)/pinch93.start))
+  paint()
+  const [x,y]=projectMap(...pinch93.anchor)
+  panX+=(a[0]+b[0])/2-x;panY+=(a[1]+b[1])/2-y
+  paint();return
+ }
  const a=gesture;if(!a||a.id!==e.pointerId)return
  const u=uv(e)
  if(!a.saved&&dist(u,a.screen)<5)return
@@ -2059,19 +2173,19 @@ island.onpointermove=e=>{
  }
  a.saved=true;paint()
 }
-island.onlostpointercapture=island.onpointerup=island.onpointercancel=e=>{if(gesture?.id===e.pointerId){gesture=null;properties()}}
+island.onlostpointercapture=island.onpointerup=island.onpointercancel=e=>{fingers93.delete(e.pointerId);if(fingers93.size<2)pinch93=null;if(gesture?.id===e.pointerId){gesture=null;properties()}}
 function sheet(mode){
  studio.classList.remove('sheet','mapOnly','itemOnly')
  if(mode){studio.classList.add('sheet',mode);studio.querySelector('.studioBody').scrollTop=0}
  paint()
 }
 function startStudio(l){
- const mobile=isPhone||innerWidth<=910
+ const mobile=isPhone||innerWidth<=910||side93()
  studio.classList.toggle('hand',mobile);studio.classList.remove('preview','sheet','mapOnly','itemOnly')
- $('pocket').inert=false;awaiting=false;gesture=null;zoomMap=1;panX=panY=0;flat=false;patternTab='all'
+ fingers93.clear();pinch93=null; $('pocket').inert=false;awaiting=false;gesture=null;zoomMap=1;panX=panY=0;flat=false;patternTab='all'
  draft=null;undo=[];$('toast').textContent='';loadDraft(l)
  studio.showModal()
- if(mobile){$('pPreview').textContent='Route';shelf();paint();note('Select a piece, then tap the floor. Drag to move.')}
+ if(mobile){$('pPreview').textContent='Route';shelf();paint();note('Drag to build · Pinch to zoom · Fit to reset')}
 }
 $('pDone').onclick=()=>sheet()
 $('pMap').onclick=()=>sheet('mapOnly')
@@ -2079,8 +2193,8 @@ $('pTools').onclick=()=>sheet('allTools')
 $('pPick').onclick=()=>{if(tool){choose('');feedback()}else sheet('itemOnly')}
 $('pClose').onclick=()=>$('closeEdit').click()
 $('pSave').onclick=()=>$('apply').click()
-$('pTop').onclick=()=>{flat=!flat;panX=panY=0;paint()}
-$('pZoom').onclick=()=>{zoomMap=zoomMap===1?2:zoomMap===2?4:1;panX=panY=0;paint()
+$('pTop').onclick=()=>{flat=!flat;fit93()}
+$('pZoom').onclick=()=>{zoomMap=zoomMap<2?2:zoomMap<4?4:1;panX=panY=0;paint()
  if(zoomMap>1){
   const hit=hotspots.find(o=>o.i===selected)
   if(hit){const [x,y]=projectMap(hit.x,hit.y,.8);panX=island.clientWidth/2-x;panY=island.clientHeight/2-y;paint()}
