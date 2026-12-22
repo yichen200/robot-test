@@ -284,7 +284,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <div id="toast"></div>
 </div></div>
 </dialog>
-<main id="lab"><nav><h1>Facility designer <em>RobotLab 9.1</em></h1><div class="row"><button id="openChat">Missions</button><button id="pair">Pair phone</button><button id="edit">Edit layout</button><select id="count" aria-label="Scenario"><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option><option value="custom" disabled>My layout</option><option value="4">Lab transfer · R2 in A</option><option value="2">Two red crates</option><option value="1">Single red crate</option><option value="0">Missing red crate</option><option value="3">Obstructed camera</option></select><button id="reset">↺ Reset</button><button id="showGuide">Guide</button></div></nav>
+<main id="lab"><nav><h1>Facility designer <em>RobotLab 9.2</em></h1><div class="row"><button id="openChat">Missions</button><button id="pair">Pair phone</button><button id="edit">Edit layout</button><select id="count" aria-label="Scenario"><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option><option value="custom" disabled>My layout</option><option value="4">Lab transfer · R2 in A</option><option value="2">Two red crates</option><option value="1">Single red crate</option><option value="0">Missing red crate</option><option value="3">Obstructed camera</option></select><button id="reset">↺ Reset</button><button id="showGuide">Guide</button></div></nav>
 <section><article><div class="bar"><b>AGV–01 &nbsp; / &nbsp; <span id="state"></span></b><div class="row"><button id="play">Run route</button><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="view" aria-label="Camera"><option value="general">General view</option><option value="auto">Director</option><option value="arm">Arm detail</option><option value="chase">Follow</option><option value="top">Overhead</option><option value="multi">Four cameras</option><option value="front">Front</option><option value="left">Left</option><option value="right">Right</option><option value="rear">Rear</option></select><button id="full" aria-label="Expand view">⛶</button></div></div>
 <div id="stage"><canvas id="scene"></canvas><canvas id="cargoLabels" hidden role="img"></canvas><span id="badge">01 / DIRECTOR</span><canvas id="mini" width="250" height="312" title="Toggle overhead view"></canvas><div id="quad" hidden><i>FRONT</i><i>LEFT</i><i>REAR</i><i>RIGHT</i></div><div id="general" hidden>
 <button data-camera="top"><b>Bird’s-Eye View (BEV)</b><span></span></button>
@@ -490,6 +490,12 @@ for(let i=1;i<names.length;i++){
  box(a+j*1.65,b+s*.54,0,.14,.14,.72,'ffc342');box(a+j*1.65,b+s*.54,.42,.15,.15,.13,'272e30')
  }
  box(a,b-s*.84,1.57,3.06,.12,.84,'1c2e38')
+ for(let x of [-1.47,0,1.47])for(let z of [1.59,2.37])box(x,b-.75,z,.045,.04,.04,'212328')
+ for(let j=-9;j<=8;j++){
+  const x=j*.18
+  face([[x,-1.32,.012],[x+.095,-1.32,.012],[x+.17,-1.21,.012],[x+.075,-1.21,.012]],'202023')
+  face([[x+.095,-1.32,.012],[x+.18,-1.32,.012],[x+.255,-1.21,.012],[x+.17,-1.21,.012]],'ffce27')
+ }
  sign(a,b-s*.76,1.62,2.96,.74,boards[i],s)
  
  convert(first,headings[i],...xy[i])
@@ -506,9 +512,14 @@ for(let o of design.boxes){
  tank(u,v,2.03,r*.8,.12,'9eaeb7');tank(u,v,2.15,r*.3,.22,'926737')
  }
  }else if(o.kind==='wall'){
- box(a,b,0,w,h,1.46,'637887')
- for(let z of [.12,1.19,1.46])box(a,b,z,w+.005,h+.005,.085,'e7ad39')
- for(let u of [-1,1])for(let v of [-1,1])box(a+u*(w/2-.055),b+v*(h/2-.055),0,.11,.11,1.58,'263747')
+ const across=w>=h,n=Math.max(1,Math.round(Math.max(w,h)/1.55)),dx=across?w/n:w,dy=across?h:h/n
+ box(a,b,0,w-.012,h-.012,1.46,'39383b')
+ for(let i=0;i<n;i++){
+  const x=a+(across?(i+.5)*dx-w/2:0),y=b+(across?0:(i+.5)*dy-h/2)
+  box(x,y,.025,dx-.009,dy-.009,1.2,i%2?'77777a':'7c7b7d')
+  box(x,y,1.23,dx-.006,dy-.006,.23,'f7ce32')
+  box(x,y,1.46,dx-.022,dy-.022,.012,'ffe070')
+ }
  }else{
  for(let u of [-1,1])for(let v of [-1,1])box(a+u*(w/2-.05),b+v*(h/2-.05),0,.10,.10,2.4,'324855')
  for(let z of [.14,1.18,2.22])box(a,b,z,w,h,.085,'c47c30')
