@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VC Lab · Mobile manipulation</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VC Lab · Facility designer</title>
 <style>
 *{box-sizing:border-box}body{background:#0b1015;color:#e7ecf1;margin:0;font:14px/1.45 system-ui,sans-serif;--line:#2d3741;--a:#71e4ce;--mut:#98a9bc;color-scheme:dark}header,nav,.row,form,footer,.bar{display:flex;align-items:center;gap:10px}header{height:62px;border-bottom:1px solid var(--line);padding:0 2.4%;background:#10171e}header b{font-size:17px;letter-spacing:-.5px}header svg{color:var(--a)}header span{color:#adbcc9;border-left:1px solid #455262;padding-left:16px;margin-left:7px}small,label,footer,.cam span,.cam i,.tag{font:11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1px;color:var(--mut)}.tag{color:var(--a);margin-left:auto}main{width:95.2%;max-width:1760px;margin:auto}nav{justify-content:space-between;margin:17px 0;flex-wrap:wrap}h1{font-size:clamp(20px,2vw,29px);letter-spacing:-.8px;font-weight:560;margin:0}h1 em{color:var(--mut);font-size:.62em;font-style:normal;font-weight:400;margin-left:9px}
 button,select,input{font:inherit;border:1px solid #394653;color:inherit;background:#1a242f;padding:8px 11px;border-radius:6px;min-width:0}button,select{cursor:pointer}button:hover:enabled{border-color:var(--a);color:var(--a)}button:disabled{opacity:.45;cursor:default}
@@ -21,15 +21,65 @@ aside{display:flex;flex-direction:column}#feed{flex:1 1 0;overflow:auto;min-heig
 @media(max-width:650px){#stage{aspect-ratio:1.27}#phases span{font-size:9px}.bar{padding:0 7px}.bar b{font-size:11px}.bar .row{gap:4px}.bar select{font-size:11px;padding:3px 1px}.bar button{padding:3px 5px}#stations{grid-template-columns:repeat(5,1fr)}#stations div{padding:5px;min-height:48px}#stations small{font-size:9px}#mini{width:17%}}
 #play{background:#77e5cb;color:#0d2422;font-weight:700}#play:disabled{display:none}
 @media(max-width:560px){.bar{height:auto;min-height:42px;flex-wrap:wrap;padding:6px}.bar .row{margin-left:auto}#full{display:none}#state{font-size:12px}}
+#studio{background:#101b24;color:#e7edf2;border:1px solid #455661;padding:0;border-radius:12px;max-height:95dvh;width:min(1050px,96vw);max-width:96vw}
+#studio::backdrop{background:#02080ddd}
+#studio h2{font-size:20px;margin:0 auto 0 0}
+#studio .head{padding:12px 16px;border-bottom:1px solid var(--line);background:#101b24;position:sticky;top:0;z-index:2;flex-wrap:wrap}
+.accent,.accent:hover:enabled{background:#71e4ce;color:#12271f;font-weight:650}
+.studioBody{display:grid;grid-template-columns:minmax(0,1fr) 380px}
+.mapHolder{background:#080f15;display:grid;place-items:center}
+#board{width:auto;height:auto;max-width:100%;max-height:calc(94dvh - 75px);cursor:grab;touch-action:none}
+.controls{max-height:calc(94dvh - 75px);overflow:auto;padding:16px;background:#15212b;font-size:13px}
+.controls p{font-size:12px;color:#b8c9d6;margin:8px 0}
+#studio button,#studio select,#studio input{padding:7px;font-size:13px}
+#studio .row:not(.head){margin:8px 0;gap:6px}
+#studio select,#studio .controls .row button{flex:1}
+#tools{flex-wrap:wrap}#tools button{white-space:nowrap}
+#studio label{letter-spacing:0;display:block;margin:8px 0;font:13px system-ui;color:#bdcdd9}
+#studio .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#studio .pair input,#studio input[type=text],#studio label select{display:block;width:100%;margin-top:3px}
+#studio hr{border:none;border-top:1px solid #3a4a56;margin:14px 0}
+#studio .slot{display:grid;grid-template-columns:19px 1fr 1fr;gap:6px;margin:5px 0;align-items:center}
+#diagnosis,#toast{font-size:13px;color:#84ebcf;overflow-wrap:anywhere}
+#diagnosis{background:#0d171f;padding:9px;border-radius:5px}
+#diagnosis[data-error="1"]{color:#ffbb77}
+#stations{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}#stations div{overflow-wrap:anywhere}
+#choices{max-height:116px;overflow:auto}#edit{border-color:#75dec7;color:#75dec7}
+#trip{display:flex;gap:7px;align-items:center;padding:10px 13px;border-top:1px solid var(--line);flex-wrap:wrap}
+#trip select{flex:1;max-width:48%;font-size:13px}#trip button{font-size:13px}
+#routeRead{font:12px monospace;color:#74e6cc}
+@media(max-width:760px){.studioBody{display:block}#board{max-height:48dvh;max-width:100%}.controls{max-height:none}#studio .head{gap:4px;padding:8px}#studio h2{font-size:15px}#studio button{font-size:12px}nav .row{flex-wrap:wrap}#studio .controls{padding:12px}#stations{grid-template-columns:repeat(auto-fit,minmax(74px,1fr))}}
 </style>
-<header><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M2 6l12 19L27 5H17l-3 5-3-5H2Z"/><path d="M10 6l4 7 5-8"/></svg><b>VC Lab</b><span>COLL 100 &nbsp; / &nbsp; Mobile robotics</span><div class="tag">● REALTIME 3D &nbsp; V5.0</div></header>
-<main><nav><h1>Mobile manipulation <em>Process lab &nbsp; / &nbsp; Cell 01</em></h1><div class="row"><label for="count">SCENARIO</label><select id="count" aria-label="Scenario"><option value="4">Lab transfer · R2 in A</option><option value="2">Two red crates</option><option value="1">Single red crate</option><option value="0">Missing red crate</option><option value="3">Obstructed camera</option></select><button id="reset">↺ Reset</button></div></nav>
-<section><article><div class="bar"><b>AGV–01 &nbsp; / &nbsp; <span id="state"></span></b><div class="row"><button id="play">Run demo</button><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="view" aria-label="Camera"><option value="auto">Director</option><option value="arm">Arm detail</option><option value="chase">Follow</option><option value="top">Overhead</option><option value="multi">Four cameras</option><option value="front">Front</option><option value="left">Left</option><option value="right">Right</option><option value="rear">Rear</option></select><button id="full" aria-label="Expand view">⛶</button></div></div>
+<header><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M2 6l12 19L27 5H17l-3 5-3-5H2Z"/><path d="M10 6l4 7 5-8"/></svg><b>VC Lab</b><span>COLL 100 &nbsp; / &nbsp; Mobile robotics</span><div class="tag">● REALTIME 3D &nbsp; V6.0</div></header>
+<dialog id="studio">
+<div class="row head"><h2>Layout studio</h2><button id="undo">Undo</button><button id="closeEdit">Discard</button><button class="accent" id="apply">Apply &amp; reset</button></div>
+<div class="studioBody"><div class="mapHolder">
+<canvas id="board" width="840" height="1128" aria-label="Interactive facility plan"></canvas>
+</div>
+<div class="controls">
+<small>01 &nbsp; / &nbsp; FLOOR PLAN · 14 × 18.8 m</small>
+<div class="row"><select id="pattern"><option value="empty">Starter floor</option><option value="4">Process lab</option><option value="detour">Detour challenge</option></select><button id="loadSample">Load</button></div>
+<p>Drag a bay, its stop or an obstacle. The arrow points from the robot stop to the tray. Grid 0.2 m.</p>
+<div class="row" id="tools"><button data-new="zone">+ Station</button><button data-new="wall">+ Wall</button><button data-new="rack">+ Rack</button><button data-new="tank">+ Tank</button></div>
+<hr><small>02 &nbsp; / &nbsp; SELECTED OBJECT</small>
+<div class="row"><select id="objects" aria-label="Object"></select><button id="remove">Delete</button></div>
+<div id="properties"></div>
+<hr><small>03 &nbsp; / &nbsp; TEST ROUTE</small>
+<div class="row"><select id="origin" aria-label="Route origin"></select>→<select id="target" aria-label="Route destination"></select></div>
+<label><input id="clearance" type="checkbox" checked> Show robot clearance</label>
+<div id="diagnosis" role="status"></div>
+<div class="row"><button id="saveDraft">Save locally</button><button id="restoreDraft">Restore</button></div>
+<div class="row"><button id="export">Export JSON</button><button id="importBtn">Import JSON</button><input id="file" hidden type="file" accept=".json"></div>
+<div id="toast"></div>
+</div></div>
+</dialog>
+<main><nav><h1>Facility designer <em>RobotLab 6.0</em></h1><div class="row"><button id="edit">Edit layout</button><select id="count" aria-label="Scenario"><option value="detour">Detour challenge</option><option value="custom" disabled>My layout</option><option value="4">Lab transfer · R2 in A</option><option value="2">Two red crates</option><option value="1">Single red crate</option><option value="0">Missing red crate</option><option value="3">Obstructed camera</option></select><button id="reset">↺ Reset</button></div></nav>
+<section><article><div class="bar"><b>AGV–01 &nbsp; / &nbsp; <span id="state"></span></b><div class="row"><button id="play">Run route</button><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="view" aria-label="Camera"><option value="auto">Director</option><option value="arm">Arm detail</option><option value="chase">Follow</option><option value="top">Overhead</option><option value="multi">Four cameras</option><option value="front">Front</option><option value="left">Left</option><option value="right">Right</option><option value="rear">Rear</option></select><button id="full" aria-label="Expand view">⛶</button></div></div>
 <div id="stage"><canvas id="scene"></canvas><span id="badge">01 / DIRECTOR</span><canvas id="mini" width="250" height="312" title="Toggle overhead view"></canvas><div id="quad" hidden><i>FRONT</i><i>LEFT</i><i>REAR</i><i>RIGHT</i></div><div id="warn" hidden></div></div>
-<div id="phases"></div><div id="plan"></div><div id="stations"></div></article>
+<div id="phases"></div><div id="plan"></div><div id="trip"><select id="itemPick" aria-label="Cargo"></select> → <select id="dropPick" aria-label="Destination"></select><button id="go" class="accent">Dispatch</button><span id="routeRead"></span></div><div id="stations"></div></article>
 <aside><div class="bar"><b>Mission control</b><button id="stop">Pause</button></div><div id="feed" role="log"></div><div class="compose"><div id="choices"></div><form><input required id="cmd" aria-label="Command" placeholder="Send a command…" maxlength="140"><button id="send">Send</button></form></div></aside></section>
 <footer><span>SIMULATED VIEWS &nbsp; / &nbsp; Drag to orbit · Scroll to zoom · Double-click to reset</span><span id="tele"></span></footer>
-<details><summary>Operator guide · 操作说明</summary><p>Press Run demo to play a full R2 transfer. Alternatively choose Two red crates, press Send, then reply “The left red one”. Try “Now bring the remaining one to the production room”. Type pause, resume, status, cancel or change destination to Production. Switch scenarios to test missing cargo and visual obstruction. Selecting a new scenario resets the run.</p><p>点击 Run demo 观看完整抓取、行驶和放置。默认场景可输入 move R2 lab B 或 move R2 loading dock。选择 Two red crates 后先点 Send，再回复“左边那个”。可以输入“把剩下的送去生产区”。遮挡场景下，输入“换个角度”或点击 Recheck，模拟移动观察相机。拖动旋转镜头，滚轮缩放，双击复位；手机可通过菜单切换视角。抓放过程中取消会安全完成当前夹持步骤后返回或停止。关节运动采用逆运动学，未模拟摩擦和抓取失败。画面、位置和反馈均为本地模拟，未连接实车、模型或传感器。</p></details></main>
+<details><summary>Student guide · 操作说明</summary><p>Edit layout → choose Starter floor or Detour challenge → Load. Drag stops and barriers. Edit names, directions and cargo slots. Preview a path, then Apply &amp; reset. Select a crate and a destination, then Dispatch. Export JSON before leaving to keep the initial plan. Names and IDs are used in chat, e.g. Move S1 to Clean lab.</p><p>点击 Edit layout 编辑布局，选模板后点 Load。箭头指向托盘，白圈代表起点。每站有左中右三个货位。修改后点 Apply &amp; reset，再选货物和目标站并点击 Dispatch。保存的是设计时的初始状态。青色线表示当前路段，黄色线表示预计运输路线。规划器按静态平面障碍物计算，不模拟真实摩擦、碰撞或动态避障。</p></details></main>
 <script>
 
 'use strict'
@@ -48,43 +98,138 @@ function texture(w,h,fn){
 }
 let seed=83
 function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
-const floor=texture(1400,1880,(g,w,h)=>{
- g.translate(w/2,h/2)
- g.fillStyle='#8c979d';g.fillRect(-700,-940,w,h)
- for(let a=-700;a<700;a+=100)for(let b=-940;b<940;b+=100){
- g.fillStyle='rgba(25,35,45,'+(.03+rnd()*.06)+')';g.fillRect(a,b,99,99)}
- g.lineJoin='round';g.strokeStyle='#535e65';g.lineWidth=222;g.strokeRect(-360,-530,720,1060)
- g.strokeStyle='#e7ba44';g.lineWidth=5;g.strokeRect(-466,-636,932,1272);g.strokeRect(-254,-424,508,848)
- g.lineWidth=3;g.strokeStyle='#c5d1d2';g.setLineDash([26,30]);g.strokeRect(-360,-530,720,1060);g.setLineDash([])
- for(const [a,b] of stations.slice(0,4)){
- g.save();g.translate(a*100,b*100);if(b>0)g.rotate(pi)
- g.fillStyle='#157e71';g.fillRect(-185,-365,370,248);g.lineWidth=6;g.strokeStyle='#f5c345';g.strokeRect(-185,-365,370,248)
- g.fillStyle='#f8f6eb';for(let i=-90;i<=90;i+=30)g.fillRect(i-6,115,14,62)
- for(let i=-165;i<170;i+=28){g.fillStyle='#25303a';g.fillRect(i,-128,14,17)}
- g.restore()}
- g.fillStyle='#46515b';g.fillRect(-202,-352,404,704);g.strokeStyle='#edbc47';g.strokeRect(-202,-352,404,704)
- for(let i=-350;i<350;i+=32){g.fillStyle='#d6a943';g.fillRect(-199,i,12,16);g.fillRect(187,i,12,16)}
- for(let side of [-1,1]){g.save();g.translate(side*360,0);g.rotate(side*pi/2);g.fillStyle='#ecebe2';g.font='bold 32px Liberation Sans, Arial';g.textAlign='center';g.fillText('KEEP   CLEAR',0,-37);g.restore()}
- g.fillStyle='#347769';g.fillRect(480,-187,215,374);g.strokeStyle='#edb847';g.lineWidth=5;g.strokeRect(480,-187,215,374);for(let j=0;j<115000;j++){g.fillStyle=rnd()>.5?'#0d1d2912':'#ffffff13';g.fillRect(rnd()*1400-700,rnd()*1880-940,2,2)}
- for(const [a,b,rx,ry] of [[0,0,346,603],...stations.slice(0,4).map(([a,b])=>[a*100,b*147,316,164]),[-614,0,118,1000],[614,0,118,1000]]){
- g.save();g.shadowColor='#111c24c9';g.shadowBlur=43;g.fillStyle='#38464c';g.fillRect(a-rx/2,b-ry/2,rx,ry);g.restore()}
-})
-const boards=['CHARGING','LOADING DOCK','LAB A','PRODUCTION','LAB B','PROCESS  01'].map((s,i)=>texture(512,128,(g,w,h)=>{
- g.fillStyle='#f1f1e9';g.fillRect(0,0,w,h);g.fillStyle=i===1?'#edb736':i===4?'#2a5992':'#147967';g.fillRect(0,0,100,h);g.fillStyle=i===1?'#242c35':'white';g.textAlign='center';g.font='bold 56px Liberation Sans, Arial';g.fillText('0'+i,50,83);g.fillStyle='#1a3041';g.font='bold 48px Liberation Sans, Arial';g.fillText(s,306,82,370)
-}))
+const copy=o=>JSON.parse(JSON.stringify(o)),snap=n=>Math.round(n*5)/5
+const palette={red:'#f8806f',blue:'#74baff',green:'#68dfb1',yellow:'#f4c258'}
+const dirs=['North','East','South','West']
+let design,draft,selected=0,editing=false,undoStack=[],dragItem=null,route=[],legGoal=null,routeLen=0,blocks=[],version=0,layoutStatus=''
+const station=(name,x,y,d=0)=>({name,x,y,d}),ob=(kind,x,y,w,h)=>({kind,x,y,w,h})
+function sample(v='4'){
+ let zones=[station('Home',-3.6,5.2,2),station('Loading dock',-3.6,-5.2),station('Lab A',3.6,-5.2),station('Production',3.6,5.2,2),station('Lab B',3.6,0,1)]
+ let boxes=[ob('tank',0,0,3.2,5.6),ob('rack',-6,0,1.2,7.2),ob('rack',6,-4.6,1.2,3.4),ob('rack',6,4.6,1.2,3.4)]
+ let cargo=[{id:'R1',color:'red',z:1,s:0},{id:'R2',color:'red',z:v==='4'?2:1,s:1},{id:'B1',color:'blue',z:v==='4'?3:1,s:2}]
+ if(v==='0'||v==='1')cargo=cargo.filter(q=>q.color==='blue'||v==='1'&&q.id==='R1')
+ if(v==='detour'){
+ zones=[station('Home',-3.8,2.6),station('Receiving',-3.6,4.8,2),station('Clean lab',3.6,-5.4),station('Packing',3.6,4.8,2),station('Storage',-3.6,-5.4)]
+ boxes=[ob('wall',-1.8,0,9,.8),ob('rack',-5.6,-2.8,1.2,3),ob('tank',.2,-4.2,2,3),ob('rack',.4,4.8,1.2,2)]
+ cargo=[{id:'S1',color:'green',z:1,s:1},{id:'K2',color:'yellow',z:4,s:0}]
+ }
+ if(v==='empty'){zones=[station('Home',0,6.8),station('Source',-3.6,-5.2),station('Target',3.6,-5.2)];boxes=[];cargo=[{id:'R1',color:'red',z:1,s:1}]}
+ return {format:6,zones,boxes,cargo,start:v==='4'?2:0,blind:v==='3'}
+}
+const bbox=(x,y,w,h)=>[x-w/2,y-h/2,x+w/2,y+h/2]
+function bay(q){
+ const d=q.d*pi/2
+ return bbox(q.x+2.13*sin(d),q.y-2.13*cos(d),q.d%2?1.78:3.58,q.d%2?3.58:1.78)
+}
+const rects=L=>L.zones.slice(1).map(bay).concat(L.boxes.map(q=>bbox(q.x,q.y,q.w,q.h)))
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+const R=1.03
+function expanded(L){return rects(L).map(([a,b,c,d])=>[a-R,b-R,c+R,d+R])}
+function safe(p,B){
+ const [a,b]=p;return Math.abs(a)<=5.65&&Math.abs(b)<=8.01&&!B.some(r=>a>=r[0]&&a<=r[2]&&b>=r[1]&&b<=r[3])
+}
+function clearLine(a,b,B){
+ const dx=b[0]-a[0],dy=b[1]-a[1]
+ for(const [x1,y1,x2,y2] of B){
+ let l=0,h=1
+ if(!dx){if(a[0]<x1||a[0]>x2)continue}
+ else{const p=(x1-a[0])/dx,q=(x2-a[0])/dx;l=Math.max(l,Math.min(p,q));h=Math.min(h,Math.max(p,q))}
+ if(!dy){if(a[1]<y1||a[1]>y2)continue}
+ else{const p=(y1-a[1])/dy,q=(y2-a[1])/dy;l=Math.max(l,Math.min(p,q));h=Math.min(h,Math.max(p,q))}
+ if(l<=h+1e-8)return false
+ }
+ return true
+}
+// A* on a 20 cm lattice. Check complete segments, including diagonals and shortcut edges.
+function path(a,b,B=blocks){
+ if(!safe(a,B)||!safe(b,B))return null
+ if(clearLine(a,b,B))return dist(a,b)<1e-6?[a]:[a,b]
+ const key=([u,v])=>Math.round(u*5)+35+71*(Math.round(v*5)+47),start=key(a),goal=key(b)
+ const point=k=>k===start?a:[(k%71-35)/5,(Math.floor(k/71)-47)/5]
+ const g=new Float64Array(6800).fill(Infinity),prev=new Int32Array(6800).fill(-1),closed=new Uint8Array(6800),heap=[]
+ function push(k,f){let i=heap.length;while(i&&heap[(i-1)>>1][1]>f){heap[i]=heap[(i-1)>>1];i=(i-1)>>1}heap[i]=[k,f]}
+ function pop(){let k=heap[0][0],v=heap.pop();if(heap.length){let i=0;while(i*2+1<heap.length){let j=i*2+1;if(j+1<heap.length&&heap[j+1][1]<heap[j][1])j++;if(heap[j][1]>=v[1])break;heap[i]=heap[j];i=j}heap[i]=v}return k}
+ push(start,0);g[start]=0
+ while(heap.length){
+ let k=pop();if(closed[k])continue;closed[k]=1
+ if(k===goal){
+ let pts=[b];while(k!==start){k=prev[k];pts.push(point(k))}
+ pts.reverse();let out=[a]
+ for(let i=0;i<pts.length-1;){let j=pts.length-1;while(j>i+1&&!clearLine(pts[i],pts[j],B))j--;out.push(pts[j]);i=j}
+ return out
+ }
+ const p=point(k)
+ for(let delta of [1,-1,71,-71,70,-70,72,-72]){
+ let j=k+delta;if(closed[j])continue
+ const q=point(j),cost=g[k]+dist(p,q)
+ if(cost>=g[j]||!safe(q,B)||!clearLine(p,q,B))continue
+ g[j]=cost;prev[j]=k;push(j,cost+dist(q,b))
+ }
+ }
+ return null
+}
+const lengthOf=p=>p.slice(1).reduce((n,q,i)=>n+dist(q,p[i]),0)
+const pos=q=>[q.x,q.y]
+function check(L,structOnly=false){
+ if(!L||L.format!==6||!Array.isArray(L.zones)||!Array.isArray(L.boxes)||!Array.isArray(L.cargo)||L.zones.length<1||L.zones.length>9||L.boxes.length>36||L.cargo.length>24||!Number.isInteger(L.start)||!L.zones[L.start])return 'Invalid V6 layout file.'
+ const grid=n=>Number.isFinite(n)&&Math.abs(n)<=20&&Math.abs(snap(n)-n)<1e-6
+ for(const q of L.zones)if(!q||!grid(q.x)||!grid(q.y)||!Number.isInteger(q.d)||q.d<0||q.d>3||typeof q.name!=='string'||!/^[\p{L}\p{N} _-]{1,22}$/u.test(q.name)||!q.name.trim())return 'Use a 1–22 character station name and 0.2 m coordinates.'
+ for(const q of L.boxes)if(!q||!grid(q.x)||!grid(q.y)||!grid(q.w)||!grid(q.h)||Math.min(q.w,q.h)<.4||!['rack','wall','tank'].includes(q.kind))return 'Obstacle sizes must be at least 0.4 m, in 0.2 m steps.'
+ for(const q of L.cargo)if(!q||typeof q.id!=='string'||!/^[A-Z][A-Z0-9]{0,4}[0-9]$/.test(q.id)||!Object.keys(palette).includes(q.color)||!Number.isInteger(q.z)||q.z<1||!L.zones[q.z]||![0,1,2].includes(q.s))return 'Crate ID must start with a letter and end in a digit, e.g. R2 or KIT12 (2–6 characters).'
+ if(structOnly)return ''
+ if(L.zones.length<3)return 'Add at least two cargo stations.'
+ if(!L.cargo.length)return 'Place at least one crate.'
+ for(let group of [L.zones.map(q=>q.name.trim().toLowerCase()).concat(L.cargo.map(q=>q.id.toLowerCase())),L.cargo.map(q=>q.z+'-'+q.s)])if(new Set(group).size!==group.length)return 'Use unique names, crate IDs and slots.'
+ const rs=rects(L),B=expanded(L),desc=i=>i<L.zones.length-1?L.zones[i+1].name:'Obstacle '+(i-L.zones.length+2)
+ for(let [i,[a,b,c,d]] of rs.entries()){
+ if(a< -6.76||b< -9||c>6.76||d>9)return desc(i)+' extends outside the floor.'
+ for(let j=0;j<i;j++){let r=rs[j];if(a<r[2]-.001&&c>r[0]+.001&&b<r[3]-.001&&d>r[1]+.001)return desc(i)+' overlaps '+desc(j)+'.'}
+ }
+ for(let [i,q] of L.zones.entries()){
+ if(!safe(pos(q),B))return q.name+' needs more docking clearance.'
+ if(L.zones.slice(0,i).some(t=>dist(pos(q),pos(t))<1.1))return 'Separate the stopping points around '+q.name+'.'
+ // Reserve a corridor for the complete arm sweep to all three slots.
+ if(i){const d=q.d*pi/2,h=bbox(q.x+.85*sin(d),q.y-.85*cos(d),q.d%2?1.9:2.78,q.d%2?2.78:1.9)
+ if(rs.some((r,j)=>j!==i-1&&r[0]<h[2]&&r[2]>h[0]&&r[1]<h[3]&&r[3]>h[1]))return 'Clear the gripper approach at '+q.name+'.'}
+ }
+ return ''
+}
+function connections(L){
+ const B=expanded(L),root=pos(L.zones[L.start])
+ return L.zones.map(q=>path(root,pos(q),B))
+}
 
-const ids={}
-for(const id of slots)ids[id]=texture(500,310,(g,w,h)=>{
- g.fillStyle='#faf8ef';g.fillRect(0,0,w,h);g.fillStyle='#122331';g.font='bold 34px Arial';g.fillText('VC   /   MATERIALS    0'+(slots.indexOf(id)+1),18,42);g.fillRect(15,58,470,5)
- g.font='bold 182px Arial';g.fillText(id,11,211);g.font='bold 32px Arial';g.fillText('BAY   01',294,126);g.fillText('A  /  00'+(slots.indexOf(id)+1),294,181)
- for(let j=18;j<478;j+=8)g.fillRect(j,235,1+(j*j%7),53)
-})
-const atlas=texture(2048,2048,(g)=>{
- ;[floor,...boards,...Object.values(ids)].forEach((c,i)=>{
- const u=i?1424:1,v=i?i<=6?4+136*(i-1):836+(i-7)*320:1
- c.region=[u,v,c.width,c.height];g.drawImage(c,u,v)
+let atlas,fixed,ids,boards,floor
+function textures(){
+ seed=83
+ floor=texture(1400,1880,(g,w,h)=>{
+ g.translate(700,940);g.fillStyle='#77848d';g.fillRect(-700,-940,w,h)
+ for(let a=-700;a<700;a+=100)for(let b=-940;b<940;b+=100){g.fillStyle='rgba(26,34,40,'+(.06+rnd()*.09)+')';g.fillRect(a,b,99,99)}
+ g.strokeStyle='#d4b04a';g.lineWidth=5;g.strokeRect(-659,-893,1318,1786)
+ for(let [i,q] of design.zones.entries()){
+ g.save();g.translate(q.x*100,q.y*100);g.rotate(q.d*pi/2)
+ if(i){g.fillStyle='#24746b';g.fillRect(-179,-302,358,178);g.strokeRect(-179,-302,358,178)
+ for(let j=-165;j<170;j+=30){g.fillStyle='#293339';g.fillRect(j,-140,15,15)}}
+ g.strokeStyle='#c3d0cf';g.lineWidth=3;g.setLineDash([18,11]);g.strokeRect(-77,-87,154,174)
+ g.fillStyle='#f0e6c8';g.font='bold 22px Arial';g.textAlign='center';g.fillText(i?'STOP  0'+i:'HOME',0,9);g.restore()
+ }
+ for(let o of design.boxes){g.fillStyle='#303b40';g.fillRect((o.x-o.w/2)*100,(o.y-o.h/2)*100,o.w*100,o.h*100);g.strokeRect((o.x-o.w/2)*100,(o.y-o.h/2)*100,o.w*100,o.h*100)}
+ for(let j=0;j<62000;j++){g.fillStyle=rnd()>.5?'#0d1d2912':'#ffffff13';g.fillRect(rnd()*1400-700,rnd()*1880-940,2,2)}
  })
-})
+ boards=names.map((s,i)=>texture(512,118,(g,w,h)=>{
+ g.fillStyle='#f4f4ec';g.fillRect(0,0,w,h);g.fillStyle='#17695f';g.fillRect(0,0,95,h);g.fillStyle='white';g.textAlign='center';g.font='bold 46px Arial';g.fillText('0'+i,47,76);g.fillStyle='#182b39';g.font='bold 48px Arial';g.fillText(s.toUpperCase(),301,78,378)
+ }))
+ ids=Object.create(null)
+ design.cargo.forEach(({id})=>ids[id]=texture(197,124,(g,w,h)=>{
+ g.fillStyle='#faf8ef';g.fillRect(0,0,w,h);g.fillStyle='#122331';g.font='bold 14px Arial';g.fillText('VC  /  MATERIALS',8,17);g.fillRect(8,24,180,2)
+ g.font='bold 69px Arial';g.fillText(id,6,87,183);for(let j=8;j<188;j+=4)g.fillRect(j,96,1+(j*j%3),19)
+ }))
+ atlas=texture(2048,2048,g=>{
+ function put(c,u,v){c.region=[u,v,c.width,c.height];g.drawImage(c,u,v)}
+ put(floor,1,1);boards.slice(1).forEach((c,i)=>put(c,1416,2+i*124));Object.values(ids).forEach((c,i)=>put(c,1416+i%3*207,1000+Math.floor(i/3)*130))
+ })
+ colorsRGB.clear()
+}
 let faces=[]
 function face(p,c,k=1){faces.push({p,c})}
 function plane(a,b,z,w,d,m){face([[a-w/2,b-d/2,z],[a+w/2,b-d/2,z],[a+w/2,b+d/2,z],[a-w/2,b+d/2,z]],m)}
@@ -100,7 +245,8 @@ function tank(a,b,z,r,h,c){
  p.forEach((u,i)=>{let v=p[(i+1)%36];face([u,v,[v[0],v[1],z],[u[0],u[1],z]],c,.73+.24*sin((i-1)*pi/8)+.16*(i===5))})
  face(p,c,1.07)
 }
-plane(0,0,0,14,18.8,floor)
+function rebuild(){
+ textures();faces=[];plane(0,0,0,14,18.8,floor)
 for(let s of [-1,1]){
  box(0,s*9.42,0,14,.08,5,'a2b1b7');box(s*7.04,0,0,.08,18.8,5,'9faeb5')
  for(let z of [.15,2.6,4.4]){box(0,s*9.3,z,14,.12,.14,'415361');box(s*6.92,0,z,.12,18.7,.14,'415361')}
@@ -109,20 +255,11 @@ for(let s of [-1,1]){
  box(s*6.93,i+1,2.86,.08,1.8,1.28,'e8f4ff')
  box(s*6.89,i+1,3.44,.1,1.8,.055,'728899')
  }
- for(let i=-4;i<=4;i+=4){if(i===0&&s===1)continue;
- box(s*6.63,i,0,.15,.15,2.2,'263843');box(s*5.62,i,0,.15,.15,2.2,'e29733')
- for(let z of [.15,1.15,2.15])box(s*6.15,i,z,1.17,3.94,.085,'bd7325')
- for(let j=-1;j<=1;j++)for(let z of [.24,1.24]){
- let h=.42+rnd()*.39
- box(s*6.13,i+j,z,.9,.86,h,rnd()>.35?'bb9262':'49717c');box(s*5.67,i+j,z+.13,.02,.38,.19,'e6e1c9')
- box(s*6.13,i+j,z+h,.87,.09,.014,'dac49f')
- }}
  for(let a of [-4,0,4]){box(a,0,4.52,.17,18.7,.14,'354450');box(a,s*4,4.38,.23,5.3,.09,'f7ffff')}
 }
-for(let i=0;i<5;i++){
- let first=faces.length;let [a,b]=i===4?[0,-3.6]:stations[i],s=b<0?1:-1
- b-=s*2.06
- box(a,b,0,3,1.38,.18,'263740');box(a,b,.18,3.1,1.44,.1,'ebb938')
+for(let i=1;i<names.length;i++){
+ let first=faces.length,a=0,b=-2.06,s=1
+  box(a,b,0,3,1.38,.18,'263740');box(a,b,.18,3.1,1.44,.1,'ebb938')
  for(let j=-7;j<=7;j++)box(a+j*.195,b,.28,.155,1.3,.04,'a7b9bb')
  for(let j of [-1,1]){
  box(a+j*1.24,b-s*.84,0,.08,.08,2.46,'364552')
@@ -131,66 +268,40 @@ for(let i=0;i<5;i++){
  box(a,b-s*.84,1.57,3.06,.12,.84,'1c2e38')
  sign(a,b-s*.76,1.62,2.96,.74,boards[i],s)
  
- if(i===0){box(a,b,.32,1.46,.8,.72,'d4dcda');box(a,b-.41,.52,1.1,.05,.41,'263841');box(a,b-.45,.7,.68,.04,.06,'3edfac')}
-if(i===4)for(const f of faces.slice(first))f.p=f.p.map(([x,y,z])=>[-y,x,z])
+ convert(first,headings[i],...xy[i])
 }
-box(0,0,0,3.44,6.04,.25,'273a44')
-for(let j of [-1,1]){
- for(let s of [-1,1]){
- let a=.82*s,b=1.62*j
- tank(a,b,.25,.7,1.97,'b8c5c9')
- for(let z of [.36,1.17,2.08])tank(a,b,z,.72,.085,'536b77')
- tank(a,b,2.22,.54,.11,'a5b6ba');tank(a,b,2.33,.24,.14,'394d56')
- box(a,b,2.47,.18,.18,.45,'c09739');box(a,b/2,2.84,.18,1.86,.16,'d6a236')
+for(let o of design.boxes){
+ const {x:a,y:b,w,h}=o
+ if(o.kind==='tank'){
+ box(a,b,0,w,h,.18,'2a3c46')
+ let n=Math.max(1,Math.floor(Math.max(w,h)/Math.min(w,h))),r=Math.min(w,h)*.39
+ for(let i=0;i<n;i++){
+ let t=(i+.5)/n-.5,u=a+(w>h?t*w:0),v=b+(h>=w?t*h:0)
+ tank(u,v,.18,r,1.85,'a4b7c0')
+ for(let z of [.26,1.05,1.88])tank(u,v,z,r*1.035,.075,'495e6b')
+ tank(u,v,2.03,r*.8,.12,'9eaeb7');tank(u,v,2.15,r*.3,.22,'926737')
  }
- box(0,j*2.8,.25,2.96,.28,1.28,'d9e0df');sign(0,j*2.95,.61,2.26,.57,boards[5],j)
- for(let i=-3;i<=3;i++)box(j*1.78,i*.9,.2,.06,.06,.98,'efaa2c')
- for(let z of [.68,1.17])box(j*1.78,0,z,.065,5.5,.065,'ffbf36')
-}
-box(0,0,2.82,2,.22,.2,'d8a138')
-for(let s of [-1,1]){
-for(let i=-6;i<=6;i+=2){
- box(i,s*9.19,.02,.1,.09,2.6,'586876')
- for(let z of [2.71,2.78,4.16])box(s*6.8,i,z,.05,2,.032,'637384')
-}
-for(let i=-5;i<=5;i++){
- if(s===1&&Math.abs(i)<2)continue
- for(let h of [0.15,1.15,2.15]){
- box(s*5.55,i,h,.045,.97,.09,'995029')
- box(s*5.52,i,h,.018,.24,.082,'ece8d7')
- for(let j=0;j<10;j++)box(s*5.505,i-.09+j*.015,h+.025,.012,.007,.045,'212a30')
+ }else if(o.kind==='wall'){
+ box(a,b,0,w,h,1.46,'637887')
+ for(let z of [.12,1.19,1.46])box(a,b,z,w+.005,h+.005,.085,'e7ad39')
+ for(let u of [-1,1])for(let v of [-1,1])box(a+u*(w/2-.055),b+v*(h/2-.055),0,.11,.11,1.58,'263747')
+ }else{
+ for(let u of [-1,1])for(let v of [-1,1])box(a+u*(w/2-.05),b+v*(h/2-.05),0,.10,.10,2.4,'324855')
+ for(let z of [.14,1.18,2.22])box(a,b,z,w,h,.085,'c47c30')
+ const nx=Math.ceil(w/1.2),ny=Math.ceil(h/1.2)
+ for(let z of [.23,1.27])for(let u=0;u<nx;u++)for(let v=0;v<ny;v++){
+ let X=a-w/2+w/nx*(u+.5),Y=b-h/2+h/ny*(v+.5),H=.43+rnd()*.4
+ box(X,Y,z,w/nx*.76,h/ny*.76,H,rnd()>.3?'af8b62':'506c7a')
+ box(X,Y,z+H,.074,h/ny*.76,.012,'d2b995')
+ }
  }
 }
-for(let t of [1]){
- for(let z of [2.6,2.74,2.88,3.02])box(0,s*9.14,z,13.6,.09,.08,'667579')
- for(let k=0;k<7;k++)box(6*t,0,4.58+k*.04,.08,18.6,.035,'899398')
-}
-if(s===1)for(let j=-4;j<=4;j++){box(0,j*2,4.8,13.95,.09,.13,'79828d')}
-}
-// Geometry in facility coordinates. Local +v points forward.
-const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s]
-const len=a=>Math.hypot(...a),unit=a=>mul(a,1/(len(a)||1)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
-const mix=(a,b,t)=>add(a,mul(sub(b,a),t)),clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>clamp(t)**2*(3-2*clamp(t))
-function tube(a,b,r,c,n=16,r2=r){
- let z=unit(sub(b,a)),u=unit(cross(z,Math.abs(z[2])<.9?[0,0,1]:[0,1,0])),v=cross(u,z)
- let p=[],q=[],ns=[]
- for(let i=0;i<n;i++){let t=i*2*pi/n,m=add(mul(u,cos(t)),mul(v,sin(t)));p.push(add(a,mul(m,r)));q.push(add(b,mul(m,r2)));ns.push(m)}
- for(let i=0;i<n;i++){let j=(i+1)%n;faces.push({p:[p[i],p[j],q[j],q[i]],c,ns:[ns[i],ns[j],ns[j],ns[i]]})}
- face(q,c);face(p,c)
-}
-const black='1b242d',steel='909da5',chrome='c1ccd3',gold='ec9d26',light='bcfff2',rubber='161b20',bone='e5e6e1'
 box(0,0,5.15,14,18.9,.08,'73828d')
 for(let a of [-1,1]){
  for(let b of [-1,1]){
  for(let i=-2;i<=2;i++){
  let u=a*3.6+i*.33; tube([u,b*9.01,.05],[u,b*9.01,3.5],.035,steel,8)
  }
- let u=a*.82,v=b*1.62
- for(let k=0;k<12;k++){const t=k*pi/6;tank(u+.59*cos(t),v+.59*sin(t),2.165,.029,.035,black)}
- tube([u,v,2.34],[u,v,2.58],.15,steel)
- tube([u,v,2.58],[u,b*2.5,2.58],.1,chrome)
- tube([u,b*2.5,2.58],[u,b*2.5,.4],.1,chrome)
- for(let z of [1.6,1.68,2.44])tank(u,b*2.5,z,.132,.044,'9b3b29')
  }
  for(let j=-4;j<=4;j++){
  tube([a*2.6,j*2,4.8],[a*2.6,j*2,4.34],.027,black,6)
@@ -205,24 +316,30 @@ for(let side of [-1,1]){
   for(let z of [3.53,3.67])tube([-6.7,y,z],[6.7,y,z],.055,'844235',10)
   for(let i=-6;i<=6;i+=2)box(i,y,3.41,.054,.17,.39,steel)
  }
- for(let y of [-1,1]){
- let xx=side*.82,yy=y*1.62
- for(let k of [0,1,2]){
- let h=1.2+k*.18
- tube([xx,yy,h],[xx+side*.78,yy,h],.027,chrome,9)
- }
- }
 }
-const fixed=faces
+fixed=faces;version++;if(gpu)gpu.rebuild();dirty=true
+}
+// Geometry in facility coordinates. Local +v points forward.
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s]
+const len=a=>Math.hypot(...a),unit=a=>mul(a,1/(len(a)||1)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+const mix=(a,b,t)=>add(a,mul(sub(b,a),t)),clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>clamp(t)**2*(3-2*clamp(t))
+function tube(a,b,r,c,n=16,r2=r){
+ let z=unit(sub(b,a)),u=unit(cross(z,Math.abs(z[2])<.9?[0,0,1]:[0,1,0])),v=cross(u,z)
+ let p=[],q=[],ns=[]
+ for(let i=0;i<n;i++){let t=i*2*pi/n,m=add(mul(u,cos(t)),mul(v,sin(t)));p.push(add(a,mul(m,r)));q.push(add(b,mul(m,r2)));ns.push(m)}
+ for(let i=0;i<n;i++){let j=(i+1)%n;faces.push({p:[p[i],p[j],q[j],q[i]],c,ns:[ns[i],ns[j],ns[j],ns[i]]})}
+ face(q,c);face(p,c)
+}
+const black='1b242d',steel='909da5',chrome='c1ccd3',gold='ec9d26',light='bcfff2',rubber='161b20',bone='e5e6e1'
 function world(u,v,z,A=angle,X=x,Y=y){return [X+u*cos(A)+v*sin(A),Y+u*sin(A)-v*cos(A),z]}
 const toWorld=p=>world(...p)
 function convert(start,A,X,Y){
  for(let j=start;j<faces.length;j++){let f=faces[j];f.p=f.p.map(([a,b,z])=>world(a,-b,z,A,X,Y));if(f.ns)f.ns=f.ns.map(([a,b,z])=>world(a,-b,z,A,0,0))}
 }
-const slot=o=>(slots.indexOf(o.id)-1)*.89
+const slot=o=>(o.s-1)*.89
 function crate(o){
  const a=o.z<0?angle:headings[o.z],p=o.z<0?toWorld(hand):world(slot(o),1.93,.32,a,...xy[o.z])
- const start=faces.length,c=o.color==='red'?'ac3725':'265a93',rim=o.color==='red'?'86281f':'173956'
+ const start=faces.length,c={red:'ac3725',blue:'265a93',green:'258866',yellow:'d59a27'}[o.color],rim={red:'86281f',blue:'173956',green:'175642',yellow:'9a6516'}[o.color]
  box(0,0,.015,.60,.56,.49,c);box(0,0,0,.61,.56,.035,black)
  box(0,0,.48,.632,.59,.035,rim);box(0,0,.512,.64,.60,.058,c)
  box(0,0,.57,.55,.52,.012,rim)
@@ -316,7 +433,15 @@ function manipulator(){
  convert(start,angle,x,y)
 }
 function dynamic(){
- faces=[];chassis();manipulator();items.forEach(crate)
+ faces=[]
+ for(const [p,color] of [[job?.preview,'f5c651'],[[[x,y],...route],'61ffcf']]){
+ if(!p)continue
+ for(let j=1;j<p.length;j++){
+ let a=p[j-1],b=p[j],d=dist(a,b)
+ if(d>.02)box((a[0]+b[0])/2,(a[1]+b[1])/2,.008,d,.063,.009,color,Math.atan2(b[1]-a[1],b[0]-a[0]))
+ }
+ }
+ chassis();manipulator();items.forEach(crate)
  return faces
 }
 const VS=`#version 300 es
@@ -490,7 +615,9 @@ function initGL(){
  for(let k of ['eye','dir','rightVec','vertical','base'])gl.uniform3fv(U[k],c[k])
  gl.uniform2fv(U.scale,c.scale);gl.uniform1i(U.mode,c.mode);both()
  }
- return function display(ch){
+ display.rebuild=()=>{hall.upload(mesh(fixed),gl.STATIC_DRAW);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas);gl.generateMipmap(gl.TEXTURE_2D)}
+ return display
+ function display(ch){
  const w=canvas.width,h=canvas.height
  moving.upload(mesh(dynamic()),gl.DYNAMIC_DRAW)
  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,size,size)
@@ -503,20 +630,185 @@ function initGL(){
  }
 }
 function errorGL(e){$('warn').hidden=false;$('warn').textContent=String(e);console.error(e)}
-function mini(){
- const c=$('mini'),g=c.getContext('2d')
- c.hidden=mode==='multi'||mode==='top'
- g.fillStyle='#0b1723e6';g.fillRect(0,0,250,312)
- g.lineWidth=12;g.strokeStyle='#3b5061';g.strokeRect(49,51,152,210)
- g.strokeStyle='#8b9ea9';g.lineWidth=2;g.setLineDash([7,9]);g.strokeRect(49,51,152,210);g.setLineDash([])
- g.textAlign='center';g.font='bold 21px Arial'
- const X=a=>125+a*152/7.2,Y=b=>156+b*210/10.6
- xy.forEach(([u,v],i)=>{
- let a=X(u),b=Y(v);g.fillStyle=job&&(job.to===i||job.source===i)?'#ffcd78':'#e4f0f6'
- g.fillText(['HOME','DOCK','A','PROD','B'][i],i===4?a-28:a,b+(i===4?6:v>0?36:-21))
- g.beginPath();g.arc(a,b,6,0,2*pi);g.fill()
+const zoneIndex=()=>selected<draft.zones.length
+const current=()=>zoneIndex()?draft.zones[selected]:draft.boxes[selected-draft.zones.length]
+const board=$('board'),G=board.getContext('2d')
+let undo=[],testRoute=null
+function label(g,t,x,y,color,size=18,w=180){
+ g.font='600 '+size+'px Arial,sans-serif';g.textBaseline='middle';g.textAlign='center';g.fillStyle=color;g.fillText(t,x,y,w)
+}
+function plot(g,L,small=false,paths=[]){
+ const sc=g.canvas.width/14,X=u=>(7+u)*sc,Y=v=>(9.4+v)*sc
+ g.save();g.fillStyle='#0c161f';g.fillRect(0,0,g.canvas.width,g.canvas.height)
+ function line(p,c,w,dash=[]){g.beginPath();p.forEach(([a,b],i)=>i?g.lineTo(X(a),Y(b)):g.moveTo(X(a),Y(b)));g.setLineDash(dash);g.strokeStyle=c;g.lineWidth=w;g.stroke();g.setLineDash([])}
+ function rect([a,b,c,d],fill,edge,width=2){g.fillStyle=fill;g.fillRect(X(a),Y(b),(c-a)*sc,(d-b)*sc);if(edge){g.strokeStyle=edge;g.lineWidth=width;g.strokeRect(X(a),Y(b),(c-a)*sc,(d-b)*sc)}}
+ if(!small){
+ for(let k=-35;k<=35;k++)line([[k/5,-9.4],[k/5,9.4]],k%5?'#14222d':'#233646',1)
+ for(let k=-47;k<=47;k++)line([[-7,k/5],[7,k/5]],k%5?'#14222d':'#233646',1)
+ if($('clearance').checked){for(const r of expanded(L))rect(r,'#ffb2640c','#af875155',1);rect([-5.65,-8.01,5.65,8.01],'#0000','#926c4766',2)}
+ }
+ L.boxes.forEach((o,j)=>{
+ const b=bbox(o.x,o.y,o.w,o.h),sel=!small&&selected===L.zones.length+j
+ rect(b,o.kind==='tank'?'#3a5163':'#594632',sel?'#fff5ce':'#e6a35d',sel?5:2)
+ if(!small){
+ if(o.kind==='tank'){g.beginPath();g.arc(X(o.x),Y(o.y),Math.min(o.w,o.h)*sc*.39,0,2*pi);g.strokeStyle='#a6becf';g.stroke()}
+ else for(let k=1;k<Math.max(o.w,o.h)*2;k++){let t=k*.5
+ line(o.w>o.h?[[b[0]+t,b[1]],[b[0]+t,b[3]]]:[[b[0],b[1]+t],[b[2],b[1]+t]],'#ffc27950',2)}
+ label(g,o.kind.toUpperCase()+' '+(j+1),X(o.x),Y(o.y),'#ffe1ad',16,o.w*sc-5)
+ }
  })
- g.save();g.translate(X(x),Y(y));g.rotate(angle);g.fillStyle='#63ffdc';g.beginPath();g.moveTo(0,-20);g.lineTo(14,14);g.lineTo(0,8);g.lineTo(-14,14);g.closePath();g.fill();g.restore()
+ for(let [p,color] of paths)if(p?.length>1){line(p,'#07121a',small?7:11);line(p,color,small?4:6);for(let q of p.slice(1,-1)){g.fillStyle=color;g.beginPath();g.arc(X(q[0]),Y(q[1]),small?3:6,0,pi*2);g.fill()}}
+ L.zones.forEach((q,i)=>{
+ const a=X(q.x),b=Y(q.y),d=q.d*pi/2,sel=!small&&i===selected
+ const color=sel?'#ffdf91':'#69d6c0'
+ if(i){
+ rect(bay(q),sel?'#504632':'#16413f',color,sel?5:2)
+ line([pos(q),[q.x+1.3*sin(d),q.y-1.3*cos(d)]],color,small?2:3)
+ g.save();g.translate(a,b);g.rotate(d);g.fillStyle=color;g.beginPath();g.moveTo(0,-1.33*sc);g.lineTo(-.15*sc,-sc);g.lineTo(.15*sc,-sc);g.fill()
+ if(!small){
+ g.save();g.translate(0,-2.6*sc);if(q.d===2)g.rotate(pi);label(g,q.name,0,0,'#f5faf9',20,198);g.restore()
+ for(let s=0;s<3;s++){
+ let obj=L.cargo.find(o=>o.z===i&&o.s===s),u=(s-1)*.96*sc
+ g.fillStyle=obj?palette[obj.color]||'#becbd2':'#0d232a';g.fillRect(u-26,-2.25*sc,52,39)
+ if(obj){g.save();g.translate(u,-1.92*sc);if(q.d===2)g.rotate(pi);label(g,obj.id,0,0,'#0c1c21',17,48);g.restore()}
+ }
+ }
+ g.restore()
+ }
+ g.fillStyle='#0c1c21';g.strokeStyle=color;g.lineWidth=sel?5:2;g.beginPath();g.arc(a,b,small?10:20,0,2*pi);g.fill();g.stroke()
+ label(g,''+i,a,b,color,small?13:19)
+ if(!small&&i===L.start){g.strokeStyle='#e8faf7';g.lineWidth=2;g.beginPath();g.arc(a,b,29,0,2*pi);g.stroke()}
+ if(!i&&!small)label(g,q.name,a,b-47,'#f1fbfa',19)
+ })
+ if(small){g.translate(X(x),Y(y));g.rotate(angle);g.fillStyle='#fff';g.beginPath();g.moveTo(0,-16);g.lineTo(11,12);g.lineTo(0,7);g.lineTo(-11,12);g.fill()}
+ else{label(g,'N ↑',32,29,'#a2c4d7',19);label(g,'14 × 18.8 m   /   GRID 0.2 m',425,1107,'#8295a5',16,350)}
+ g.restore()
+}
+function mini(){
+ const c=$('mini');c.hidden=mode==='multi'||mode==='top'
+ plot(c.getContext('2d'),design,true,[[[[x,y],...route],'#79f3d7'],[job?.preview,'#eac562']])
+}
+function opts(node,list,index=0){
+ node.replaceChildren()
+ for(let [v,label] of list){let o=document.createElement('option');o.value=v;o.textContent=label;node.append(o)}
+ node.value=String(index);if(node.selectedIndex<0)node.selectedIndex=0
+}
+function feedback(){
+ const err=check(draft),a=draft.zones[+$('origin').value],b=draft.zones[+$('target').value]
+ let msg=err;testRoute=null
+ if(!err&&a&&b){
+ testRoute=path(pos(a),pos(b),expanded(draft))
+ msg=testRoute?'A*  ·  '+lengthOf(testRoute).toFixed(1)+' m  ·  '+Math.max(0,testRoute.length-2)+' turns':'Route blocked. Widen the aisle or move an obstacle.'
+ }
+ $('diagnosis').textContent=msg;$('diagnosis').dataset.error=err||!testRoute?'1':'0'
+ $('apply').disabled=!!err
+ plot(G,draft,false,[[testRoute,'#62edcd']])
+}
+function remember(){undo.push([copy(draft),selected]);if(undo.length>50)undo.shift();$('undo').disabled=false;$('toast').textContent=''}
+function properties(){
+ const q=current(),isZ=zoneIndex(),p=$('properties')
+ const zl=draft.zones.map((z,i)=>[i,i+' · '+z.name])
+ opts($('objects'),[...zl,...draft.boxes.map((b,i)=>[i+zl.length,b.kind+' '+(i+1)])],selected)
+ opts($('origin'),zl,$('origin').value||draft.start)
+ opts($('target'),zl,$('target').value||1)
+ $('remove').disabled=selected===0;$('undo').disabled=!undo.length
+ p.replaceChildren()
+ function field(parent,title,key,type='number',options=[]){
+ let l=document.createElement('label');l.textContent=title
+ let f=document.createElement(type==='select'?'select':'input')
+ if(type==='select')opts(f,options,q[key])
+ else{f.type=type;f.value=q[key];if(type==='number')f.step='.2';else f.maxLength=22}
+ f.onchange=()=>{remember();q[key]=type==='text'?f.value.trim():snap(+f.value);properties()}
+ l.append(f);parent.append(l);return f
+ }
+ if(isZ)field(p,'Station name','name','text')
+ let pair=document.createElement('div');pair.className='pair';p.append(pair)
+ field(pair,'X · east (m)','x');field(pair,'Y · south (m)','y')
+ if(!isZ){
+ let size=document.createElement('div');size.className='pair';p.append(size);field(size,'Width (m)','w');field(size,'Depth (m)','h')
+ }else{
+ field(p,selected?'Tray direction':'Starting heading','d','select',dirs.map((n,i)=>[i,n]))
+ const start=document.createElement('button');start.textContent=selected===draft.start?'✓ Start here':'Set robot start';start.disabled=selected===draft.start
+ start.onclick=()=>{remember();draft.start=selected;properties()};p.append(start)
+ if(selected){
+ let t=document.createElement('p');t.textContent='Tray slots · ID + color. Clear ID to remove.';p.append(t)
+ for(let j=0;j<3;j++){
+ let o=draft.cargo.find(o=>o.z===selected&&o.s===j)
+ let row=document.createElement('div');row.className='slot';row.textContent='LCR'[j]
+ let input=document.createElement('input');input.placeholder='Empty';input.value=o?.id||'';input.maxLength=6
+ let color=document.createElement('select');opts(color,Object.keys(palette).map(k=>[k,k]),o?.color||'red')
+ function update(){remember();draft.cargo=draft.cargo.filter(c=>c!==o);let id=input.value.trim().toUpperCase();if(id)draft.cargo.push({id,color:color.value,z:selected,s:j});properties()}
+ input.onchange=update;color.onchange=()=>{if(input.value)update()}
+ row.append(input,color);p.append(row)
+ }}
+ }
+ feedback()
+}
+function loadDraft(l){
+ const e=check(l,true);if(e)throw Error(e)
+ if(draft)remember()
+ draft=copy(l);selected=1<l.zones.length?1:0;$('origin').value='1';$('target').value='2';properties()
+}
+$('edit').onclick=()=>{
+ if(active())return
+ draft=null;undo=[];$('toast').textContent='';loadDraft(design);$('studio').showModal()
+}
+$('closeEdit').onclick=()=>$('studio').close()
+$('objects').onchange=e=>{selected=+e.target.value;properties()}
+$('origin').onchange=$('target').onchange=$('clearance').onchange=feedback
+$('undo').onclick=()=>{if(undo.length){[draft,selected]=undo.pop();properties()}}
+$('loadSample').onclick=()=>loadDraft(sample($('pattern').value))
+$('remove').onclick=()=>{
+ if(!selected)return
+ remember()
+ if(zoneIndex()){
+ draft.zones.splice(selected,1);draft.cargo=draft.cargo.filter(o=>o.z!==selected);draft.cargo.forEach(o=>{if(o.z>selected)o.z--})
+ if(draft.start===selected)draft.start=0;else if(draft.start>selected)draft.start--
+ }else draft.boxes.splice(selected-draft.zones.length,1)
+ selected=0;properties()
+}
+$('tools').onclick=e=>{
+ const k=e.target.dataset.new;if(!k)return
+ if(k==='zone'?draft.zones.length>=9:draft.boxes.length>=36){$('toast').textContent='Limit reached.';return}
+ remember()
+ if(k==='zone'){
+ selected=draft.zones.length;let n=selected;while(draft.zones.some(q=>q.name==='Bay '+n))n++
+ draft.zones.push(station('Bay '+n,0,0))
+ }else{selected=draft.zones.length+draft.boxes.length;draft.boxes.push(ob(k,0,0,k==='tank'?2:3.2,k==='tank'?2:k==='rack'?1.2:.6))}
+ let q=current()
+ outer:for(let offset=0;offset<=16;offset++)for(let i=-offset;i<=offset;i++)for(let j=-offset;j<=offset;j++){
+ if(Math.max(Math.abs(i),Math.abs(j))!==offset)continue
+ q.x=i*.5;q.y=j*.5;q.x=snap(q.x);q.y=snap(q.y)
+ if(!check(draft))break outer
+ }
+ if(check(draft)){q.x=0;q.y=0}
+ properties()
+}
+function pointer(e){let b=board.getBoundingClientRect();return [(e.clientX-b.left)*14/b.width-7,(e.clientY-b.top)*18.8/b.height-9.4]}
+board.onpointerdown=e=>{
+ let p=pointer(e),hit=draft.zones.findIndex(q=>dist(pos(q),p)<.56)
+ if(hit<0){let j=rects(draft).findIndex(([a,b,c,d])=>p[0]>=a&&p[0]<=c&&p[1]>=b&&p[1]<=d);if(j<0)return;hit=j+1}
+ selected=hit;properties();board.setPointerCapture(e.pointerId)
+ dragItem={p,base:pos(current()),saved:false}
+}
+board.onpointermove=e=>{
+ if(!dragItem)return
+ let p=pointer(e),v=dragItem
+ if(!v.saved){if(dist(v.p,p)<.08)return;remember();v.saved=true}
+ const q=current();q.x=Math.max(-6.6,Math.min(6.6,snap(v.base[0]+p[0]-v.p[0])));q.y=Math.max(-9,Math.min(9,snap(v.base[1]+p[1]-v.p[1])))
+ plot(G,draft,false);$('diagnosis').textContent='X '+q.x+' m · Y '+q.y+' m'
+}
+board.onpointerup=board.onlostpointercapture=board.onpointercancel=()=>{if(dragItem){dragItem=null;properties()}}
+$('saveDraft').onclick=()=>{try{if(check(draft))throw Error(check(draft));localStorage.setItem('vc-layout-6',JSON.stringify(draft));$('toast').textContent='Saved on this browser.'}catch(e){$('toast').textContent=e.message}}
+$('restoreDraft').onclick=()=>{try{let l=localStorage.getItem('vc-layout-6');if(!l)throw Error('No saved layout here.');loadDraft(JSON.parse(l))}catch(e){$('toast').textContent=e.message}}
+$('export').onclick=()=>{if(check(draft)){$('toast').textContent=check(draft);return}let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}));a.download='facility.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+$('importBtn').onclick=()=>$('file').click()
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>64000)throw Error('Use a V6 JSON under 64 KB.');loadDraft(JSON.parse(await f.text()))}catch(err){$('toast').textContent=err.message}e.target.value=''}
+$('apply').onclick=()=>{
+ if(check(draft))return
+ const routes=connections(draft),blocked=draft.zones.filter((q,i)=>!routes[i])
+ if(blocked.length){$('diagnosis').textContent='No access from start to '+blocked.map(q=>q.name).join(', ')+'. Widen the route.';$('diagnosis').dataset.error='1';return}
+ design=copy(draft);$('count').value='custom';$('studio').close();reset()
 }
 function refresh(t){
  if(!gpu||!dirty)return
@@ -553,9 +845,9 @@ function draw(){
  $('stations').replaceChildren()
  names.forEach((name,i)=>{
  const d=document.createElement('div');d.tabIndex=0;d.role='button';d.style.cursor='pointer';d.title=i?'Select '+name:'Home'
- d.onclick=()=>send(job&&job.kind==='delivery'&&i?name:i?'Inspect '+name:'Return home')
+ d.onclick=()=>stationAction(i)
  d.onkeydown=e=>{if(e.key==='Enter')d.onclick()};if(loc===i&&next===null)d.className='here'
- d.innerHTML='<small>0'+i+' '+name.toUpperCase()+'</small><b>'+(i===0?(held()?'Load · '+held().id:'No payload'):(at(i).map(o=>'<strong style="color:'+(o.color==='red'?'#ff9079':'#80bdff')+'">'+o.id+'</strong>').join('')||'—'))+'</b>'
+ d.innerHTML='<small>0'+i+' '+name.toUpperCase()+'</small><b>'+(i===0?(held()?'Load · '+held().id:'No payload'):(at(i).map(o=>'<strong style="color:'+(palette[o.color])+'">'+o.id+'</strong>').join('')||'—'))+'</b>'
  $('stations').append(d)
  })
 }
@@ -568,14 +860,17 @@ function log(msg,me=false,view=false){
  }
  $('feed').append(d);$('feed').scrollTop=$('feed').scrollHeight
 }
-function photo(){log(names[loc]+' · '+at(loc).filter(o=>o.color==='red').length+' red, '+at(loc).filter(o=>o.color==='blue').length+' blue · '+(at(loc).map(tag).join(', ')||'No blocks visible')+'.',false,true)}
+function photo(){const list=at(loc);log(names[loc]+' · '+list.length+' / 3 slots · '+(list.map(tag).join(', ')||'Tray empty')+'.',false,true)}
 function active(){return ['approach','carry','visit','return'].includes(phase)}
 function render(){
  if(gpu){$('warn').hidden=phase!=='obscured';if(phase==='obscured')$('warn').textContent='Inspection camera blocked · Recheck to use the offset camera'}
  draw()
  $('state').textContent=paused?'Paused':({obscured:'View blocked',ask:'Choose a crate',dest:'Choose destination',approach:'Collecting',carry:'In transit',visit:'Navigating',return:'Returning item',ready:'Ready',done:'Complete',missing:'No match',cancelled:'Cancelled'})[phase]
  $('plan').textContent=job?(job.kind==='delivery'?((held()?tag(held()):(job.id||job.color||'Select item')+(job.source?' at '+names[job.source]:''))+' → '+(names[job.to]||'Choose destination')):'Go to '+names[job.to]):'At '+names[loc]+' · Select a crate ID to dispatch'
- $('play').disabled=!!job;const stages=['Approach','Pick','Transit','Place','Done']
+ $('edit').disabled=!!job;$('go').disabled=!!job;$('play').disabled=!!job
+ if(!job)dispatchMenus()
+ $('routeRead').textContent=job&&routeLen?routeLen.toFixed(1)+' m planned':''
+ const stages=['Approach','Pick','Transit','Place','Done']
  const current=phase==='done'?4:armTask?armTask.picking?1:3:held()?2:phase==='approach'||phase==='visit'?0:-1
  $('phases').innerHTML=stages.map((v,i)=>'<span class="'+(current===i?'on':'')+'">'+('0'+(i+1))+' '+v+'</span>').join('')
  if(armTask)$('state').textContent=paused?'Paused':gripStage+' · '+armTask.o.id
@@ -588,26 +883,97 @@ function render(){
  for(const o of job.options)chip(o.id+' · '+names[o.z],o.id)
  }else if(!active()&&phase!=='dest'){
  for(const o of items)chip(o.id+' · '+names[o.z],o.id)
- chip('Inspect A','Inspect Lab A');chip('Inspect B','Inspect Lab B');chip('Count','Count red blocks');chip('Home','Return home')
+ chip('Count','Count red blocks');chip(names[0],'Return home')
  }
  if((!armTask||armTask.picking)&&job&&job.kind==='delivery'&&!['return','obscured'].includes(phase)){
- for(const i of [1,2,4,3])if(i!==job.to&&i!==job.source)chip('→ '+names[i],names[i])
+ for(let i=1;i<names.length;i++)if(i!==job.to&&i!==job.source)chip('→ '+names[i],names[i])
  }
  if(job&&phase!=='return'&&(!armTask||armTask.picking))chip('Cancel','Cancel')
 }
 function reset(){
  travel=turn=armTask=null;hand=rest.slice();gap=opened;wheel=0;gripStage='Standby';resetCam()
- angle=0;pan=0;blind=$('count').value==='3';items=Array.from({length:Math.min(2,+$('count').value)},(_,i)=>({id:'R'+(i+1),color:'red',z:1}))
- items.push({id:'B1',color:'blue',z:1})
- const transfer=$('count').value==='4'
- if(transfer){items[1].z=2;items[2].z=3}
- shotMix=transfer?1:0;loc=transfer?2:0;[x,y]=xy[loc];next=job=lastColor=null;phase='ready';paused=false;delay=0
- $('feed').replaceChildren();$('cmd').value=transfer?'Move R2 to Lab B':'Deliver the red block to Lab A'
- log(transfer?'R2 is at Lab A. Press Send to transfer it to Lab B, or select a crate and destination.':'Ready at Home. Send the mission below to inspect the loading dock and select a crate.');render()
+ angle=0;pan=0
+ if($('count').value!=='custom')design=sample($('count').value)
+ blind=!!design.blind;names.splice(0,names.length,...design.zones.map(q=>q.name))
+ xy.splice(0,xy.length,...design.zones.map(pos))
+ headings.splice(0,headings.length,...design.zones.map(q=>q.d*pi/2))
+ items=copy(design.cargo);blocks=expanded(design);route=[];routeLen=0;legGoal=null;lastSource=null
+ loc=design.start;angle=headings[loc];shotMix=loc?1:0;[x,y]=xy[loc];next=job=lastColor=null;phase='ready';paused=false;delay=0
+ rebuild()
+ $('feed').replaceChildren();$('itemPick').replaceChildren();$('dropPick').replaceChildren()
+ render()
+ const cargo=$('itemPick').value,dest=names[+$('dropPick').value]
+ $('cmd').value=dest?'Move '+cargo+' to '+dest:''
+ if($('count').value==='2'||$('count').value==='3')$('cmd').value='Deliver the red block to Lab A'
+ log('At '+names[loc]+'. Choose Edit layout to design a facility, or Dispatch to run the selected route.')
 }
-function end(state){gripStage='Standby';phase=state;job=null;paused=false;delay=0;render()}
+let lastSource
+function parseText(s){
+ const tokens=names.map((q,i)=>({name:q.toLowerCase(),zone:i})).filter(o=>o.zone)
+ for(const o of items)tokens.push({name:o.id.toLowerCase(),id:o.id})
+ const alias={'装卸区':'loading dock','装货区':'loading dock','loading area':'loading dock','dock':'loading dock','生产区':'production','生产':'production','实验室a':'lab a','a实验室':'lab a','实验室b':'lab b','b实验室':'lab b','lab a':'lab a','lab b':'lab b','laba':'lab a','labb':'lab b','实验室':'lab a'}
+ for(let [name,label] of Object.entries(alias)){let z=names.findIndex(n=>n.toLowerCase()===label);if(z>0)tokens.push({name,zone:z})}
+ tokens.sort((a,b)=>b.name.length-a.name.length)
+ const zones=[],ids=[];let rest=''
+ for(let i=0;i<s.length;){
+ let o=tokens.find(t=>s.startsWith(t.name,i)&&!(/[a-z0-9]/.test(t.name[0])&&/[a-z0-9]/.test(s[i-1]||''))&&!(/[a-z0-9]/.test(t.name.at(-1))&&/[a-z0-9]/.test(s[i+t.name.length]||'')))
+ if(o){if(o.id)ids.push(o.id);else zones.push(o.zone);rest+=' ';i+=o.name.length}
+ else{rest+=s[i];i++}
+ }
+ return {zones,ids,rest}
+}
+function dispatchMenus(){
+ const old=$('itemPick').value
+ opts($('itemPick'),items.map(o=>[o.id,o.id+' · '+names[o.z]]),old||($('count').value==='4'?'R2':items[0].id))
+ destMenus()
+}
+function destMenus(){
+ let o=items.find(t=>t.id===$('itemPick').value)
+ if(!o)return
+ const last=+$('dropPick').value
+ const list=names.map((n,i)=>[i,n]).filter(([i])=>i&&i!==o.z&&at(i).length<3)
+ opts($('dropPick'),list,last||($('count').value==='4'?4:2))
+ $('go').disabled=$('play').disabled=!list.length||!!job
+}
+function dispatch(){
+ if(job)return
+ let id=$('itemPick').value,to=+$('dropPick').value
+ if(!id||!to)return
+ $('cmd').value='';log('Move '+id+' to '+names[to],true);job={kind:'delivery',id,to};start()
+}
+function stationAction(i){
+ if(!job){log('Inspect '+names[i],true);job={kind:'visit',to:i};start();return}
+ if(!i||job.kind!=='delivery'||phase==='obscured'||(armTask&&!armTask.picking))return
+ if(active()&&!changeTo(i))return
+ job.to=i
+ if(!active())start();else{log('Destination set to '+names[i]);render()}
+}
+function freeSlot(i){return [1,0,2].find(k=>!at(i).some(o=>o.s===k))}
+function validateDrop(i){
+ const s=freeSlot(i)
+ if(s==null){log(names[i]+' is full. Free a slot first.');end('missing');return false}
+ if(!path(xy[job.source],xy[i])){log('No route to '+names[i]+'. Edit the layout.');end('missing');return false}
+ job.destSlot=s;return true
+}
+function changeTo(i){
+ if(i===job.source||freeSlot(i)==null){log('Choose a different station with an empty slot.');return false}
+ const p=path(held()&&!armTask?[x,y]:xy[job.source],xy[i])
+ if(!p){log('No clear path. Keeping the current destination.');return false}
+ job.destSlot=freeSlot(i)
+ if(phase==='carry'){next=travel=turn=null;legGoal=null;job.preview=null}
+ else job.preview=p
+ routeLen=lengthOf(p)+(phase==='approach'?lengthOf([[x,y],...route]):0)
+ return true
+}
+function planTo(i){
+ let p=path([x,y],xy[i])
+ if(!p){paused=true;log('No safe route. Reset and check clearance.');render();return false}
+ legGoal=i;route=p.slice(1);routeLen=lengthOf(p);next=travel=turn=null;dirty=true
+ return true
+}
+function end(state){route=[];legGoal=null;gripStage='Standby';phase=state;job=null;paused=false;delay=0;render()}
 function start(){
- if(job.kind==='visit'){phase='visit';log('Heading to '+names[job.to]+'.');delay=150;render();return}
+ if(job.kind==='visit'){if(!planTo(job.to))return;phase='visit';log('Heading to '+names[job.to]+'.');delay=150;render();return}
  let list=items.filter(o=>(!job.id||job.id===o.id)&&(!job.color||o.color===job.color)&&(!job.from||job.from===o.z))
  if(!list.length){log('No matching crate'+(job.from?' at '+names[job.from]:'')+'. Check the inventory.');end('missing');return}
  if(list.length===1)job.id=list[0].id
@@ -616,10 +982,13 @@ function start(){
  if(!job.to){phase='dest';log('Where should I deliver '+(job.id||'the crate')+'? Choose a station below.');render();return}
  if(!job.source){phase='ask';job.options=list;log('Matching crates are at different stations. Choose an ID.');render();return}
  if(job.source===job.to){log('Already at '+names[job.to]+'. No transfer needed.');end('done');return}
+ if(!validateDrop(job.to))return
+ if(!planTo(job.source))return
+ job.preview=path(xy[job.source],xy[job.to]);routeLen+=lengthOf(job.preview)
  phase='approach';delay=120;log('Collecting '+(job.id||job.color||'cargo')+' at '+names[job.source]+' for '+names[job.to]+'.');render()
 }
 function pick(){
- let a=at(job.source).filter(o=>(!job.color||o.color===job.color)&&(!job.id||job.id===o.id))
+ let a=at(job.source).sort((a,b)=>a.s-b.s).filter(o=>(!job.color||o.color===job.color)&&(!job.id||job.id===o.id))
  if(!a.length){log('No matching crate at the dock. Nothing picked up.');end('missing');return}
  if(a.length>1&&!job.side){job.options=a;phase='ask';log('Which crate should I take to '+names[job.to]+'? '+a.map(o=>o.id).join(' or ')+'? Reply with a side, color or ID.');render();return}
  let o=job.side==='right'?a[a.length-1]:a[0]
@@ -628,7 +997,9 @@ function pick(){
 function arrive(){
  if(blind&&loc===1&&!job.cancel){phase='obscured';log('Camera obstructed. I cannot confirm the target. Recheck from another angle?',false,true);render();return}
  if(phase==='approach'){photo();pick();return}
- if(phase==='visit'){if(job.cancel){log('Cancelled at '+names[loc]+'.');end('cancelled');return}if(loc)photo();else log('Back at Home.');end('done');return}
+ if(phase==='visit'){if(job.cancel){log('Cancelled at '+names[loc]+'.');end('cancelled');return}if(loc)photo();else log('Back at '+names[0]+'.');end('done');return}
+ if(!held())return end('cancelled')
+ if(!job.cancel)held().s=job.destSlot
  beginArm(held(),false)
 }
 // TCP coordinates use the bottom center of the crate. The last 18 mm of each jaw are the gripping pads.
@@ -657,11 +1028,12 @@ function armStep(dt){
  if(a.i<a.seq.length){gripStage=a.seq[a.i][0];render();return}
  armTask=null;gripStage='Standby'
  if(a.picking){
+ job.preview=null;planTo(job.cancel?job.source:job.to)
  if(job.cancel){phase='return';log('Returning the crate to its original slot.')}
  else{phase='carry';log('Load secured. Heading to '+names[job.to]+'.')}
  delay=350;render()
  }else{
- if(!job.cancel)lastColor=a.o.color
+ if(!job.cancel){lastColor=a.o.color;lastSource=job.source}
  photo();end(job.cancel?'cancelled':'done')
  }
 }
@@ -671,31 +1043,27 @@ function step(dt){
  if(armTask){armStep(dt);return}
  if(delay>0){delay-=dt;return}
  const target=(phase==='approach'||phase==='return')?job.source:job.to
+ if(legGoal!==target&&!planTo(target))return
  if(next===null){
- if(loc===target){
+ if(!route.length){
+ loc=target
  if(!rotateTo(headings[loc],dt))return
  gripStage='Standby';arrive();return
  }
- const ring=[0,1,2,4,3],a=ring.indexOf(loc),b=ring.indexOf(target)
- let forward=0,total=0
- for(let k=0;k<5;k++){
- let i=xy[ring[(a+k)%5]],j=xy[ring[(a+k+1)%5]],length=Math.hypot(j[0]-i[0],j[1]-i[1])
- total+=length;if(k<(b-a+5)%5)forward+=length
+ pan=0;next=route[0];draw()
  }
- pan=0;next=ring[(a+(forward<=total/2?1:4))%5];draw()
- }
- const [a,b]=xy[next]
+ const [a,b]=next
  if(!travel){
  if(!rotateTo(Math.atan2(a-x,y-b),dt))return
  const d=Math.hypot(a-x,b-y)
  travel={from:[x,y],d,time:0,duration:1000*(d/1.7+.8)}
  }
  let r=travel;r.time=Math.min(r.time+dt,r.duration)
- const t=r.time/r.duration,k=800/r.duration
+ const t=r.time/r.duration,k=Math.min(.42,800/r.duration)
  const u=(t<k?t*t/(2*k):t>1-k?1-k-(1-t)**2/(2*k):t-k/2)/(1-k)
  let nx=r.from[0]+(a-r.from[0])*u,ny=r.from[1]+(b-r.from[1])*u
  wheel-=Math.hypot(nx-x,ny-y)/.219;x=nx;y=ny;dirty=true;gripStage='Drive'
- if(t===1){x=a;y=b;loc=next;next=null;travel=null;delay=140;draw()}
+ if(t===1){x=a;y=b;route.shift();if(!route.length)loc=target;next=null;travel=null;delay=65;draw()}
 }
 function rotateTo(target,dt){
  const diff=Math.atan2(sin(target-angle),cos(target-angle))
@@ -731,28 +1099,31 @@ function send(raw){
  else log('Placement in progress. Finishing release at the current station.')
  return}
  if(!job){log('No active task.');return}
- if(held()||next!==null){paused=false;delay=0;phase=held()?'return':'visit';job={kind:'visit',cancel:true,source:job.source,to:held()?job.source:loc};log(held()?'Returning the item to '+names[job.source]+'.':'Returning to last waypoint.');render()}
+ if(held()||next!==null||route.length){paused=false;delay=0;phase=held()?'return':'visit';job={kind:'visit',cancel:true,source:job.source,to:held()?job.source:loc};log(held()?'Returning the item to '+names[job.source]+'.':'Returning to last waypoint.');render()}
  else{log('Mission cancelled.');end('cancelled')}return}
  if(armTask&&!armTask.picking){log('Placement in progress. Please wait for release.');return}
  if(phase==='obscured'){
  if(/recheck|another angle|换个角度|重新检查/.test(s)){blind=false;pan=.22;phase=job.kind==='delivery'?'approach':'visit';log('Camera shifted. Checking the tray again.');arrive()}
  else log('View blocked. Recheck or cancel.');return}
- const zones=[...s.matchAll(/\blab(?:oratory)?\s*[- ]?[ab]\b|[ab]\s*实验室|实验室\s*[ab]|\bproduction\b|生产|\bdock\b|装卸区|装货区|卸货区|实验室/gi)].map(m=>/dock|装卸|装货|卸货/.test(m[0])?1:/production|生产/.test(m[0])?3:/b\s*$|^b/.test(m[0])?4:2)
- const red=/\bred\b|红/.test(s),blue=/\bblue\b|蓝/.test(s),left=/\bleft\b|左/.test(s),right=/\bright\b|右/.test(s)
- const idsIn=s.match(/r[12]|b1/g)||[]
+ const parsed=parseText(s),zones=parsed.zones
+ if(job&&zones.length===1&&s===names[zones[0]].toLowerCase()){stationAction(zones[0]);return}
+ if(/(?:^|[^a-z0-9])[a-z][a-z0-9]{0,4}[0-9](?![a-z0-9])/.test(parsed.rest)){log('Unknown ID. Check the crate and station names.');return}
+ const colors=['red','blue','green','yellow'].filter((c,i)=>new RegExp('\\b'+c+'\\b|'+'红蓝绿黄'[i]).test(parsed.rest))
+ const left=/\bleft\b|左/.test(parsed.rest),right=/\bright\b|右/.test(parsed.rest)
+ const idsIn=parsed.ids
  let id=idsIn[0]?.toUpperCase()
- if(/\b(no|not|never|don't|dont|except)\b|不要|别送|不要拿/.test(s)||zones.length>2||(zones.length===2&&!/from|从|→|->/.test(s))||left&&right||red&&blue||idsIn.length>1||id&&(red&&id==='B1'||blue&&id!=='B1')){log('Please specify one crate and one destination.');return}
- let from=zones.length===2?zones[0]:null,to=zones.at(-1),side=left?'left':right?'right':null,color=red?'red':blue?'blue':null
+ if(/\b(no|not|never|don't|dont|except)\b|不要|别送|不要拿/.test(s)||zones.length>2||(zones.length===2&&!/from|从|→|->/.test(s))||left&&right||colors.length>1||idsIn.length>1||id&&colors.length&&items.find(o=>o.id===id).color!==colors[0]){log('Please specify one crate and one destination.');return}
+ let from=zones.length===2?zones[0]:null,to=zones.at(-1),side=left?'left':right?'right':null,color=colors[0]||null
  if(zones.length===1&&/\bfrom\b|从/.test(s)&&!/(\bto\b|到|送往)/.test(s)){from=to;to=null}
  const remaining=/remaining|other one|剩|另一个/.test(s)
  if(remaining&&!color){if(!lastColor){log('Which color do you mean?');return}color=lastColor}
- if(remaining&&!from)from=1
+ if(remaining&&!from)from=lastSource||1
  if(job){
  if(job.kind!=='delivery'){log('Finish this trip or cancel first.');return}
  if(held()&&(side||color||(id&&id!==job.id)||from)){log('Already carrying '+held().id+'. Change only the destination or cancel.');return}
  if(active()&&((id&&id!==job.id)||side||color||from)){log('Cancel first to change the selected crate.');return}
  if(to&&to===job.source&&active()){log('Already collecting here. Cancel to keep the crate at its origin.');return}
- if(to){job.to=to;log('Destination set to '+names[to]+'.')}
+ if(to){if(active()&&!changeTo(to))return;job.to=to;log('Destination set to '+names[to]+'.')}
  if(phase==='dest'||phase==='ask'){
  if(id||color||side){job.id=id;job.color=id?null:(color||job.color);job.side=side}
  if(from)job.from=from
@@ -762,18 +1133,21 @@ function send(raw){
  }
  if(!to)log('Use a quick reply below, or type Cancel.');render();return
  }
- if(/count|inventory|盘点|how many/.test(s)){job={kind:'visit',to:to||1};start();return}
+ if(/count|inventory|盘点|how many/.test(parsed.rest)){job={kind:'visit',to:to||1};start();return}
  if(id&&/where|在哪|位置/.test(s)){let o=items.find(q=>q.id===id);log(o?id+' is at '+names[o.z]+'.':'No such crate.');return}
- if(/deliver|bring|take|move|transport|pick up|send|送|搬|运|拿/.test(s)||remaining||id||(color&&to)){
+ if(/deliver|bring|take|move|transport|pick up|send|送|搬|运|拿/.test(parsed.rest)||remaining||id||(color&&to)){
  job={kind:'delivery',to,from,side,color,id};start();return}
- if(/home|起点/.test(s))to=0
+ if(!to&&/home|起点/.test(s))to=0
  if(to!=null){job={kind:'visit',to};start();return}
- log('Try “move R2 loading dock” or select a crate below.')
+ log('Choose a crate and destination, or type Move ID to station.')
 }
 $('reset').onclick=$('count').onchange=reset
 $('stop').onclick=()=>send(paused?'Resume':'Pause')
 document.querySelector('form').onsubmit=e=>{e.preventDefault();send($('cmd').value)}
-$('play').onclick=()=>{ $('count').value='4';mode='auto';$('view').value='auto'; reset();send('Move R2 to Lab B') }
+$('play').onclick=()=>{mode='auto';$('view').value=mode;resetCam();dispatch()}
+$('go').onclick=dispatch
+$('itemPick').onchange=destMenus
+$('count').value='detour';reset()
 try{gpu=initGL()}catch(e){errorGL(e)}
-reset();requestAnimationFrame(frame)
+requestAnimationFrame(frame)
 </script></html>
