@@ -1,4 +1,4 @@
-# RobotLab 6.2 | COLL/CSCI 100
+# RobotLab 6.2.2
 
 Open docs/index.html directly in a WebGL 2 browser. The page bundles React, UI SDK, the simulator, and its styles. No registry credentials, API key or server are needed at runtime.
 
@@ -15,4 +15,4 @@ Commands are parsed locally using keywords. This is a single-robot simulation wi
 
 Use Node 24 and npm. Run npm ci, then npm run build. Edit src/base.html for the simulation, src/main.tsx for the bridge and the two component modules for the interface. The supplied ChatThread was adapted as a controlled transcript. The supplied AiComposer handles text commands in place of its embedded input. Styles are custom. Attachments and scripted sample replies are disabled. No Pro registry download is required for these supplied-source adaptations.
 
-If GitHub Pages serves /docs, copy docs/index.html to docs/v6-2.html in the published branch to retain the previous edition. For a root publishing directory put v6-2.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
+If GitHub Pages serves /docs, copy docs/index.html to docs/v6.2.2.html in the published branch to retain the previous edition. For a root publishing directory put v6.2.2.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
