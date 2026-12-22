@@ -1,0 +1,14 @@
+.root{display:block;min-width:0}
+.panel{background:#fff;border:1px solid #afc4ba;border-radius:16px;padding:13px 12px 9px;box-shadow:0 3px 10px #00392b09;transition:border-color .15s}
+.panel:focus-within{border-color:#006247;box-shadow:0 0 0 3px #0c72521a}
+.field{width:100%;border:none;font:15px/1.55 system-ui;color:#12382e;outline:none;background:transparent;display:block;resize:none;max-height:128px;padding:0 2px;overflow-y:auto}
+.field:focus-visible{outline:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.hint{color:#506a60;font:11px/1.45 system-ui}
+.send,.send:hover:enabled{width:36px;height:36px;flex:none;border:0;border-radius:50%;display:grid;place-items:center;background:#00543e;color:white;padding:0}
+.send:hover:enabled{background:#003629}
+.root[data-working] .send{background:#873c24}
+.live{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.suggestions{margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}
+.suggestion{background:#f9f8f0;border:1px solid #dad7c2;font-size:12px;padding:6px 9px;border-radius:18px;overflow-wrap:anywhere;text-align:left}
+@media(max-width:650px){.field{font-size:16px}}
