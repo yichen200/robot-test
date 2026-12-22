@@ -1,64 +1,269 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Robot Lab · COLL 100</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VC Lab · Facility operations</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#163b35;font:16px/1.5 Arial,sans-serif}main{width:min(1150px,94%);margin:auto}header,.row,form{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #ccd7d0}small,label,header{font:bold 12px/1.5 monospace;letter-spacing:1px}header b{font: bold 18px Arial;letter-spacing:0}header span{color:#13705b}h1{font:normal clamp(32px,4.5vw,56px)/1.1 Georgia;margin:26px 0 8px}p{margin:0 0 20px;color:#47615b}section{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}article{background:white;border:1px solid #d4ddd5;border-radius:18px;padding:18px;min-width:0}button,input,select{font:inherit;border:1px solid #c9d7d1;border-radius:9px;padding:9px 12px;background:white;color:inherit;max-width:100%}button{cursor:pointer;font-weight:bold;font-size:14px}button:disabled,select:disabled{opacity:.5;cursor:default}button:hover:enabled{background:#ddede4}button[type=submit]{background:#096452;color:white}button[type=submit]:hover{background:#104237}#stop{color:#9c3822}input{min-width:100px;flex:1}#map{margin:12px 0;width:100%;background:#102f31;border-radius:12px;display:block}#bot{transition:transform 1.1s ease-in-out}#feed{height:325px;overflow:auto;background:#f3f5f1;border-radius:12px;padding:10px;margin:12px 0}#feed div{background:white;border-radius:12px 12px 12px 2px;margin:6px 0;padding:9px 12px;width:91%;font-size:14px;overflow-wrap:anywhere}#feed div.me{margin-left:auto;background:#c8efd9;border-radius:12px 12px 2px 12px}#feed svg{width:100%;display:block;margin:5px 0}#choices{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}#choices button{font-size:13px;padding:6px 10px}footer{margin:22px 0;font-size:14px}#state{font-weight:bold;color:#007259}details{margin-top:12px}summary{cursor:pointer}select{font-size:14px} @media(max-width:800px){section{display:block}article{padding:12px;margin-bottom:10px}#feed{height:210px}header{padding:12px 0}h1{margin:14px 0 6px}p{font-size:14px;margin-bottom:12px}}
-#bot{transition:none}#choices button{color:#10584d;background:#edf7ef;border-color:#c6e2d2}#choices button:hover{background:#d7eddf}#choices button:focus-visible{outline:3px solid #cb8530}#feed{height:333px}#feed svg{max-width:280px}#hint{font-size:13px;color:#51675d;margin:10px 0 0}#state{font-size:14px}#stop{font-size:13px}article{box-shadow:0 4px 14px #173d3506}#plan{font:14px/1.5 monospace;margin-top:14px;border-top:1px solid #e2e6e1;padding-top:12px;overflow-wrap:anywhere} @media(max-width:800px){#feed{height:230px}#map{max-height:32vh}#plan{margin-top:6px;padding-top:6px;font-size:12px}h1{font-size:28px}p{font-size:14px}header span{font-size:10px}header b{font-size:15px}}
+*{box-sizing:border-box}body{background:#0b1015;color:#e7ecf1;margin:0;font:14px/1.45 system-ui,sans-serif;--line:#2d3741;--a:#71e4ce;--mut:#98a9bc;color-scheme:dark}header,nav,.row,form,footer,.bar{display:flex;align-items:center;gap:10px}header{height:62px;border-bottom:1px solid var(--line);padding:0 2.4%;background:#10171e}header b{font-size:17px;letter-spacing:-.5px}header svg{color:var(--a)}header span{color:#adbcc9;border-left:1px solid #455262;padding-left:16px;margin-left:7px}small,label,footer,.cam span,.cam i,.tag{font:11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1px;color:var(--mut)}.tag{color:var(--a);margin-left:auto}main{width:95.2%;max-width:1760px;margin:auto}nav{justify-content:space-between;margin:17px 0;flex-wrap:wrap}h1{font-size:clamp(20px,2vw,29px);letter-spacing:-.8px;font-weight:560;margin:0}h1 em{color:var(--mut);font-size:.62em;font-style:normal;font-weight:400;margin-left:9px}
+button,select,input{font:inherit;border:1px solid #394653;color:inherit;background:#1a242f;padding:8px 11px;border-radius:6px;min-width:0}button,select{cursor:pointer}button:hover:enabled{border-color:var(--a);color:var(--a)}button:disabled{opacity:.45;cursor:default}
+section{display:grid;grid-template-columns:minmax(0,1fr) clamp(332px,27vw,454px);gap:14px}article,aside{min-width:0;background:#111a23;border:1px solid var(--line);border-radius:10px;overflow:hidden}.bar{height:45px;padding:0 15px;justify-content:space-between;border-bottom:1px solid var(--line)}.bar b{font-size:13px;font-weight:550}.bar button{padding:4px 9px;font-size:12px}
+#wall{display:grid;grid-template-columns:1.22fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#080c10;aspect-ratio:2.05}.cam{position:relative;overflow:hidden;cursor:zoom-in;background:#111921;display:grid;place-items:center}.cam:first-child{grid-row:span 2}.cam canvas{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain}.cam span,.cam i{position:absolute;left:8px;top:8px;background:#09141ddb;color:white;padding:3px 7px;border-radius:3px;pointer-events:none;letter-spacing:.6px}.cam i{left:auto;right:8px;font-style:normal;color:var(--a)}.cam:first-child span{top:48%;left:4px;writing-mode:vertical-rl;transform:rotate(180deg)}.cam:first-child i{display:none}#wall.focus{display:block;position:relative}#wall.focus .cam{display:none}#wall.focus .cam.on{display:grid;position:absolute;inset:0;cursor:zoom-out}
+#plan{padding:13px 16px;color:#c7d4e0;font-size:14px;border-top:1px solid var(--line)}#state{color:var(--a)}#stations{display:grid;grid-template-columns:repeat(4,1fr);background:var(--line);gap:1px;border-top:1px solid var(--line)}#stations div{background:#131d26;padding:14px;min-height:82px}#stations div.here{background:#192d32;box-shadow:inset 0 -2px var(--a)}#stations b{display:block;margin-top:8px;font-weight:500}#stations strong{font:600 12px monospace;margin-right:7px}
+aside{display:flex;flex-direction:column}#feed{flex:1 1 0;overflow:auto;min-height:224px;padding:14px;scrollbar-width:thin}#feed div{margin-bottom:16px;color:#d3dee8;font-size:14px;overflow-wrap:anywhere}#feed div:before{content:'AGV  01';display:block;color:var(--a);font:11px monospace;margin-bottom:5px}#feed .me{padding:10px 12px;margin-left:10%;background:#263745;color:white;border-radius:8px}#feed .me:before{content:'OPERATOR';color:#acbdce}#feed img{display:block;width:100%;border-radius:5px;margin-top:8px}.compose{border-top:1px solid var(--line);padding:13px}#choices{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}#choices button{font-size:12px;padding:6px 8px}form{gap:6px}input{width:100%;font-size:14px;background:#0b1219}#send,#send:hover{background:var(--a);color:#102623;font-weight:650}footer{justify-content:space-between;flex-wrap:wrap;padding:15px 0;letter-spacing:.4px}details{color:#a3b6c5;font-size:13px;margin-bottom:20px;max-width:850px}summary{cursor:pointer}
+@media(max-width:1060px){section{grid-template-columns:1fr}#feed{flex:auto;height:264px}aside{display:block}}@media(max-width:650px){header{height:48px}header span,h1 em,.row label{display:none}nav{margin:10px 0}.row{gap:5px}select,button{font-size:12px;padding:6px}#wall{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,1fr);aspect-ratio:1.25}#wall .cam:first-child{grid-row:span 2}#wall .cam:nth-child(n+4){display:none}#wall.focus{aspect-ratio:1.1}#wall.focus .cam.on{display:grid}#stations div{padding:8px;min-height:64px}#stations small{font-size:10px;letter-spacing:0}#stations b{font-size:12px}#plan{font-size:12px;padding:9px}#feed{height:215px}input{font-size:16px}.cam i{display:none}.bar{height:38px}.cam span{font-size:9px;top:4px;left:4px}section{gap:8px}}
 </style>
-<main><header><b>COLL 100 &nbsp; / &nbsp; Robot Lab &nbsp; · &nbsp; V2.0</b><span>● BROWSER SIMULATION</span></header>
-<h1>Dispatch a lab robot</h1><p>Press Send. When the robot asks which block, reply “The left red one” or select a block below.</p>
-<section><article><div class="row"><small>01 &nbsp; FACILITY MAP</small><span id="state" role="status">Ready</span></div>
-<svg id="map" viewBox="0 0 600 380" role="img" aria-label="Simulated floor plan of loading dock, Lab A, production and home">
-<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#26474a"/></pattern></defs>
-<rect width="600" height="380" fill="url(#grid)"/>
-<path d="M118 260V120H482V260Z" stroke="#325655" stroke-width="46" fill="none" stroke-linejoin="round"/>
-<path d="M118 260V120H482V260Z" stroke="#9fc1ac" stroke-dasharray="8 8" stroke-width="2" fill="none"/>
-<g fill="#22494a" stroke="#56827e"><rect x="22" y="16" width="192" height="66" rx="10"/><rect x="386" y="16" width="192" height="66" rx="10"/><rect x="22" y="298" width="192" height="66" rx="10"/><rect x="386" y="298" width="192" height="66" rx="10"/></g>
-<g font-family="Arial" font-size="19" text-anchor="middle" fill="#f5fbf5"><text x="118" y="42">Loading dock</text><text x="482" y="42">Lab A</text><text x="118" y="338">Home</text><text x="482" y="323">Production</text>
-<text x="300" y="186" fill="#a2c9bb" font-size="15">MODEL FACTORY</text><text id="cargo" x="300" y="213" fill="#ffe397" font-size="16">Gripper empty</text></g>
-<g id="blocks"></g><g id="bot" style="transform:translate(118px,260px)"><circle r="31" fill="#94edbb" opacity=".25"/><rect x="-24" y="-15" width="48" height="30" fill="#0a1a20" rx="6"/><rect x="-17" y="-20" width="34" height="40" rx="7" fill="#f5d36f"/><circle r="11" fill="#172d35"/><circle r="5" fill="#9bffdb"/><circle id="held" cy="-23" r="7" fill="#ff6956" visibility="hidden"/></g></svg>
-<div class="row"><label for="count">RED BLOCKS AT START</label><select id="count"><option value="1">1 · Normal</option><option value="0">0 · Missing</option><option value="2" selected>2 · Ambiguous</option></select><button id="reset">Reset</button></div><div id="plan"></div></article>
-<article><div class="row"><small>02 &nbsp; MISSION CHAT</small><button id="stop" disabled>Pause</button></div><div id="feed" role="log"></div>
-<form><input id="cmd" aria-label="Mission command" maxlength="120" required value="Deliver the red block to Lab A"><button type="submit" id="send">Send</button></form><div id="choices"></div><p id="hint">Quick replies send immediately.</p></article></section>
-<footer><b>Try a follow-up</b> · After delivery, send “Now bring the remaining one to the production room.”
-<details><summary>Commands &amp; 中文说明</summary>
-<p>Use the chat or tap a quick reply. Try “the right one”, “blue instead”, “change destination to Production”, “pause”, “resume”, “status”, “cancel” or “return home”. Cancel during transport returns the item to the dock. Reset starts a new scenario.</p>
-<p>点击 Send 或快捷回复。试试“把红块送到实验室”“左边那个”“把剩下的送去生产区”“把蓝色的送到实验室”“改送生产区”“暂停”“继续”“取消”“盘点装卸区”“回到起点”。更改数量会重置场景。</p>
-<p>Rule-based simulation only. Images are drawn from local scene data. No live camera, robot, language model, shared session or external requests.</p></details></footer></main>
+<header><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M2 6l12 19L27 5H17l-3 5-3-5H2Z"/><path d="M10 6l4 7 5-8"/></svg><b>VC Lab</b><span>COLL 100 &nbsp; / &nbsp; Mobile robotics</span><div class="tag">● SIMULATION &nbsp; V3.0</div></header>
+<main><nav><h1>Facility operations <em>Process lab · Bay 01</em></h1><div class="row"><label for="count">SCENARIO</label><select id="count" aria-label="Scenario"><option value="2">Two red crates</option><option value="1">Single red crate</option><option value="0">Missing red crate</option><option value="3">Obstructed camera</option></select><button id="reset">↺ Reset</button></div></nav>
+<section><article><div class="bar"><b>AGV–01 &nbsp; / &nbsp; <span id="state"></span></b><select id="view" style="padding:3px 6px;font-size:12px" aria-label="Camera view"><option value="-1">Multiview</option><option value="0">Overhead</option><option value="1">Front</option><option value="2">Left</option><option value="3">Rear</option><option value="4">Right</option></select></div><div id="wall"></div>
+<div id="plan"></div><div id="stations"></div></article>
+<aside><div class="bar"><b>Mission control</b><button id="stop">Pause</button></div><div id="feed" role="log"></div><div class="compose"><div id="choices"></div><form><input required id="cmd" aria-label="Command" placeholder="Send a command…" maxlength="140"><button id="send">Send</button></form></div></aside></section>
+<footer><span>SIMULATED VIEWS &nbsp; / &nbsp; Select a camera to enlarge</span><span id="tele"></span></footer>
+<details><summary>Operator guide · 操作说明</summary><p>Press Send, then reply “The left red one”. Try “Now bring the remaining one to the production room”. Type pause, resume, status, cancel or change destination to Production. Switch scenarios to test missing cargo and visual obstruction. Selecting a new scenario resets the run.</p><p>先点 Send，再回复“左边那个”。可以输入“把剩下的送去生产区”。遮挡场景下，输入“换个角度”或点击 Recheck，模拟移动观察相机。点击画面放大，手机可在菜单切换所有视角。画面、位置和反馈均为本地模拟，未连接实车、模型或传感器。</p></details></main>
 <script>
+
 'use strict'
-const $=id=>document.getElementById(id),names=['Home','Loading dock','Lab A','Production'],xy=[[118,260],[118,120],[482,120],[482,260]],colors={red:'#ff6956',blue:'#4295ff'}
+const $=id=>document.getElementById(id),names=['Home','Loading dock','Lab A','Production'],xy=[[-3.6,5.3],[-3.6,-5.3],[3.6,-5.3],[3.6,5.3]],colors={red:'#ff6956',blue:'#4295ff'}
 let items,loc,x,y,next,job,phase,paused,delay,lastColor,previous
 const at=z=>items.filter(i=>i.z===z)
 const held=()=>at(-1)[0]
 const tag=i=>i.color+' '+i.id
-function blocks(list,cx,cy,size=22){
- return list.map((o,i)=>{
- const x=cx+(i-(list.length-1)/2)*(size+10)
- return '<rect x="'+(x-size/2)+'" y="'+cy+'" width="'+size+'" height="'+size+'" rx="4" fill="'+colors[o.color]+'"/><text x="'+x+'" y="'+(cy+size/2+4)+'" font-size="12" text-anchor="middle" font-weight="bold" fill="#102629">'+o.id+'</text>'
- }).join('')
+const pi=Math.PI, sin=Math.sin,cos=Math.cos, W=7,H=9.4
+const stations=[[-3.6,5.3],[-3.6,-5.3],[3.6,-5.3],[3.6,5.3]]
+let angle=0,blind=false,dirty=true,focus=-1,pan=0,lastDraw=-1e4
+const cams=['OVERHEAD','FRONT','LEFT','REAR','RIGHT'].map((s,i)=>{
+ const b=document.createElement('div'),c=document.createElement('canvas')
+ b.className='cam';b.tabIndex=0;b.role='button';b.setAttribute('aria-label',s)
+ b.innerHTML='<span>0'+i+' &nbsp;'+s+'</span><i>⛶</i>';b.prepend(c);$('wall').append(b)
+ b.onclick=()=>selectView(focus===i?-1:i);b.onkeydown=e=>{if(e.key==='Enter')b.onclick()}
+ return c
+})
+function selectView(i){focus=i;$('view').value=i;$('wall').className=i<0?'':'focus';cams.forEach((c,n)=>c.parentNode.classList.toggle('on',n===i));dirty=true}
+$('view').onchange=()=>selectView(+$('view').value)
+function texture(w,h,fn){
+ const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');fn(g,w,h)
+ return {w,h,data:new Uint32Array(g.getImageData(0,0,w,h).data.buffer)}
 }
+let seed=83
+function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+const floor=texture(1400,1880,(g,w,h)=>{
+ g.translate(w/2,h/2)
+ g.fillStyle='#8c979d';g.fillRect(-700,-940,w,h)
+ for(let a=-700;a<700;a+=100)for(let b=-940;b<940;b+=100){
+ g.fillStyle='rgba(25,35,45,'+(.03+rnd()*.06)+')';g.fillRect(a,b,99,99)}
+ g.lineJoin='round';g.strokeStyle='#535e65';g.lineWidth=222;g.strokeRect(-360,-530,720,1060)
+ g.strokeStyle='#e7ba44';g.lineWidth=5;g.strokeRect(-466,-636,932,1272);g.strokeRect(-254,-424,508,848)
+ g.lineWidth=3;g.strokeStyle='#c5d1d2';g.setLineDash([26,30]);g.strokeRect(-360,-530,720,1060);g.setLineDash([])
+ for(const [a,b] of stations){
+ g.save();g.translate(a*100,b*100);if(b>0)g.rotate(pi)
+ g.fillStyle='#157e71';g.fillRect(-185,-365,370,248);g.lineWidth=6;g.strokeStyle='#f5c345';g.strokeRect(-185,-365,370,248)
+ g.fillStyle='#f8f6eb';for(let i=-90;i<=90;i+=30)g.fillRect(i-6,115,14,62)
+ for(let i=-165;i<170;i+=28){g.fillStyle='#25303a';g.fillRect(i,-128,14,17)}
+ g.restore()}
+ g.fillStyle='#46515b';g.fillRect(-202,-352,404,704);g.strokeStyle='#edbc47';g.strokeRect(-202,-352,404,704)
+ for(let i=-350;i<350;i+=32){g.fillStyle='#d6a943';g.fillRect(-199,i,12,16);g.fillRect(187,i,12,16)}
+ for(let side of [-1,1]){g.save();g.translate(side*360,0);g.rotate(side*pi/2);g.fillStyle='#ecebe2';g.font='bold 32px Arial';g.textAlign='center';g.fillText('KEEP   CLEAR',0,-37);g.restore()}
+ for(let j=0;j<75000;j++){g.fillStyle=rnd()>.5?'#0d1d2912':'#ffffff13';g.fillRect(rnd()*1400-700,rnd()*1880-940,2,2)}
+ for(const [a,b,rx,ry] of [[0,0,346,603],...stations.map(([a,b])=>[a*100,b*147,316,164]),[-614,0,118,1000],[614,0,118,1000]]){
+ g.save();g.shadowColor='#111c24c9';g.shadowBlur=43;g.fillStyle='#38464c';g.fillRect(a-rx/2,b-ry/2,rx,ry);g.restore()}
+})
+const boards=['CHARGING','LOADING DOCK','LAB A','PRODUCTION','PROCESS  01','STORAGE'].map((s,i)=>texture(512,128,(g,w,h)=>{
+ g.fillStyle='#f1f1e9';g.fillRect(0,0,w,h);g.fillStyle=i===1?'#edb736':'#147967';g.fillRect(0,0,100,h);g.fillStyle=i===1?'#242c35':'white';g.textAlign='center';g.font='bold 56px Arial';g.fillText('0'+i,50,83);g.fillStyle='#1a3041';g.font='bold 48px Arial';g.fillText(s,306,82,370)
+}))
+const ids={}
+for(let id of ['R1','R2','B1'])ids[id]=texture(128,80,(g,w,h)=>{g.fillStyle='#fffcee';g.fillRect(0,0,w,h);g.fillStyle='#142536';g.textAlign='center';g.font='bold 62px Arial';g.fillText(id,64,55);for(let a=8;a<119;a+=4)g.fillRect(a,61,1+Math.floor(rnd()*3),13)})
+let faces=[]
+function paint(hex,k){const n=parseInt(hex,16);return (255<<24)|Math.min(255,(n>>16)*k)|(Math.min(255,((n>>8)&255)*k)<<8)|(Math.min(255,(n&255)*k)<<16)}
+function face(p,c,k=1){faces.push({p,c:typeof c==='string'?paint(c,k):c})}
+function plane(a,b,z,w,d,m){face([[a-w/2,b-d/2,z],[a+w/2,b-d/2,z],[a+w/2,b+d/2,z],[a-w/2,b+d/2,z]],m)}
+function sign(a,b,z,w,h,m,dir=1){let l=a-dir*w/2,r=a+dir*w/2;face([[l,b,z+h],[r,b,z+h],[r,b,z],[l,b,z]],m)}
+function box(a,b,z,w,d,h,c,t=0){
+ let u=cos(t)*w/2,v=sin(t)*w/2,r=-sin(t)*d/2,s=cos(t)*d/2
+ const p=[[a-u-r,b-v-s,z],[a+u-r,b+v-s,z],[a+u+r,b+v+s,z],[a-u+r,b-v+s,z]],q=p.map(([a,b])=>[a,b,z+h])
+ for(let i=0;i<4;i++){let j=(i+1)%4;face([q[i],q[j],p[j],p[i]],c,[.69,.61,.89,.79][i])}
+ face(q,c,1.08)
+}
+function tank(a,b,z,r,h,c){
+ const p=Array.from({length:16},(_,i)=>[a+r*cos(i*pi/8),b+r*sin(i*pi/8),z+h])
+ p.forEach((u,i)=>{let v=p[(i+1)%16];face([u,v,[v[0],v[1],z],[u[0],u[1],z]],c,.73+.24*sin((i-1)*pi/8)+.16*(i===5))})
+ face(p,c,1.07)
+}
+plane(0,0,0,14,18.8,floor)
+for(let s of [-1,1]){
+ box(0,s*9.42,0,14,.08,5,'a2b1b7');box(s*7.04,0,0,.08,18.8,5,'9faeb5')
+ for(let z of [.15,2.6,4.4]){box(0,s*9.3,z,14,.12,.14,'415361');box(s*6.92,0,z,.12,18.7,.14,'415361')}
+ for(let i=-6;i<=6;i+=2){
+ box(i,s*9.29,0,.13,.14,5,'566773');box(s*6.86,i,0,.18,.14,5,'536774')
+ box(s*6.93,i+1,2.86,.08,1.8,1.28,'cbe4ed')
+ box(s*6.89,i+1,3.44,.1,1.8,.055,'728899')
+ }
+ for(let i=-4;i<=4;i+=4){
+ box(s*6.63,i,0,.15,.15,2.2,'263843');box(s*5.62,i,0,.15,.15,2.2,'e29733')
+ for(let z of [.15,1.15,2.15])box(s*6.15,i,z,1.17,3.94,.085,'bd7325')
+ for(let j=-1;j<=1;j++)for(let z of [.24,1.24]){
+ let h=.42+rnd()*.39
+ box(s*6.13,i+j,z,.9,.86,h,rnd()>.35?'bb9262':'49717c');box(s*5.67,i+j,z+.13,.02,.38,.19,'e6e1c9')
+ box(s*6.13,i+j,z+h,.87,.09,.014,'dac49f')
+ }}
+ for(let a of [-4,0,4]){box(a,0,4.52,.17,18.7,.14,'354450');box(a,s*4,4.38,.23,5.3,.09,'f7ffff')}
+}
+for(let i=0;i<4;i++){
+ let [a,b]=stations[i],s=b<0?1:-1
+ b-=s*2.06
+ box(a,b,0,3,1.38,.18,'263740');box(a,b,.18,3.1,1.44,.1,'ebb938')
+ for(let j=-7;j<=7;j++)box(a+j*.195,b,.28,.155,1.3,.04,'a7b9bb')
+ for(let j of [-1,1]){
+ box(a+j*1.24,b-s*.84,0,.08,.08,2.46,'364552')
+ box(a+j*1.65,b+s*.54,0,.14,.14,.72,'ffc342');box(a+j*1.65,b+s*.54,.42,.15,.15,.13,'272e30')
+ }
+ box(a,b-s*.84,1.57,3.06,.12,.84,'1c2e38')
+ sign(a,b-s*.76,1.62,2.96,.74,boards[i],s)
+ plane(a,b-s*1.37,2.54,2.95,.74,boards[i])
+ if(i===0){box(a,b,.32,1.46,.8,.72,'d4dcda');box(a,b-.41,.52,1.1,.05,.41,'263841');box(a,b-.45,.7,.68,.04,.06,'3edfac')}
+}
+box(0,0,0,3.44,6.04,.25,'273a44')
+for(let j of [-1,1]){
+ for(let s of [-1,1]){
+ let a=.82*s,b=1.62*j
+ tank(a,b,.25,.7,1.97,'b8c5c9')
+ for(let z of [.36,1.17,2.08])tank(a,b,z,.72,.085,'536b77')
+ tank(a,b,2.22,.54,.11,'a5b6ba');tank(a,b,2.33,.24,.14,'394d56')
+ box(a,b,2.47,.18,.18,.45,'c09739');box(a,b/2,2.84,.18,1.86,.16,'d6a236')
+ }
+ box(0,j*2.8,.25,2.96,.28,1.28,'d9e0df');sign(0,j*2.95,.61,2.26,.57,boards[4],j)
+ for(let i=-3;i<=3;i++)box(j*1.78,i*.9,.2,.06,.06,.98,'efaa2c')
+ for(let z of [.68,1.17])box(j*1.78,0,z,.065,5.5,.065,'ffbf36')
+}
+box(0,0,2.82,2,.22,.2,'d8a138')
+const fixed=faces
+function cargo(){
+ faces=[]
+ for(let n of [1,2,3]){
+ let [a,b]=stations[n],s=n===3?-1:1
+ at(n).forEach((o,i,list)=>{
+ let u=a+s*(n===1?(items.indexOf(o)-(items.length-1)/2):(i-(list.length-1)/2))*.89,v=b-s*1.93,c=o.color==='red'?'de4035':'2368d3'
+ box(u,v,.32,.73,.7,.68,c);box(u,v,.96,.8,.76,.09,c)
+ for(let j of [-1,1])box(u+j*.316,v,.34,.04,.73,.62,c)
+ sign(u,v+s*.36,.5,.51,.32,ids[o.id],s);plane(u,v,1.06,.52,.33,ids[o.id])
+ })
+ }
+ return faces
+}
+function robot(){
+ faces=[]
+ function part(u,v,z,w,d,h,c){box(x+u*cos(angle)-v*sin(angle),y+u*sin(angle)+v*cos(angle),z,w,d,h,c,angle)}
+ for(let u of [-.47,.47])for(let v of [-.41,.41]){part(u,v,0,.26,.42,.36,'101923');for(let j=-2;j<=2;j++)part(u,v+j*.076,.36,.24,.022,.02,'47515a')}
+ part(0,0,.18,.92,1.39,.22,'122430');part(0,0,.4,.89,1.29,.19,'ebac29')
+ part(0,0,.59,.76,1.13,.06,'293c4a');part(0,-.59,.65,.56,.1,.1,'abffef')
+ part(0,.22,.65,.62,.63,.04,held()?(held().color==='red'?'ed4437':'287afa'):'bbc4c3')
+ tank(x+.18*sin(angle),y-.18*cos(angle),.65,.245,.22,'141f26');tank(x+.18*sin(angle),y-.18*cos(angle),.87,.134,.04,'8eb6bb')
+ return faces
+}
+// Perspective polygon scan conversion with depth buffering and UV interpolation.
+function scene(c,index,yaw,w,h,offset=0){
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ const g=c.getContext('2d'),img=g.createImageData(w,h),buf=new Uint32Array(img.data.buffer),depth=new Float32Array(w*h)
+ buf.fill(0xff948981)
+ const top=index===0,f=w*.55,scale=Math.min(w/14.1,h/18.9),sn=sin(yaw),cs=cos(yaw),cx=x+cs*offset,cy=y+sn*offset
+ const tilt=.195,ct=cos(tilt),st=sin(tilt)
+ function renderFaces(arr){
+ for(const face of arr){
+ if(top&&face.p[0][2]>4.3)continue
+ if(!top&&face.p[0][2]===2.54&&face.p[2][2]===2.54)continue
+ let vs=[],out=0,outL=true,outR=true,v=face.p
+ for(let i=0;i<v.length;i++){
+ const [a,b,z]=v[i],u=i===1||i===2?1:0,t=i>=2?1:0
+ if(top){vs.push([a*scale+w/2,b*scale+h/2,z+1,u,t]);continue}
+ let A=a-cx,B=b-cy,U=A*cs+B*sn,V=A*sn-B*cs,Z=1.45-z,D=V*ct+Z*st
+ if(D<.08)out++
+ if(U>=-D)outL=false
+ if(U<=D)outR=false
+ vs.push([U,Z*ct-V*st,D,u,t])
+ }
+ if(!top){
+ if(out===v.length||outL||outR)continue
+ if(out){
+ let clip=[]
+ for(let i=0;i<vs.length;i++){
+ const a=vs[i],b=vs[(i+1)%vs.length]
+ if(a[2]>=.08)clip.push(a)
+ if((a[2]>=.08)!==(b[2]>=.08))clip.push(a.map((q,k)=>q+(b[k]-q)*(.08-a[2])/(b[2]-a[2])))
+ }
+ vs=clip
+ }
+ for(const p of vs){let z=1/p[2];p[0]=w/2+p[0]*f*z;p[1]=h/2+p[1]*f*z;p[2]=z;p[3]*=z;p[4]*=z}
+ }
+ let low=h,high=0
+ for(const p of vs){low=Math.min(low,p[1]);high=Math.max(high,p[1])}
+ let mat=face.c,tex=typeof mat!=='number'
+ for(let row=Math.max(0,Math.ceil(low));row<Math.min(high,h);row++){
+ let l=Infinity,r=-Infinity,lz,rz,lu,lv,ru,rv
+ for(let i=0;i<vs.length;i++){
+ const a=vs[i],b=vs[(i+1)%vs.length]
+ if((row<a[1])===(row<b[1]))continue
+ const t=(row-a[1])/(b[1]-a[1]),x0=a[0]+(b[0]-a[0])*t,z=a[2]+(b[2]-a[2])*t,u=a[3]+(b[3]-a[3])*t,v=a[4]+(b[4]-a[4])*t
+ if(x0<l){l=x0;lz=z;lu=u;lv=v}
+ if(x0>r){r=x0;rz=z;ru=u;rv=v}
+ }
+ if(l>=r)continue
+ let begin=Math.max(0,Math.ceil(l)),stop=Math.min(w,r),k=1/(r-l),dz=(rz-lz)*k,du=(ru-lu)*k,dv=(rv-lv)*k
+ let z=lz+dz*(begin-l),u=lu+du*(begin-l),v=lv+dv*(begin-l)
+ for(let col=begin,j=row*w+begin;col<stop;col++,j++,z+=dz,u+=du,v+=dv){
+ if(depth[j]>z)continue
+ depth[j]=z
+ if(tex){const a=top?1:1/z;buf[j]=mat.data[Math.min(mat.w-1,Math.max(0,u*a*mat.w|0))+mat.w*Math.min(mat.h-1,Math.max(0,v*a*mat.h|0))]}
+ else buf[j]=mat
+ }
+ }
+ }
+ }
+ renderFaces(fixed);renderFaces(cargo());if(top)renderFaces(robot())
+ g.putImageData(img,0,0)
+ const shade=g.createRadialGradient(w/2,h/2,h*.25,w/2,h/2,Math.hypot(w,h)*.55);shade.addColorStop(0,'#10182400');shade.addColorStop(1,'#06132261');g.fillStyle=shade;g.fillRect(0,0,w,h)
+ if(top){
+ g.translate(w/2+x*scale,h/2+y*scale);g.rotate(angle);g.strokeStyle='#62ffe3';g.lineWidth=2;g.beginPath();g.arc(0,0,scale*1.06,0,2*pi);g.stroke()
+ g.fillStyle='#17ffe21f';g.beginPath();g.moveTo(0,0);g.lineTo(-scale*1.8,-scale*2.7);g.lineTo(scale*1.8,-scale*2.7);g.fill();g.setTransform(1,0,0,1,0,0)
+ }else{
+ g.fillStyle='#fff9';for(let i of [-1,1]){g.fillRect(w/2+i*9-3,h/2,6,1);g.fillRect(w/2,h/2+i*9-3,1,6)}
+ if(blind&&index===1&&loc===1&&next===null){g.fillStyle='#202a2e';g.fillRect(w*.23,h*.28,w*.55,h*.72);g.fillStyle='#e8bd54';g.fillRect(w*.23,h*.32,w*.55,h*.04);g.font='bold '+Math.round(w*.036)+'px Arial';g.textAlign='center';g.fillText('OBSTRUCTED',w/2,h*.57)}
+ }
+}
+function refresh(t){
+ if(!dirty||t-lastDraw<65)return
+ lastDraw=t;dirty=false
+ cams.forEach((c,i)=>{
+ if(focus>=0&&focus!==i)return
+ if(focus<0&&i>2&&window.innerWidth<=650)return
+ const w=i?(focus<0?448:960):(focus<0?504:756),h=i?Math.round(w*.78):Math.round(w*1.35)
+ scene(c,i,angle+[0,0,-pi/2,pi,pi/2][i],w,h,i===1?pan:0)
+ })
+ $('tele').textContent='X '+(x+7).toFixed(2)+' m   /   Y '+(9.4-y).toFixed(2)+' m   /   HDG '+((Math.round(angle*180/pi)%360+360)%360)+'°'
+}
+window.onresize=()=>dirty=true
 function draw(){
- $('blocks').innerHTML=blocks(at(1),118,48)+blocks(at(2),482,48)+blocks(at(3),482,332)
- $('held').setAttribute('visibility',held()?'visible':'hidden')
- if(held())$('held').setAttribute('fill',colors[held().color])
- $('cargo').textContent=held()?'Carrying '+tag(held()):'Gripper empty'
- $('bot').style.transform='translate('+x+'px,'+y+'px)'
+ dirty=true
+ $('stations').replaceChildren()
+ names.forEach((name,i)=>{
+ const d=document.createElement('div');if(loc===i&&next===null)d.className='here'
+ d.innerHTML='<small>0'+i+' '+name.toUpperCase()+'</small><b>'+(i===0?(held()?'Load · '+held().id:'No payload'):(at(i).map(o=>'<strong style="color:'+(o.color==='red'?'#ff9079':'#80bdff')+'">'+o.id+'</strong>').join('')||'—'))+'</b>'
+ $('stations').append(d)
+ })
 }
 function log(msg,me=false,view=false){
- const d=document.createElement('div');d.textContent=msg;if(me)d.className='me'
- if(view)d.insertAdjacentHTML('beforeend','<svg viewBox="0 0 280 104" role="img" aria-label="Simulated view at '+names[loc]+'"><rect width="280" height="104" rx="8" fill="#193b40"/><text x="13" y="22" fill="#d5f6df" font-size="11">SIM VIEW / '+names[loc]+'</text><path d="M30 38H250L270 95H10Z" fill="#789697"/>'+blocks(at(loc),140,49,30)+'</svg>')
+ const d=document.createElement('div');if(me)d.className='me';d.textContent=msg
+ if(view){
+ const c=document.createElement('canvas');scene(c,1,angle,540,330,pan)
+ const im=document.createElement('img');im.src=c.toDataURL('image/jpeg',.91);im.alt='Simulated capture · '+names[loc];im.onload=()=>{$('feed').scrollTop=$('feed').scrollHeight};d.append(im)
+ }
  $('feed').append(d);$('feed').scrollTop=$('feed').scrollHeight
 }
 function photo(){log(names[loc]+' · '+at(loc).filter(o=>o.color==='red').length+' red, '+at(loc).filter(o=>o.color==='blue').length+' blue · '+(at(loc).map(tag).join(', ')||'No blocks visible')+'.',false,true)}
 function active(){return ['approach','carry','visit','return'].includes(phase)}
 function render(){
  draw()
- $('state').textContent=paused?'Paused':({ask:'Choose a block',dest:'Choose destination',approach:'To dock',carry:'In transit',visit:'Navigating',return:'Returning item',ready:'Ready',done:'Complete',missing:'No match',cancelled:'Cancelled'})[phase]
+ $('state').textContent=paused?'Paused':({obscured:'View blocked',ask:'Choose a crate',dest:'Choose destination',approach:'To dock',carry:'In transit',visit:'Navigating',return:'Returning item',ready:'Ready',done:'Complete',missing:'No match',cancelled:'Cancelled'})[phase]
  $('plan').textContent=job?(job.kind==='delivery'?((held()?tag(held()):job.color||'Select item')+' → '+(names[job.to]||'Choose destination')):'Go to '+names[job.to]):'At '+names[loc]+' · Dock inventory: '+(at(1).map(i=>i.id).join(' / ')||'empty')
  $('stop').disabled=!active();$('stop').textContent=paused?'Resume':'Pause'
  $('count').disabled=active()
  $('choices').replaceChildren()
  function chip(label,cmd){let b=document.createElement('button');b.textContent=label;b.onclick=()=>send(cmd);$('choices').append(b)}
- if(phase==='ask'){
+ if(phase==='obscured'){chip('Recheck','Recheck')}
+ else if(phase==='ask'){
  for(const o of at(1))chip(o.id+' · '+o.color,o.id)
  }else if(phase==='dest'){
  chip('Lab A','Lab A');chip('Production','Production')
@@ -66,15 +271,15 @@ function render(){
  if(lastColor&&at(1).filter(o=>o.color===lastColor).length===1)chip('Remaining → Production','Now bring the remaining one to the production room')
  chip('Red → Lab A','Deliver the red block to Lab A');chip('Blue → Production','Take blue to Production');chip('Count','Count red blocks');chip('Lab A','Inspect Lab A');chip('Production','Inspect production');chip('Home','Return home')
  }
- if(job&&job.kind==='delivery'&&phase!=='return'&&job.to)chip('Switch → '+names[5-job.to],'Change destination to '+names[5-job.to])
+ if(phase!=='obscured'&&job&&job.kind==='delivery'&&phase!=='return'&&job.to)chip('Switch → '+names[5-job.to],'Change destination to '+names[5-job.to])
  if(job&&phase!=='return')chip('Cancel','Cancel')
 }
 function reset(){
- items=Array.from({length:+$('count').value},(_,i)=>({id:'R'+(i+1),color:'red',z:1}))
+ angle=0;pan=0;blind=$('count').value==='3';items=Array.from({length:Math.min(2,+$('count').value)},(_,i)=>({id:'R'+(i+1),color:'red',z:1}))
  items.push({id:'B1',color:'blue',z:1})
  loc=0;[x,y]=xy[0];next=job=lastColor=null;phase='ready';paused=false;delay=0
  $('feed').replaceChildren();$('cmd').value='Deliver the red block to Lab A'
- log('Ready. '+$('count').value+' red and 1 blue at the dock. Send the suggested mission or tap a quick reply.');render()
+ log('Ready at Home. Send the mission below to inspect the loading dock and select a crate.');render()
 }
 function end(state){phase=state;job=null;paused=false;delay=0;render()}
 function start(){
@@ -85,12 +290,13 @@ function start(){
 }
 function pick(){
  let a=at(1).filter(o=>(!job.color||o.color===job.color)&&(!job.id||job.id===o.id))
- if(!a.length){log('No matching block at the dock. Nothing picked up.');end('missing');return}
- if(a.length>1&&!job.side){phase='ask';log('Which block should I take to '+names[job.to]+'? '+a.map(o=>o.id).join(' or ')+'? Reply with a side, color or ID.');render();return}
+ if(!a.length){log('No matching crate at the dock. Nothing picked up.');end('missing');return}
+ if(a.length>1&&!job.side){phase='ask';log('Which crate should I take to '+names[job.to]+'? '+a.map(o=>o.id).join(' or ')+'? Reply with a side, color or ID.');render();return}
  let o=job.side==='right'?a[a.length-1]:a[0]
  o.z=-1;job.color=o.color;phase='carry';delay=1100;log('Picked up '+tag(o)+'. Delivering to '+names[job.to]+'.');render()
 }
 function arrive(){
+ if(blind&&loc===1&&!job.cancel){phase='obscured';log('Camera obstructed. I cannot confirm the target. Recheck from another angle?',false,true);render();return}
  if(phase==='approach'){photo();pick();return}
  if(phase==='visit'){if(job.cancel){log('Cancelled at '+names[loc]+'.');end('cancelled');return}if(loc)photo();else log('Back at Home.');end('done');return}
  const o=held();o.z=loc
@@ -103,14 +309,22 @@ function step(dt){
  if(delay>0){delay-=dt;return}
  let target=phase==='approach'||phase==='return'?1:job.to
  if(next===null){
- if(loc===target){arrive();return}
- next=(loc+((target-loc+4)%4===3?3:1))%4
+ if(loc===target){if(loc&&!rotateTo(loc===3?pi:0,dt))return;arrive();return}
+ next=(loc+((target-loc+4)%4===3?3:1))%4;draw()
  }
- let [a,b]=xy[next],d=Math.hypot(a-x,b-y),move=.22*dt
- if(d<=move){x=a;y=b;loc=next;next=null;delay=350}else{x+=(a-x)*move/d;y+=(b-y)*move/d}
- $('bot').style.transform='translate('+x+'px,'+y+'px)'
+ let [a,b]=xy[next],d=Math.hypot(a-x,b-y),move=.0036*dt
+ if(!rotateTo(Math.atan2(a-x,y-b),dt))return
+ pan=0;dirty=true
+ if(d<=move){x=a;y=b;loc=next;next=null;delay=260;draw()}else{x+=(a-x)*move/d;y+=(b-y)*move/d}
+
 }
-function frame(t){step(Math.min(80,t-(previous??t)));previous=t;requestAnimationFrame(frame)}
+function rotateTo(target,dt){
+ let diff=Math.atan2(sin(target-angle),cos(target-angle))
+ dirty=true
+ if(Math.abs(diff)<dt*.003){angle=target;return true}
+ angle+=Math.sign(diff)*dt*.003;return false
+}
+function frame(t){step(Math.min(80,t-(previous??t)));previous=t;refresh(t);requestAnimationFrame(frame)}
 function send(raw){
  const s=raw.toLowerCase().trim().replace(/[.!?,。！？，]+$/,'')
  if(!s)return
@@ -123,6 +337,9 @@ function send(raw){
  if(!job){log('No active task.');return}
  if(held()||next!==null){paused=false;delay=0;phase=held()?'return':'visit';job={kind:'visit',cancel:true,to:held()?1:loc};log(held()?'Returning the item to the dock.':'Returning to last waypoint.');render()}
  else{log('Mission cancelled.');end('cancelled')}return}
+ if(phase==='obscured'){
+ if(/recheck|another angle|换个角度|重新检查/.test(s)){blind=false;pan=.23;phase=job.kind==='delivery'?'approach':'visit';log('Camera shifted. Checking the tray again.');arrive()}
+ else log('View blocked. Recheck or cancel.');return}
  const lab=/\blab(?:oratory)?(?: a)?\b|实验室/.test(s),plant=/\bproduction\b|生产/.test(s)
  const red=/\bred\b|红/.test(s),blue=/\bblue\b|蓝/.test(s),left=/\bleft\b|左/.test(s),right=/\bright\b|右/.test(s)
  const id=s.match(/\b(r1|r2|b1)\b/i)?.[0].toUpperCase()
