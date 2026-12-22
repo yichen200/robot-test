@@ -1,0 +1,7 @@
+{
+ "roi":[0.1,0.25,0.9,0.85],
+ "camera":"/usb_cam/image_raw/compressed",
+ "base":"base_link",
+ "points":{"home":null,"plant":null,"dock":null,"lab":null},
+ "arm":{"pick":[],"place":[]}
+}

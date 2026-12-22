@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COLL 100 · Robot Lab</title>
+<style>
+body{margin:auto;max-width:660px;background:#f1f4ef;color:#153d35;font:16px/1.55 system-ui;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#f1f4ef;padding:12px 0;z-index:1}
+small{letter-spacing:2px}b{display:block}button,input{font:inherit;border:1px solid #bbcfc5;padding:10px;border-radius:10px;min-width:0}
+button{background:#07594a;color:white;cursor:pointer}input{flex:1}form{display:flex;gap:6px;margin:8px 0}
+#stop{background:#ac3228}article{padding:13px 16px;background:white;border-radius:14px;margin:10px 0;box-shadow:0 2px 6px #1232}
+aside button{background:white;color:#184b40;font-size:14px;margin:3px}img{width:100%;border-radius:8px;margin-top:8px}time{color:#507069;font-size:13px;display:block}
+#err{color:#ad3220}
+</style>
+<header><div><small>COLL 100 / ROBOT LAB</small><b id="mode">未配对</b></div><button id="stop">取消任务</button></header>
+<form id="pair"><input id="key" placeholder="教师终端显示的 KEY" type="password" required><button>配对</button></form>
+<form id="send"><input id="cmd" placeholder="Inspect lab A" required><button>发送</button></form>
+<aside id="examples"></aside><div id="err" role="alert"></div>
+<p>最新消息在上方 · 保持页面前台开启<br>取消仅为软件请求，现场急停优先。</p><main id="feed"></main>
+<script>
+const $=id=>document.getElementById(id)
+let key='',prev='',pending=false
+for(const s of ['盘点装卸区','巡检生产区','巡检实验室','把红块送到实验室并拍照','返回起点']){
+ const b=document.createElement('button');b.textContent=s;b.onclick=()=>{$('cmd').value=s};$('examples').append(b)}
+async function call(path,body=''){
+ const r=await fetch('/'+path,{method:'POST',headers:{'X-Key':key},body,signal:AbortSignal.timeout(3500)})
+ const data=await r.json();if(!r.ok)throw Error(data);return data}
+async function poll(){
+ if(!key||pending)return;pending=true
+ try{const s=await call('state');$('mode').textContent=(s.real?'真机 · 教师监督':'模拟 · 合成图像')+(s.busy?' / 执行中':' / 空闲')
+ $('pair').style.display='none'
+ const sig=JSON.stringify(s.events);if(sig===prev)return;prev=sig;$('feed').replaceChildren()
+ for(const [t,msg,img] of s.events.reverse()){let a=document.createElement('article'),d=document.createElement('time');d.textContent=t;a.append(d,msg)
+ if(img){let i=new Image();i.src='data:image/jpeg;base64,'+img;a.append(i)}$('feed').append(a)}
+ }catch(e){$('mode').textContent='连接失败 · 请现场确认';$('pair').style.display='flex';$('err').textContent=e.message}finally{pending=false}}
+$('pair').onsubmit=e=>{e.preventDefault();key=$('key').value.trim();$('err').textContent='';poll()}
+async function act(path,msg){try{$('err').textContent='';await call(path,msg);poll()}catch(e){$('err').textContent=e.message}}
+$('send').onsubmit=e=>{e.preventDefault();act('send',$('cmd').value)}
+$('stop').onclick=()=>act('stop','')
+setInterval(poll,1000)
+</script></html>
