@@ -1,6 +1,30 @@
-# RobotLab 7.2
+# RobotLab 8.0 | Phone control
 
-Open docs/index.html directly in a WebGL 2 browser. The page bundles React, UI SDK, the simulator, and its styles. No registry credentials, API key or server are needed at runtime.
+The computer runs the WebGL 2 simulation. A single approved phone sends text commands and receives status and simulated front-camera stills. This does not operate physical hardware, record real cameras, send SMS, or stream live video to the phone. Keep both browsers awake and the simulation tab in the foreground. Opening the HTML file directly works only for solo simulation.
+
+## Option A | GitHub Pages
+
+Publish docs/index.html as v8.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
+
+## Option B | Classroom LAN
+
+1. Install Node.js 24 with npm on the computer. Extract this ZIP. Open a terminal in the folder containing package.json.
+2. Run npm ci once with internet access. Then run npm run lan. Keep the terminal open.
+3. On the computer, open the printed address for the shared local network, for example http://192.168.1.20:8080/?lan (replace the IP with the actual computer address). Do not use localhost or 127.0.0.1 for a real phone.
+4. Join the same trusted Wi-Fi with the phone. If devices cannot reach one another on campus Wi-Fi, try a private network that permits device-to-device connections. This mode uses local HTTP and WebSocket on port 8080 without TLS. Use only for non-sensitive simulated classroom tasks. Do not expose this port to the public internet. Ctrl+C stops the server.
+
+## Pair and run
+
+- On the computer, select Pair phone. Scan the QR with the phone camera and open the link in a browser within two minutes. Alternatively use Copy link on HTTPS. Do not post the invitation publicly.
+- Check that both devices show the same confirmation code before clicking Approve phone. Do not approve unexpected requests.
+- Select S1 and Clean lab on the phone and tap Move. Alternatively type Move S1 to Clean lab. The computer shows five synchronized views. Select Arm detail for the close-up.
+- On the phone, watch status changes and scroll through the received images. Snapshot requests a new simulated front camera still. Pause and Resume control motion. Cancel requests a return where supported. Layout editing stays on the computer.
+- On the computer use Phone linked, then End session before switching students. Dropping the connection does not stop an ongoing simulation. Pair again after a reload or disconnect. This is a one-controller demo, not a multi-user classroom queue.
+- If the QR is missing, check that the computer opened the hosted URL and not a local file. If a browser suspends the tab, bring it to the foreground and pair again.
+
+## Validation
+
+Local WebSocket pairing, phone controls, state and three image deliveries were exercised in Chromium with a phone-sized tab and a desktop tab in an accelerated simulation. Public PeerJS connectivity and real phone hardware still need a test on the target network.
 
 ## Build a facility
 
@@ -24,7 +48,7 @@ Commands are parsed locally using keywords. This is a single-robot simulation wi
 
 Use Node 24 and npm. Run npm ci, then npm run build. Edit src/base.html for the simulation, src/main.tsx for the bridge and the two component modules for the interface. The supplied ChatThread was adapted as a controlled transcript. The supplied AiComposer handles text commands in place of its embedded input. Styles are custom. Attachments and scripted sample replies are disabled. No Pro registry download is required for these supplied-source adaptations.
 
-If GitHub Pages serves /docs, copy docs/index.html to docs/v7-2.html in the published branch to retain the previous edition. For a root publishing directory put v7-2.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
+If GitHub Pages serves /docs, copy docs/index.html to docs/v8.html in the published branch to retain the previous edition. For a root publishing directory put v8.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
 
 ## Screen layout
 
