@@ -142,3 +142,57 @@
  #studio.hand #cards{min-height:106px}
  #studio.hand #cards canvas{height:29px}
 }
+#studio.desk94 .mapHolder{padding:0;position:relative;overflow:hidden}
+.desk94 #world{position:absolute;inset:0;overflow:hidden}
+.desk94 #board,.desk94 #pRail,.desk94 #pPick,#studio.desk94 #tools{display:none}
+.desk94.blue #board{display:block}
+.desk94.blue #world,.desk94.blue #cards{display:none}
+#studio.desk94.blue #tools{display:grid}
+.desktopBar{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 10px;background:#14232d}
+#studio .desktopBar button,.desk94 #pView button{background:#213642;color:white;border:1px solid #536775;font:600 12px system-ui;padding:6px 11px;border-radius:5px}
+.desk94 #pView button:hover,#studio .desktopBar button:hover{background:#006650}
+.desk94 #pView svg{display:block;width:16px;height:16px}
+.desk94 #pView{top:9px;left:10px;gap:5px}
+.desk94 #island{cursor:grab}
+.desk94 #island:active{cursor:grabbing}
+.desk94 #island.place94{cursor:crosshair}
+.desk94 #cards{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px 2px}
+#studio.desk94 #cards button{width:100%;padding:5px 1px;background:#f4f7f6;border:1px solid #d1dcd9;border-radius:6px;font:600 13px system-ui;cursor:grab;touch-action:none}
+#studio.desk94 #cards button:is(:hover,.chosen){background:#e1f4ed;border-color:#007655}
+.desk94 #cards canvas{height:clamp(42px,7vh,74px)}
+.desk94 #hint{font-size:12px}
+#studio.desk94 .stage7{grid-template-rows:46px minmax(0,1fr) 38px}
+#studio.desk94 #readout{letter-spacing:0}
+@media(min-width:911px) and (max-width:1100px){
+ #studio.desk94 .studioBody{grid-template-columns:196px minmax(0,1fr) 250px;grid-template-rows:minmax(0,1fr)}
+ #studio.desk94 .kit{grid-column:auto;display:block;padding:10px}
+ #studio.desk94 .kit small{display:block}
+ #studio.desk94 .kit .row{margin:6px 0}
+ #studio.desk94 #readout{font-size:10px}
+}
+#studio.desk94 #world #pView button{background:#142732;color:#f6ffff;border:1px solid #627981;box-shadow:none;min-height:34px;padding:6px 11px}
+#studio.desk94 #world #pView button:hover{background:#006650}
+#studio .x95,#lab #hideChat,#pairBox .x95,#guide .x95,#studio.hand #pocket #pClose{display:inline-flex;justify-content:center;align-items:center;flex:none;width:36px;min-height:36px;height:36px;border-radius:7px;background:#fff;border:1px solid #becfc9;color:#133d32;padding:0;font:400 25px/1 Arial}
+#studio .x95:hover,#lab #hideChat:hover,#pairBox .x95:hover,#guide .x95:hover,#studio.hand #pocket #pClose:hover{background:#e6f4ee;color:#005440}
+#lab #hideChat{width:32px;height:32px;min-height:32px;font-size:22px}
+#guide .title95,#pairBox .title95{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-22px;background:#fff;margin:-22px -22px 14px;padding:12px 16px;border-bottom:1px solid #dde5e1;z-index:3}
+#pairBox .title95 h2{margin:0}
+#sheetHead95{display:none}
+#studio.hand.sheet #sheetHead95{display:flex;gap:8px;position:sticky;top:0;z-index:4;background:white;padding:6px 0}
+#studio.hand.sheet #pDone{position:static;flex:1}
+#studio.hand.sheet #sheetClose{width:44px;height:44px}
+#studio #confirm95{width:min(370px,92vw);padding:22px;background:white;color:#123b30;border:1px solid #ccd9d2;border-radius:12px}
+#confirm95::backdrop{background:#051c1b80}
+#studio #confirm95 h2{font:600 19px system-ui;margin:0}
+#studio #confirm95 .row{flex-wrap:wrap}
+#studio #confirm95 button{flex:1;min-height:42px;white-space:nowrap;font-size:13px}
+#studio #leave95{background:#943f32;color:white}
+#exitFull95{display:none}
+#stage:fullscreen #exitFull95{display:block;position:absolute;right:10px;top:10px;background:#092f2b;color:white;border:1px solid white;z-index:6}
+#stage:fullscreen #backView{top:62px}
+#backView{z-index:5}
+@media(min-width:911px){
+ #lab.chatClosed #missions{display:none}
+ #lab.chatClosed>section{grid-template-columns:minmax(0,1fr)}
+ #lab.chatClosed #openChat{display:inline-flex;background:#005440;color:#fff}
+}

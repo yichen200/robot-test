@@ -1,10 +1,10 @@
-# RobotLab 9.3 | Mobile layout studio
+# RobotLab 9.5 | Desktop and mobile layout studio
 
 The computer runs the WebGL 2 simulation. A single approved phone sends text commands and receives status and simulated front-camera stills. This does not operate physical hardware, record real cameras, send SMS, or stream live video to the phone. Keep both browsers awake and the simulation tab in the foreground. Opening the HTML file directly works only for solo simulation.
 
 ## Option A | GitHub Pages
 
-Publish docs/index.html as v9-3.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
+Publish docs/index.html as v9-5.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
 
 ## Option B | Classroom LAN
 
@@ -56,8 +56,11 @@ Commands are parsed locally using keywords. This is a single-robot simulation wi
 
 Use Node 24 and npm. Run npm ci, then npm run build. Edit src/base.html for the simulation, src/main.tsx for the bridge and the two component modules for the interface. The supplied ChatThread was adapted as a controlled transcript. The supplied AiComposer handles text commands in place of its embedded input. Styles are custom. Attachments and scripted sample replies are disabled. No Pro registry download is required for these supplied-source adaptations.
 
-If GitHub Pages serves /docs, copy docs/index.html to docs/v9-3.html in the published branch to retain the previous edition. For a root publishing directory put v9-3.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
+If GitHub Pages serves /docs, copy docs/index.html to docs/v9-5.html in the published branch to retain the previous edition. For a root publishing directory put v9-5.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
 
 ## Screen layout
 
 The desktop console uses the available viewport height. The conversation scrolls independently. Below 911 px wide, use Missions to open the chat and Back to map to return. Guide opens the student instructions. For very short windows below 520 px high, allow vertical scrolling.
+
+## Desktop studio
+Open Edit layout to use the same isometric rendering as the phone. Drag from Build Kit or select a piece and click the floor. Scroll over a point to zoom, drag empty space to pan, and use Fit to reset. Top view keeps the same editor. Blueprint switches to the original engineering grid. The desktop reviews a submitted phone layout before applying it. Both devices should open the same release.

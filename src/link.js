@@ -149,7 +149,7 @@ function host(){
 function phone(){
  const [id,key]=location.hash.slice(8).split('.')
  document.title='RobotLab · Remote'
- let layout=null,rev=0
+ let layout=null,rev=0,pending95=false
  const studio=$('studio')
  document.body.replaceChildren(studio)
  const mount=document.createElement('div')
@@ -165,7 +165,7 @@ function phone(){
  <form id="phoneForm"><input id="text" placeholder="Send a robot command" aria-label="Command" maxlength="180" autocomplete="off" required><button class="accent">Send</button></form></fieldset></main>`
  window.submitLayout=(map,rev)=>{
   if(!approved||!link?.open)return false
-  push({type:'layout',map,rev});return true
+  pending95=true;$('phoneDesign').disabled=true;push({type:'layout',map,rev});return true
  }
  $('phoneDesign').onclick=()=>{if(layout&&approved)window.mobileStudio.open(layout,rev)}
  $('retry').onclick=()=>location.reload()
@@ -200,9 +200,9 @@ function phone(){
    if(m.type==='confirm'){notify('Pairing code · '+m.code+' · Approve on computer');return}
    if(m.type==='ready'){approved=true;clearTimeout(timeout);$('pad').disabled=false;notify('Connected · Computer simulation');return}
    if(!approved)return
-   if(m.type==='review'){window.mobileStudio.message(m.text,m.done);notify(m.text);return}
+   if(m.type==='review'){pending95=false;$('phoneDesign').disabled=!layout;window.mobileStudio.message(m.text,m.done);notify(m.text);return}
    if(m.type==='status'){
-    layout=m.map;rev=m.rev;$('phoneDesign').disabled=!!m.job||!layout
+    layout=m.map;rev=m.rev;$('phoneDesign').disabled=pending95||!!m.job||!layout
     $('phase').textContent=m.phase;$('task').textContent=m.task
     $('pause').textContent=m.paused?'Resume':'Pause';$('pause').disabled=!m.active
     $('cancel').disabled=!m.job

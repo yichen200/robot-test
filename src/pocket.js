@@ -113,7 +113,7 @@ function glyph(g,pt,flat){
  return {poly,quad,line,box,piece,crateAt}
 }
 function paint(){
- if(!studio.open||!studio.classList.contains('hand')||!draft)return
+ if(!studio.open||!draft)return
  const w=island.clientWidth,h=island.clientHeight
  if(!w||!h)return
  const ratio=Math.min(3,devicePixelRatio||1.5)
@@ -121,9 +121,9 @@ function paint(){
  const g=island.getContext('2d')
  g.setTransform(ratio,0,0,ratio,0,0);g.clearRect(0,0,w,h)
  const A=draft.width/2,B=draft.length/2,c=flat?1:.84,s=flat?0:.543,f=flat?1:.68
- const wide=side93(), dx=wide?155:36, dy=wide?32:143
+ const wide=side93(), dx=wide?155:desk94()?62:36, dy=wide?32:desk94()?95:143
  const scale=zoomMap*Math.max(.5,Math.min(Math.max(65,w-dx)/(2*A*c+2*B*s+.8),Math.max(65,h-dy)/(2*f*(A*s+B*c)+(flat?.6:2.1))))
- const ox=w/2+panX,oy=h/2+panY+(flat?-2:scale*.49)
+ const ox=w/2+panX,oy=h/2+panY+(desk94()?13:0)+(flat?-2:scale*.49)
  const P=projectMap=(a,b,z=0)=>[ox+scale*(a*c-b*s),oy+scale*((a*s+b*c)*f-(flat?0:z*.7332))]
  unprojectMap=([u,v])=>{const x=(u-ox)/scale,y=(v-oy)/(scale*f);return [(x*c+y*s)/(c*c+s*s),(y*c-x*s)/(c*c+s*s)]}
  const {box,quad,line,poly,piece,crateAt}=glyph(g,P,flat)
@@ -186,7 +186,15 @@ function paint(){
    g.beginPath();g.arc(...stop,5,0,pi*2);g.fillStyle='#143e48';g.fill();g.strokeStyle='white';g.lineWidth=1;g.stroke()
   }
  }
- if(preview&&testRoute){
+ if(desk94()&&$('clearance').checked){
+  g.save();g.beginPath();floor.forEach(([a,b])=>g.lineTo(a,b));g.clip();g.setLineDash([5,4])
+  for(const [a,b,c,d] of expanded(draft)){
+   const points=quad((a+c)/2,(b+d)/2,c-a,d-b,0)
+   poly(points,'#db942313','#875819a0')
+  }
+  g.restore()
+ }
+ if((preview||desk94()&&!gesture&&!pull)&&testRoute){
   const route=testRoute.map(([x,y])=>P(x,y))
   line(route,'#133f34',6);line(route,'#73f6cf',3)
  }
@@ -249,7 +257,7 @@ function paint(){
   const len=Math.min(112,g.measureText(text).width+14)
   let u,v
   const outward=cx<w/2?-1:1
-  const spots=!obj.i?[[cx-39,cy-21],[cx+39,cy-21],[cx,cy-21]]:wide&&scale<16?[[cx+outward*(len/2+18),cy-6],[x,y-9],[cx,cy+18]]:[[x,y-11],[cx,cy+20],[cx+outward*(len/2+17),cy]]
+  const spots=!obj.i&&desk94()?[[cx-62,cy-27],[cx+60,cy-24],[cx,cy-35]]:!obj.i?[[cx-39,cy-21],[cx+39,cy-21],[cx,cy-21]]:wide&&scale<16?[[cx+outward*(len/2+18),cy-6],[x,y-9],[cx,cy+18]]:[[x,y-11],[cx,cy+20],[cx+outward*(len/2+17),cy]]
   for(let delta of [0,-23,23,-46,46]){
    for(const [a,b] of spots){
     const left=wide&&b+delta<182?77:1,right=wide?76:1
@@ -267,6 +275,7 @@ function paint(){
  }
  $('pSize').textContent=draft.width+' × '+draft.length+' m   ·   '+draft.cargo.length+ (draft.cargo.length===1?' crate':' crates')
  // selection
+ island.classList.toggle('place94',!!tool)
  const title=document.createElement('strong'),metric=document.createElement('span'),action=document.createElement('em'),obj=current()
  title.textContent=tool?icons[tool][0]:obj.name||icons[obj.kind][0]
  metric.textContent=tool?'Place on plan':'X '+obj.x.toFixed(1)+'  Y '+obj.y.toFixed(1)+' m'
@@ -295,12 +304,12 @@ function shelf(){
   btn.onpointerdown=e=>{btn.setPointerCapture(e.pointerId);pull={x:e.clientX,y:e.clientY,k}}
   btn.onpointermove=e=>{
    if(!pull)return
-   if(!pull.on&&(side93()?pull.x-e.clientX:pull.y-e.clientY)>13){pull.on=true;choose(k);paint()}
+   if(!pull.on&&(desk94()?e.clientX-pull.x:side93()?pull.x-e.clientX:pull.y-e.clientY)>13){pull.on=true;choose(k);paint()}
    if(pull.on){let p=coords(e);if(inside(p))place(p,true);else paint()}
   }
   btn.onpointercancel=()=>{pull=null;paint()}
   btn.onpointerup=e=>{
-   if(pull?.on){suppress=Date.now()+450;let p=coords(e);if(inside(p))place(p,false);paint()}
+   if(pull?.on){suppress=Date.now()+250;let p=coords(e);pull=null;if(inside(p))place(p,false);else{choose('');feedback()}paint()}
    pull=null
   }
  }
@@ -375,19 +384,36 @@ function sheet(mode){
  if(mode){studio.classList.add('sheet',mode);studio.querySelector('.studioBody').scrollTop=0}
  paint()
 }
+let original95=''
+function lock95(on){
+ for(const el of ['world','pMap','shelf','pBottom'])$(el).inert=on
+}
+function dismiss95(){
+ if(studio.classList.contains('sheet'))return sheet()
+ if(awaiting||JSON.stringify(draft)===original95)return studio.close()
+ $('confirm95').showModal()
+}
+$('closeStudio').onclick=$('pClose').onclick=dismiss95
+$('sheetClose').onclick=()=>sheet()
+$('stay95').onclick=()=>$('confirm95').close()
+$('leave95').onclick=()=>{$('confirm95').close();studio.close()}
 function startStudio(l){
+ original95=JSON.stringify(l)
+ lock95(false)
  const mobile=isPhone||innerWidth<=910||side93()
- studio.classList.toggle('hand',mobile);studio.classList.remove('preview','sheet','mapOnly','itemOnly')
+ switch94(mobile);studio.classList.toggle('hand',mobile);studio.classList.remove('preview','sheet','mapOnly','itemOnly')
  fingers93.clear();pinch93=null; $('pocket').inert=false;awaiting=false;gesture=null;zoomMap=1;panX=panY=0;flat=false;patternTab='all'
  draft=null;undo=[];$('toast').textContent='';loadDraft(l)
  studio.showModal()
- if(mobile){$('pPreview').textContent='Route';shelf();paint();note('Drag to build · Pinch to zoom · Fit to reset')}
+ shelf();paint()
+ if(!mobile)note('Drag to move · Scroll to zoom · Drag empty floor to pan · Fit to reset')
+ if(mobile){$('pPreview').textContent='Route';note('Drag to build · Pinch to zoom · Fit to reset')}
 }
 $('pDone').onclick=()=>sheet()
 $('pMap').onclick=()=>sheet('mapOnly')
 $('pTools').onclick=()=>sheet('allTools')
 $('pPick').onclick=()=>{if(tool){choose('');feedback()}else sheet('itemOnly')}
-$('pClose').onclick=()=>$('closeEdit').click()
+
 $('pSave').onclick=()=>$('apply').click()
 $('pTop').onclick=()=>{flat=!flat;fit93()}
 $('pZoom').onclick=()=>{zoomMap=zoomMap<2?2:zoomMap<4?4:1;panX=panY=0;paint()
@@ -396,16 +422,16 @@ $('pZoom').onclick=()=>{zoomMap=zoomMap<2?2:zoomMap<4?4:1;panX=panY=0;paint()
   if(hit){const [x,y]=projectMap(hit.x,hit.y,.8);panX=island.clientWidth/2-x;panY=island.clientHeight/2-y;paint()}
  }}
 $('pNight').onclick=()=>{night=!night;$('world').classList.toggle('dark',night);$('pNight').setAttribute('aria-pressed',String(night));paint()}
-$('pPreview').onclick=()=>{choose('');$('pPreview').textContent=studio.classList.toggle('preview')?'Build':'Route';feedback()}
+$('pPreview').onclick=()=>{choose('');$('pPreview').textContent=studio.classList.toggle('preview')?'× Route':'Route';feedback()}
 for(let k of ['Rotate','Delete','Undo'])$('p'+k).onclick=()=>{choose('');$(k==='Delete'?'remove':k.toLowerCase()).click()}
 $('groups').onclick=e=>{if(e.target.dataset.tab){patternTab=e.target.dataset.tab;choose('');shelf();paint()}}
 new ResizeObserver(paint).observe(island)
 studio.addEventListener('click',e=>{if(e.target===studio&&studio.classList.contains('sheet'))sheet()})
-studio.addEventListener('cancel',e=>{if(studio.classList.contains('sheet')){e.preventDefault();sheet()}})
+studio.addEventListener('cancel',e=>{if(e.target===studio){e.preventDefault();dismiss95()}})
 for(const k of ['blank','resizeMap','loadSample','restoreDraft'])$(k).addEventListener('click',()=>{if(!$('toast').textContent&&dimensions()){zoomMap=1;panX=panY=0;sheet()}})
 window.mobileStudio={
  open:(map,rev)=>{layoutRev=rev;startStudio(map)},
- message:(text,done=false)=>{$('pocket').inert=false;awaiting=false;note(text,!done);paint();if(done&&studio.open)studio.close()},
+ message:(text,done=false)=>{lock95(false);$('pocket').inert=false;awaiting=false;note(text,!done);paint();if(done&&studio.open)studio.close()},
  review:(map,rev)=>{
   if(job||studio.open||$('guide').open||$('pairBox').open)return 'Close the computer dialog or finish the current mission first.'
   if(revision!==rev)return 'The computer layout changed. Reopen Layout to sync.'
@@ -414,3 +440,32 @@ window.mobileStudio={
  },
  snapshot:()=>({map:design,rev:revision})
 }
+
+function desk94(){return studio.classList.contains('desk94')}
+function switch94(mobile){
+ studio.classList.toggle('desk94',!mobile)
+ studio.classList.remove('blue')
+ $('blue94').textContent='Blueprint'
+ if(mobile){
+  $('pStatus').before($('world'))
+  $('shelf').append($('cards'))
+ }else{
+  studio.querySelector('.mapHolder').append($('world'))
+  $('tools').after($('cards'))
+ }
+}
+$('blue94').onclick=()=>{
+ const on=studio.classList.toggle('blue')
+ $('blue94').textContent=on?'× Blueprint':'Blueprint'
+ choose('');feedback()
+}
+island.addEventListener('wheel',e=>{
+ if(!desk94()||gesture)return
+ e.preventDefault()
+ const anchor=coords(e),[a,b]=uv(e)
+ zoomMap=Math.max(1,Math.min(6,zoomMap*Math.exp(-e.deltaY*.0018)))
+ if(zoomMap===1){fit93();return}
+ paint()
+ const [x,y]=projectMap(...anchor)
+ panX+=a-x;panY+=b-y;paint()
+},{passive:false})

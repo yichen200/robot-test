@@ -258,18 +258,18 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 #actions{margin:8px 0}#actions button{flex:1}#replies{display:flex;gap:5px;overflow:auto;margin-bottom:6px}#replies button{white-space:nowrap}
 @media(max-width:700px){#lab nav button{padding:6px 4px;font-size:11px}#lab nav .row{gap:3px}}
 /*POCKET*/</style>
-<dialog id="studio"><div id="reviewNote" hidden style="background:#ffe6b0;padding:10px;text-align:center">Phone layout · Review the floor, then Apply &amp; reset or Discard.</div><!--POCKET-->
-<div class="row head"><h2>Layout studio</h2><button id="undo">Undo</button><button id="closeEdit">Discard</button><button class="accent" id="apply">Apply &amp; reset</button></div>
-<div class="studioBody"><button id="pDone">Done</button><div class="kit">
+<dialog id="studio"><div id="reviewNote" hidden style="background:#ffe6b0;padding:10px;text-align:center">Phone layout · Review the floor, then Apply &amp; reset or Discard.</div><!--POCKET--><dialog id="confirm95" aria-labelledby="question95"><h2 id="question95">Discard layout changes?</h2><p>The simulator will keep its current layout.</p><div class="row"><button id="stay95" autofocus>Keep editing</button><button id="leave95">Discard &amp; close</button></div></dialog>
+<div class="row head"><h2>Layout studio</h2><button id="undo">Undo</button><button id="closeEdit">Discard</button><button class="accent" id="apply">Apply &amp; reset</button><button class="x95" id="closeStudio" title="Close layout studio" aria-label="Close layout studio">×</button></div>
+<div class="studioBody"><div id="sheetHead95"><button id="pDone">Done</button><button class="x95" id="sheetClose" title="Close panel" aria-label="Close panel">×</button></div><div class="kit">
 <small>01 / SITE</small>
 <div class="pair"><label>Width · m<input type="number" id="sizeX" min="10" max="24" step=".2"></label><label>Length · m<input type="number" id="sizeY" min="10" max="24" step=".2"></label></div>
 <div class="row"><button id="resizeMap">Resize</button><button id="blank">New map</button></div>
 <small>02 / BUILD KIT</small>
 <div id="tools"></div>
-<p>Drag a piece onto the grid or select it and tap the map. Drop crates on a station. Parking moves the robot’s home.</p>
+<p>Drag a component onto the floor. Drop crates on a station. Parking sets the robot’s home.</p>
 <div class="row"><select id="pattern"><option value="empty">Starter floor</option><option value="4">Process lab</option><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option></select><button id="loadSample">Load</button></div>
 </div>
-<div class="stage7"><div id="readout"></div><div class="mapHolder"><canvas id="board" width="840" height="1128" aria-label="Interactive facility plan"></canvas></div><div id="hint" role="status"></div></div>
+<div class="stage7"><div class="desktopBar"><div id="readout"></div><button id="blue94">Blueprint</button></div><div class="mapHolder"><canvas id="board" width="840" height="1128" aria-label="Interactive facility plan"></canvas></div><div id="hint" role="status"></div></div>
 <div class="controls">
 
 <hr><small>03 &nbsp; / &nbsp; SELECTED OBJECT</small>
@@ -284,7 +284,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <div id="toast"></div>
 </div></div>
 </dialog>
-<main id="lab"><nav><h1>Facility designer <em>RobotLab 9.3</em></h1><div class="row"><button id="openChat">Missions</button><button id="pair">Pair phone</button><button id="edit">Edit layout</button><select id="count" aria-label="Scenario"><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option><option value="custom" disabled>My layout</option><option value="4">Lab transfer · R2 in A</option><option value="2">Two red crates</option><option value="1">Single red crate</option><option value="0">Missing red crate</option><option value="3">Obstructed camera</option></select><button id="reset">↺ Reset</button><button id="showGuide">Guide</button></div></nav>
+<main id="lab"><nav><h1>Facility designer <em>RobotLab 9.5</em></h1><div class="row"><button id="openChat">Missions</button><button id="pair">Pair phone</button><button id="edit">Edit layout</button><select id="count" aria-label="Scenario"><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option><option value="custom" disabled>My layout</option><option value="4">Lab transfer · R2 in A</option><option value="2">Two red crates</option><option value="1">Single red crate</option><option value="0">Missing red crate</option><option value="3">Obstructed camera</option></select><button id="reset">↺ Reset</button><button id="showGuide">Guide</button></div></nav>
 <section><article><div class="bar"><b>AGV–01 &nbsp; / &nbsp; <span id="state"></span></b><div class="row"><button id="play">Run route</button><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="view" aria-label="Camera"><option value="general">General view</option><option value="auto">Director</option><option value="arm">Arm detail</option><option value="chase">Follow</option><option value="top">Overhead</option><option value="multi">Four cameras</option><option value="front">Front</option><option value="left">Left</option><option value="right">Right</option><option value="rear">Rear</option></select><button id="full" aria-label="Expand view">⛶</button></div></div>
 <div id="stage"><canvas id="scene"></canvas><canvas id="cargoLabels" hidden role="img"></canvas><span id="badge">01 / DIRECTOR</span><canvas id="mini" width="250" height="312" title="Toggle overhead view"></canvas><div id="quad" hidden><i>FRONT</i><i>LEFT</i><i>REAR</i><i>RIGHT</i></div><div id="general" hidden>
 <button data-camera="top"><b>Bird’s-Eye View (BEV)</b><span></span></button>
@@ -294,12 +294,12 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <button data-camera="right"><b>Right Camera</b><span></span></button>
 <svg id="hub" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" fill="#fafbf5" stroke="#084b3b" stroke-width="2"/><g font-family="Arial" font-weight="bold" fill="#063d31" font-size="12" text-anchor="middle"><text x="40" y="14">F</text><text x="40" y="75">B</text><text x="10" y="44">L</text><text x="70" y="44">R</text></g>
 <rect x="26" y="22" width="28" height="36" rx="7" fill="#243d43"/><rect x="30" y="22" width="20" height="36" rx="3" fill="#e5b34b"/><rect x="33" y="27" width="14" height="26" rx="3" fill="#20313b"/><circle cx="40" cy="36" r="5" fill="#93d9bc"/><path d="M17 40l6-5v10zm46 0l-6-5v10zM40 15l5 5H35zM40 65l5-5H35z" fill="#b08327"/></svg>
-</div><button id="backView" hidden>↖ General view</button><div id="warn" hidden></div></div>
+</div><button id="backView" title="Close camera and return to General view" hidden>× &nbsp; General view</button><button id="exitFull95">× &nbsp; Exit full screen</button><div id="warn" hidden></div></div>
 <div id="phases"></div><div id="plan"></div><div id="trip"><select id="itemPick" aria-label="Cargo"></select> → <select id="dropPick" aria-label="Destination"></select><button id="go" class="accent">Dispatch</button><span id="routeRead"></span></div><div id="stations"></div></article>
-<aside id="missions"><div class="bar"><b>Mission control</b><div class="row"><button id="stop">Pause</button><button id="hideChat">Back to map</button></div></div><div id="thread"></div><div id="feed" hidden></div><div class="compose"><div id="choices"></div><div id="composer"></div></div></aside></section>
+<aside id="missions"><div class="bar"><b>Mission control</b><div class="row"><button id="stop">Pause</button><button class="x95" id="hideChat" title="Close mission control" aria-label="Close mission control">×</button></div></div><div id="thread"></div><div id="feed" hidden></div><div class="compose"><div id="choices"></div><div id="composer"></div></div></aside></section>
 <footer><span>SIMULATED VIEWS &nbsp; / &nbsp; Drag to orbit · Scroll to zoom · Double-click to reset</span><span id="tele"></span></footer>
-</main><dialog id="guide"><button id="closeGuide">Close</button><h2>Student guide</h2><p>General view shows five synchronized views. Select a camera to enlarge it. Use General view to return. For a close-up of the gripper choose Arm detail.</p><p>In Edit layout, set width and length to 10–24 m in 0.2 m steps. New map starts a blank floor with one parking space. Resize keeps your pieces. Drag two stations onto the grid and a crate onto a tray. Move Parking to set the home base. Add walls, racks and tanks. Use R to rotate and Delete to remove a selected piece. Undo restores the previous edit. All stops must be reachable.</p><p>Edit layout → choose Starter floor or Detour challenge → Load. Drag stops and barriers. Edit names, directions and cargo slots. Preview a path, then Apply &amp; reset. Select a crate and a destination, then Dispatch. Export JSON before leaving to keep the initial plan. Names and IDs are used in chat, e.g. Move S1 to Clean lab.</p><p>Each station holds three crates. A white ring marks the start. Arrows point toward the trays. The teal line shows the current path, and gold shows the planned delivery. Try moving Wall 1 and recording the new distance.</p><p>Commands use keywords and station names. The simulation uses fixed obstacles and scripted grasping. It does not control physical equipment.</p></dialog>
-<dialog id="pairBox"><button id="dismiss">Close</button><h2>Pair a phone</h2><p id="notice" role="status"></p><canvas id="qr" hidden></canvas><div class="row"><button id="create" class="accent">New code</button><button id="copy" hidden>Copy link</button><button id="allow" hidden class="accent">Approve phone</button><button id="end" hidden>End session</button></div><p>Only approve your student's device. Keep this tab visible during the task. Only simulator images are shared.</p></dialog>
+</main><dialog id="guide"><div class="title95"><h2>Student guide</h2><button class="x95" id="closeGuide" title="Close Student guide" aria-label="Close Student guide">×</button></div><p>General view shows five synchronized views. Select a camera to enlarge it. Use General view to return. For a close-up of the gripper choose Arm detail.</p><p>In Edit layout, set width and length to 10–24 m in 0.2 m steps. New map starts a blank floor with one parking space. Resize keeps your pieces. Drag two stations onto the grid and a crate onto a tray. Move Parking to set the home base. Add walls, racks and tanks. Use R to rotate and Delete to remove a selected piece. Undo restores the previous edit. All stops must be reachable.</p><p>Edit layout → choose Starter floor or Detour challenge → Load. Drag stops and barriers. Edit names, directions and cargo slots. Preview a path, then Apply &amp; reset. Select a crate and a destination, then Dispatch. Export JSON before leaving to keep the initial plan. Names and IDs are used in chat, e.g. Move S1 to Clean lab.</p><p>Each station holds three crates. A white ring marks the start. Arrows point toward the trays. The teal line shows the current path, and gold shows the planned delivery. Try moving Wall 1 and recording the new distance.</p><p>Commands use keywords and station names. The simulation uses fixed obstacles and scripted grasping. It does not control physical equipment.</p></dialog>
+<dialog id="pairBox"><div class="title95"><h2>Pair a phone</h2><button class="x95" id="dismiss" title="Close Pair a phone" aria-label="Close Pair a phone">×</button></div><p id="notice" role="status"></p><canvas id="qr" hidden></canvas><div class="row"><button id="create" class="accent">New code</button><button id="copy" hidden>Copy link</button><button id="allow" hidden class="accent">Approve phone</button><button id="end" hidden>End session</button></div><p>Only approve your student's device. Keep this tab visible during the task. Only simulator images are shared.</p></dialog>
 <script>
 'use strict';
 {
@@ -999,14 +999,17 @@ function loadDraft(l){
 $('showGuide').onclick=()=>$('guide').showModal()
 $('closeGuide').onclick=()=>$('guide').close()
 function chatVisible(on){
- $('missions').classList.toggle('chatOpen',on)
+ $('missions').classList.toggle('chatOpen',on&&matchMedia('(max-width:910px)').matches)
+ $('lab').classList.toggle('chatClosed',!on)
  $('openChat').setAttribute('aria-expanded',String(on))
  if(on)$('hideChat').focus()
  else $('openChat').focus()
 }
 $('openChat').onclick=()=>chatVisible(true)
 $('hideChat').onclick=()=>chatVisible(false)
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('missions').classList.contains('chatOpen'))chatVisible(false)})
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||document.querySelector('dialog[open]')||document.fullscreenElement)return
+ if($('missions').classList.contains('chatOpen')&&matchMedia('(max-width:910px)').matches)chatVisible(false)
+ else if(mode!=='general')$('backView').click()})
 $('edit').onclick=()=>{
  if(active())return
  startStudio(design)
@@ -1168,7 +1171,7 @@ $('apply').onclick=()=>{
  if(blocked.length){note('No access to '+blocked.map(q=>q.name).join(', '),true);$('diagnosis').textContent='No access from start to '+blocked.map(q=>q.name).join(', ')+'. Widen the route.';$('diagnosis').dataset.error='1';return}
  if(isPhone){
   if(awaiting)return
-  awaiting=window.submitLayout(copy(draft),layoutRev);$('pocket').inert=awaiting
+  awaiting=window.submitLayout(copy(draft),layoutRev);lock95(awaiting)
   note(awaiting?'Waiting for computer approval…':'Reconnect to the computer.',!awaiting);paint();return
  }
  design=copy(draft);mode='general';$('view').value=mode;$('count').value='custom';$('studio').close();reset()
@@ -1283,7 +1286,7 @@ function refresh(t){
  if(!gpu||!dirty)return
  $('stage').classList.toggle('over',mode==='general')
  $('general').hidden=mode!=='general'
- $('backView').hidden=!['front','left','right','rear','top','multi'].includes(mode)
+ $('backView').hidden=mode==='general'
  const pixel=Math.min(1.7,window.devicePixelRatio||1,1550/Math.max(canvas.clientWidth,1)),w=2*Math.round(canvas.clientWidth*pixel/2),h=2*Math.round(canvas.clientHeight*pixel/2)
  if(!w||!h)return
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
@@ -1303,6 +1306,7 @@ for(const b of $('general').querySelectorAll('button'))b.onclick=()=>{mode=b.dat
 $('backView').onclick=()=>{mode='general';$('view').value=mode;resetCam()}
 $('view').onchange=()=>{mode=$('view').value;resetCam()}
 $('mini').onclick=()=>{mode='top';$('view').value=mode;dirty=true}
+$('exitFull95').onclick=()=>document.exitFullscreen()
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen?.()
 let drag=null
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
