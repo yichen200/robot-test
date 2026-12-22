@@ -1,4 +1,4 @@
-# RobotLab 7.0
+# RobotLab 7.2
 
 Open docs/index.html directly in a WebGL 2 browser. The page bundles React, UI SDK, the simulator, and its styles. No registry credentials, API key or server are needed at runtime.
 
@@ -24,4 +24,8 @@ Commands are parsed locally using keywords. This is a single-robot simulation wi
 
 Use Node 24 and npm. Run npm ci, then npm run build. Edit src/base.html for the simulation, src/main.tsx for the bridge and the two component modules for the interface. The supplied ChatThread was adapted as a controlled transcript. The supplied AiComposer handles text commands in place of its embedded input. Styles are custom. Attachments and scripted sample replies are disabled. No Pro registry download is required for these supplied-source adaptations.
 
-If GitHub Pages serves /docs, copy docs/index.html to docs/v7.html in the published branch to retain the previous edition. For a root publishing directory put v7.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
+If GitHub Pages serves /docs, copy docs/index.html to docs/v7-2.html in the published branch to retain the previous edition. For a root publishing directory put v7-2.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
+
+## Screen layout
+
+The desktop console uses the available viewport height. The conversation scrolls independently. Below 911 px wide, use Missions to open the chat and Back to map to return. Guide opens the student instructions. For very short windows below 520 px high, allow vertical scrolling.

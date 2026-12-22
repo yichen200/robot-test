@@ -160,6 +160,91 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 #hub{left:50%;top:75.5%;width:42px}
 #general b{line-height:21px;font-size:12px}
 }
+#guide{width:min(92vw,680px);max-height:85dvh;color:#163f35;border:1px solid #bbcabc;background:#fff;padding:22px;border-radius:12px;font:15px/1.55 system-ui}
+#guide::backdrop{background:#00201ac0}
+#guide h2{margin:0;font:700 24px Georgia}
+#guide button{float:right}
+#openChat,#hideChat{display:none}
+#lab{width:97%;max-width:2000px;height:100dvh;min-height:520px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:0;margin:auto}
+#lab nav{margin:0;min-height:clamp(50px,7dvh,72px);gap:6px}
+#lab h1{font-size:clamp(21px,3.1dvh,30px)}
+#lab nav button,#lab nav select{padding:6px 10px}
+#lab>section{grid-template-columns:minmax(0,1fr) clamp(310px,28vw,490px);grid-template-rows:minmax(0,1fr);min-height:0;gap:12px}
+#lab article{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto auto;grid-template-columns:minmax(0,1fr);min-height:0}
+#stage:not(:fullscreen),#stage.over:not(:fullscreen){aspect-ratio:auto;min-height:0;width:100%;height:100%}
+#lab .bar{height:clamp(38px,5.2dvh,51px);min-height:0;padding:0 12px;flex:none}
+#lab #missions{min-height:0;display:flex}
+#thread{height:auto;min-height:0;flex:1 1 0}
+#lab .compose{padding:10px;flex:none}
+#choices{max-height:68px;margin-bottom:7px;overflow:auto}
+#choices button{padding:5px 7px}
+#lab footer{height:clamp(24px,3.6dvh,37px);padding:0;margin:0;gap:4px;font-size:11px}
+#plan{padding:5px 12px;font-size:13px;white-space:nowrap;overflow:auto;scrollbar-width:thin}
+#trip{padding:6px 11px;flex-wrap:nowrap}
+#trip select,#trip button{padding:6px 9px}
+#stations{display:flex;overflow-x:auto;scrollbar-width:thin}
+#stations div{flex:1 0 90px;min-height:0;padding:8px 10px;min-width:0;max-height:76px;overflow:auto}
+#stations b{margin:3px 0 0;font-size:14px}
+#stations small{display:block;letter-spacing:.4px}
+#phases span{padding:7px 0}
+#hub{width:clamp(42px,7dvh,76px)}
+#general b{line-height:clamp(20px,3dvh,29px);font-size:clamp(12px,1.8dvh,17px)}
+#mini{max-height:40%;width:auto;max-width:15%}
+@media(max-height:800px),(max-width:1100px){
+#lab .bar{padding:0 8px}#lab .bar b{font-size:13px}#lab .bar .row{gap:5px}
+#lab .bar select{font-size:12px}
+#lab .bar button{padding:4px 7px}
+#lab>section{gap:8px}
+#stations div{padding:6px 7px}
+#stations b{font-size:13px}
+#lab .compose{padding:7px}
+#phases span{padding:5px 0}
+#lab footer{font-size:10px}
+#lab #choices{max-height:60px}
+#lab #composer textarea{max-height:75px}
+#lab #composer ul{max-height:38px;overflow:auto;margin-bottom:5px}
+}
+@media(max-height:660px){
+#lab footer{display:none}#lab{padding-bottom:5px}
+#trip{padding:3px 8px}#plan{padding:3px 8px}
+#lab #composer textarea{max-height:48px}
+#lab nav{min-height:44px}
+}
+@media(max-width:910px){
+#lab>section{grid-template-columns:minmax(0,1fr)}
+#openChat,#hideChat{display:inline-flex}
+#openChat{background:#00523f;color:white;border-color:#00523f}
+#lab #missions{position:fixed;z-index:5;right:1.5vw;top:1.5dvh;height:97dvh;width:min(97vw,460px);box-shadow:0 0 0 100vmax #00251d80;visibility:hidden;pointer-events:none}
+#lab #missions.chatOpen{visibility:visible;pointer-events:auto}
+#lab footer span:first-child{display:none}
+#lab footer{justify-content:center}
+#lab .bar .row{margin-left:auto}
+#lab h1 em{display:none}
+#lab nav{padding:6px 0}
+#lab nav button,#lab nav select{font-size:12px;padding:7px}
+#lab nav .row{gap:5px;flex-wrap:nowrap}
+#stations div{flex-basis:18%;padding:6px 4px}
+#stations small{font:10px/1.2 monospace}
+}
+@media(max-width:700px){
+#lab nav .row{width:100%}
+#lab nav select{flex:1;min-width:0;width:60px}
+#lab h1{font-size:19px;min-height:33px}
+#lab nav button,#lab nav select{padding:6px 5px}
+#lab nav #openChat{position:absolute;top:5px;right:1.5vw}
+#lab .bar{flex-wrap:wrap;height:auto;min-height:40px;gap:3px;padding:4px}
+#lab .bar b{font-size:11px}
+#lab .bar select,#lab .bar button{font-size:11px;padding:4px 3px}
+#lab .bar .row{gap:3px}
+#lab #trip{padding:5px;gap:4px}
+#lab #trip select,#lab #trip button{font-size:12px;padding:6px 3px}
+#routeRead{display:none}
+#lab #stations div{flex:1 0 65px}
+#lab #stations b{font-size:11px}
+#lab #plan{font-size:12px}
+#lab #hub{width:40px}
+#lab #general b{line-height:20px;font-size:11px}
+}
 </style>
 <dialog id="studio">
 <div class="row head"><h2>Layout studio</h2><button id="undo">Undo</button><button id="closeEdit">Discard</button><button class="accent" id="apply">Apply &amp; reset</button></div>
@@ -187,7 +272,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <div id="toast"></div>
 </div></div>
 </dialog>
-<main id="lab"><nav><h1>Facility designer <em>RobotLab 7.0</em></h1><div class="row"><button id="edit">Edit layout</button><select id="count" aria-label="Scenario"><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option><option value="custom" disabled>My layout</option><option value="4">Lab transfer · R2 in A</option><option value="2">Two red crates</option><option value="1">Single red crate</option><option value="0">Missing red crate</option><option value="3">Obstructed camera</option></select><button id="reset">↺ Reset</button></div></nav>
+<main id="lab"><nav><h1>Facility designer <em>RobotLab 7.2</em></h1><div class="row"><button id="openChat">Missions</button><button id="edit">Edit layout</button><select id="count" aria-label="Scenario"><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option><option value="custom" disabled>My layout</option><option value="4">Lab transfer · R2 in A</option><option value="2">Two red crates</option><option value="1">Single red crate</option><option value="0">Missing red crate</option><option value="3">Obstructed camera</option></select><button id="reset">↺ Reset</button><button id="showGuide">Guide</button></div></nav>
 <section><article><div class="bar"><b>AGV–01 &nbsp; / &nbsp; <span id="state"></span></b><div class="row"><button id="play">Run route</button><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="view" aria-label="Camera"><option value="general">General view</option><option value="auto">Director</option><option value="arm">Arm detail</option><option value="chase">Follow</option><option value="top">Overhead</option><option value="multi">Four cameras</option><option value="front">Front</option><option value="left">Left</option><option value="right">Right</option><option value="rear">Rear</option></select><button id="full" aria-label="Expand view">⛶</button></div></div>
 <div id="stage"><canvas id="scene"></canvas><canvas id="cargoLabels" hidden role="img"></canvas><span id="badge">01 / DIRECTOR</span><canvas id="mini" width="250" height="312" title="Toggle overhead view"></canvas><div id="quad" hidden><i>FRONT</i><i>LEFT</i><i>REAR</i><i>RIGHT</i></div><div id="general" hidden>
 <button data-camera="top"><b>Bird’s-Eye View (BEV)</b><span></span></button>
@@ -199,9 +284,9 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <rect x="26" y="22" width="28" height="36" rx="7" fill="#243d43"/><rect x="30" y="22" width="20" height="36" rx="3" fill="#e5b34b"/><rect x="33" y="27" width="14" height="26" rx="3" fill="#20313b"/><circle cx="40" cy="36" r="5" fill="#93d9bc"/><path d="M17 40l6-5v10zm46 0l-6-5v10zM40 15l5 5H35zM40 65l5-5H35z" fill="#b08327"/></svg>
 </div><button id="backView" hidden>↖ General view</button><div id="warn" hidden></div></div>
 <div id="phases"></div><div id="plan"></div><div id="trip"><select id="itemPick" aria-label="Cargo"></select> → <select id="dropPick" aria-label="Destination"></select><button id="go" class="accent">Dispatch</button><span id="routeRead"></span></div><div id="stations"></div></article>
-<aside id="missions"><div class="bar"><b>Mission control</b><button id="stop">Pause</button></div><div id="thread"></div><div id="feed" hidden></div><div class="compose"><div id="choices"></div><div id="composer"></div></div></aside></section>
+<aside id="missions"><div class="bar"><b>Mission control</b><div class="row"><button id="stop">Pause</button><button id="hideChat">Back to map</button></div></div><div id="thread"></div><div id="feed" hidden></div><div class="compose"><div id="choices"></div><div id="composer"></div></div></aside></section>
 <footer><span>SIMULATED VIEWS &nbsp; / &nbsp; Drag to orbit · Scroll to zoom · Double-click to reset</span><span id="tele"></span></footer>
-<details id="guide"><summary>Student guide</summary><p>General view shows five synchronized views. Select a camera to enlarge it. Use General view to return. For a close-up of the gripper choose Arm detail.</p><p>In Edit layout, set width and length to 10–24 m in 0.2 m steps. New map starts a blank floor with one parking space. Resize keeps your pieces. Drag two stations onto the grid and a crate onto a tray. Move Parking to set the home base. Add walls, racks and tanks. Use R to rotate and Delete to remove a selected piece. Undo restores the previous edit. All stops must be reachable.</p><p>Edit layout → choose Starter floor or Detour challenge → Load. Drag stops and barriers. Edit names, directions and cargo slots. Preview a path, then Apply &amp; reset. Select a crate and a destination, then Dispatch. Export JSON before leaving to keep the initial plan. Names and IDs are used in chat, e.g. Move S1 to Clean lab.</p><p>Each station holds three crates. A white ring marks the start. Arrows point toward the trays. The teal line shows the current path, and gold shows the planned delivery. Try moving Wall 1 and recording the new distance.</p><p>Commands use keywords and station names. The simulation uses fixed obstacles and scripted grasping. It does not control physical equipment.</p></details></main>
+</main><dialog id="guide"><button id="closeGuide">Close</button><h2>Student guide</h2><p>General view shows five synchronized views. Select a camera to enlarge it. Use General view to return. For a close-up of the gripper choose Arm detail.</p><p>In Edit layout, set width and length to 10–24 m in 0.2 m steps. New map starts a blank floor with one parking space. Resize keeps your pieces. Drag two stations onto the grid and a crate onto a tray. Move Parking to set the home base. Add walls, racks and tanks. Use R to rotate and Delete to remove a selected piece. Undo restores the previous edit. All stops must be reachable.</p><p>Edit layout → choose Starter floor or Detour challenge → Load. Drag stops and barriers. Edit names, directions and cargo slots. Preview a path, then Apply &amp; reset. Select a crate and a destination, then Dispatch. Export JSON before leaving to keep the initial plan. Names and IDs are used in chat, e.g. Move S1 to Clean lab.</p><p>Each station holds three crates. A white ring marks the start. Arrows point toward the trays. The teal line shows the current path, and gold shows the planned delivery. Try moving Wall 1 and recording the new distance.</p><p>Commands use keywords and station names. The simulation uses fixed obstacles and scripted grasping. It does not control physical equipment.</p></dialog>
 <script>
 
 'use strict'
@@ -886,6 +971,17 @@ function loadDraft(l){
  if(draft)remember()
  choose('');draft=copy(l);selected=1<l.zones.length?1:0;$('origin').value='1';$('target').value='2';properties()
 }
+$('showGuide').onclick=()=>$('guide').showModal()
+$('closeGuide').onclick=()=>$('guide').close()
+function chatVisible(on){
+ $('missions').classList.toggle('chatOpen',on)
+ $('openChat').setAttribute('aria-expanded',String(on))
+ if(on)$('hideChat').focus()
+ else $('openChat').focus()
+}
+$('openChat').onclick=()=>chatVisible(true)
+$('hideChat').onclick=()=>chatVisible(false)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('missions').classList.contains('chatOpen'))chatVisible(false)})
 $('edit').onclick=()=>{
  if(active())return
  draft=null;undo=[];$('toast').textContent='';loadDraft(design);$('studio').showModal()
@@ -1092,6 +1188,52 @@ function drawLabels(){
   }
   reserved.push([m.a,m.b,m.a+w,m.b+h]);planned.push(m)
  }
+ // Label every station by its actual footprint. Home uses the parking pad.
+ const zoneFont='700 '+Math.max(12,Math.min(20,Math.round(W/30)))+'px Arial,sans-serif'
+ const cargoFont=g.font
+ g.font=zoneFont
+ const sites=design.zones.map((q,i)=>{
+  const [l,t,r,b]=i?bay(q):bbox(q.x,q.y,1.8,2)
+  const [ax,ay]=project([l,t]),[bx,by]=project([r,b])
+  return {i,name:q.name,ax,ay,bx,by,cx:(ax+bx)/2,cy:(ay+by)/2,
+   w:Math.min(Math.ceil(g.measureText(q.name).width)+20,W*.45),color:i?'#fffef3':'#87d9ff'}
+ })
+ layer.setAttribute('aria-label',sites.map(s=>s.name).join(', ')+'. '+layer.getAttribute('aria-label'))
+ const blockers=sites.map(s=>[s.ax,s.ay,s.bx,s.by])
+ const overlap=(a,b,w,h,[l,t,r,d])=>a<r+3&&a+w>l-3&&b<d+3&&b+h>t-3
+ for(const site of sites){
+  const {cx,cy,w,ax,ay,bx,by,i}=site
+  let best=Infinity
+  const side=cx<W/2?-1:1,out=cy<H/2?-1:1
+  for(const [dx,dy] of [[side,0],[0,out],[0,-out],[-side,0],[side,out],[side,-out],[-side,out],[-side,-out]]){
+   for(let offset of [0,-1,1,-2,2,-3,3]){
+    const tx=cx+dx*((bx-ax+w)/2+13)+(dx?0:offset*(w+5))
+    const ty=cy+dy*((by-ay+h)/2+13)+(dx?offset*(h+5):0)
+    const u=Math.min(W-w/2-4,Math.max(w/2+4,tx)),v=Math.min(H-h/2-4,Math.max(h/2+4,ty))
+    const a=u-w/2,b=v-h/2
+    let cost=Math.hypot(tx-u,ty-v)*2+Math.abs(offset)*25+(dx===side?0:dx?19:7)+(dy&&dx?16:0)
+    if(cost>=best)continue
+    for(const q of blockers)if(overlap(a,b,w,h,q))cost+=800
+    for(const q of reserved)if(overlap(a,b,w,h,q))cost+=3000
+    if(cost<best){Object.assign(site,{a,b,u,v});best=cost}
+   }
+  }
+  reserved.push([site.a,site.b,site.a+w,site.b+h])
+ }
+ g.lineJoin='round'
+ for(const {ax,ay,bx,by,u,v,color} of sites){
+  const x=Math.max(ax,Math.min(bx,u)),y=Math.max(ay,Math.min(by,v))
+  g.beginPath();g.roundRect(ax,ay,bx-ax,by-ay,4);g.moveTo(x,y);g.lineTo(u,v)
+  g.strokeStyle='#102e37';g.lineWidth=3.6;g.stroke()
+  g.strokeStyle=color;g.lineWidth=1.8;g.stroke()
+ }
+ for(const {i,name,a,b,w,u,v} of sites){
+  g.beginPath();g.roundRect(a,b,w,h,5)
+  g.fillStyle=i?'#fffef3':'#00568f';g.fill()
+  g.strokeStyle=i?'#103831':'white';g.lineWidth=1.6;g.stroke()
+  g.fillStyle=i?'#0c302b':'white';g.fillText(name,u,v+.5,w-12)
+ }
+ g.font=cargoFont
  g.lineCap='round'
  for(const {cx,cy,r,u,v,color} of planned){
   const t=Math.atan2(v-cy,u-cx)
