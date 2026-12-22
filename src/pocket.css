@@ -1,0 +1,87 @@
+#pocket,#pDone{display:none}
+#studio.hand{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0;margin:0;background:#f8f3e6}
+.hand #pocket{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;flex:1;min-height:0;overflow:hidden;user-select:none;-webkit-user-select:none}
+#studio.hand>.head,#studio.hand .stage7,#studio.hand .kit #tools,#studio.hand .kit p,#studio.hand .kit small:nth-of-type(2),#studio.hand:not(.sheet) .studioBody{display:none}
+#studio.hand.sheet .studioBody{display:block;position:absolute;inset:auto 0 0;max-height:70dvh;overflow:auto;z-index:3;border-radius:22px 22px 0 0;box-shadow:0 0 0 110vh #10271d65;background:white;padding:0 12px 20px}
+#studio.hand.sheet #pDone{display:block;position:sticky;top:0;z-index:3;width:100%;background:#00533f;color:white;min-height:43px;font-weight:bold}
+#studio.hand.sheet .kit,#studio.hand.sheet .controls{display:block;max-height:none;padding:12px 6px;overflow:visible}
+#studio.hand.sheet input,#studio.hand.sheet select{font-size:16px}
+#studio.hand.sheet .kit .row{margin-top:10px}
+#studio.hand.sheet .kit .pair{margin:8px auto}
+#studio.hand.sheet button{min-height:40px}
+#studio.hand.mapOnly .controls{display:none}
+#studio.hand.itemOnly .kit{display:none}
+#pocket{font-family:system-ui,sans-serif;color:#213e34}
+#studio #pocket button{border:0;border-radius:14px;font-size:13px;min-height:38px;font-weight:600;background:#fffdf6;color:#244037;touch-action:manipulation}
+.pHead,#pBottom,#pView,#groups{display:flex;align-items:center;gap:7px}
+.pHead{padding:10px 13px;background:#fffdf5}
+.pHead div{flex:1}.pHead strong{font:700 21px Georgia,serif}
+#pSize{display:block;font:12px system-ui;color:#627165;margin-top:2px;letter-spacing:.4px}
+#studio #pocket #pMap,#studio #pocket #pClose{background:#e8ede1;padding:8px 12px}
+#world{position:relative;min-height:0;background:radial-gradient(ellipse at 35% 24%,#eef0d5,#aabe9e 94%)}
+#world.dark{background:radial-gradient(ellipse at 30% 30%,#58716e,#192e38)}
+#island{width:100%;height:100%;display:block;touch-action:none}
+#pView{position:absolute;top:9px;left:10px}
+#pRail{position:absolute;right:8px;top:9px;display:grid;border-radius:15px;background:#fffdf3ee;box-shadow:0 4px 18px #2b42272b}
+#studio #pRail button{font-size:10px;padding:6px;background:transparent;line-height:1.3}
+#pRail i{display:block;font:22px/1.1 Arial}
+#studio #pView button,#studio #pPick{background:#fffdf3ef;box-shadow:0 2px 8px #34492a21;padding:7px 12px}
+#studio #pPick{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff;background:#163e35ee;border-radius:22px;max-width:96%;overflow:hidden;text-overflow:ellipsis}
+#pStatus{font-size:12px;text-align:center;background:#f7f2e6;padding:7px 6px;line-height:1.3}
+#pStatus.bad{background:#ffe3cb;color:#83310b}
+#shelf{padding:0 0 6px;background:#f7f2e6}
+#groups{padding:0 10px}
+#studio #groups button{background:transparent;font-size:12px;min-height:32px;padding:6px 12px}
+#studio #groups button.chosen{background:#d7e6d3;color:#104637}
+#cards{display:flex;gap:7px;overflow-x:auto;padding:7px 11px;scrollbar-width:none}
+#studio #cards button{flex:none;width:clamp(79px,22vw,110px);border:1px solid #e3dbc7;padding:5px 3px 9px;font-size:12px;touch-action:pan-x;box-shadow:0 2px 4px #7959310e}
+#cards canvas{display:block;width:100%;height:clamp(44px,8dvh,80px);pointer-events:none}
+#studio #cards button.chosen{border-color:#327c4b;box-shadow:inset 0 0 0 1px #327c4b;background:#e5f1d8}
+#pBottom{padding:9px 12px max(10px,env(safe-area-inset-bottom));background:#eee6d4}
+#studio #pBottom button{padding:10px 15px;min-height:43px}
+#studio #pBottom #pSave{flex:1;background:#005a42;color:white;border-radius:24px;font-size:14px}
+#studio.hand.preview #shelf,#studio.hand.preview #pRail,#studio.hand.preview #pPick{display:none}
+#studio.hand.preview #pPreview{background:#d7e6d3}
+@media(max-height:595px){#studio.hand #pocket{grid-template-columns:1fr 152px;grid-template-rows:auto 1fr auto auto}#world{grid-column:1;grid-row:2/4}#shelf{grid-column:2;grid-row:1/4;overflow:auto}#cards{display:grid;grid-template-columns:1fr 1fr;padding:5px;gap:4px}#studio #cards button{width:68px;font-size:10px}#groups{display:none}#pBottom{grid-column:1/-1}#studio.hand.preview #pocket{grid-template-columns:1fr 0}#pStatus{display:none}}
+#studio.hand #pocket{grid-template-columns:minmax(0,1fr);width:100%;min-width:0}
+#studio.hand #pocket>*{min-width:0}
+#studio.hand #pSize{display:block;font:12px system-ui;letter-spacing:0}
+@media(max-height:595px){#studio.hand #pocket{grid-template-columns:minmax(0,1fr) 152px}}
+@media(max-width:365px){#studio #pBottom button{padding:8px 10px}#studio #pBottom #pSave{font-size:13px}#studio .pHead strong{font-size:17px}#studio #pSize{font-size:11px}}
+/* Compact mobile drafting workspace */
+#studio.hand,#pocket,#shelf,#pBottom,.pHead{background:#f8faf9;color:#18352f}
+#pocket{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+#studio.hand .pHead{padding:10px 12px;border-bottom:1px solid #ced9d6;gap:11px}
+#studio.hand .pHead strong{font:650 18px/1.25 system-ui;letter-spacing:-.6px}
+#studio.hand #pSize{font:11px/1.5 ui-monospace,monospace;color:#526460}
+#studio.hand #pocket button{border-radius:5px;background:#fff;color:#19342f;border:1px solid #d3dedb;font:600 13px system-ui;box-shadow:none}
+#studio.hand #pocket #pClose{background:transparent;border:0;padding:4px;width:30px}
+#studio.hand #pocket #pMap{padding:7px 11px}
+#world{background-color:#202e37;background-image:radial-gradient(#81929e40 .8px,transparent .95px);background-size:16px 16px}
+#world.dark{background-color:#101a23;background-image:radial-gradient(#61768546 .8px,transparent .95px)}
+#studio.hand #pView,#studio.hand #pRail{display:flex;position:absolute;top:11px;background:#111e27ea;gap:0;border:1px solid #54646e;border-radius:6px;box-shadow:none;overflow:hidden}
+#studio.hand #pView{left:10px}
+#studio.hand #pRail{right:10px}
+#studio.hand #pocket #world button{color:#edf5f6;font-size:12px;background:transparent;border:0;border-radius:0;min-width:38px;min-height:38px;padding:5px 10px;display:flex;align-items:center;justify-content:center;gap:6px}
+#studio.hand #pocket #world button+button{border-left:1px solid #45555f}
+#studio.hand #pocket #world button:active{background:#45605e}
+#studio.hand #pocket svg{width:18px;height:18px;flex:none;display:block}
+#studio.hand #pocket #world #pPick{background:#111e27f5;bottom:9px;border:1px solid #61727d;border-radius:5px;color:white;padding:9px 13px;max-width:95%;gap:10px}
+#pPick strong{color:#84e5cc;font:600 13px system-ui;max-width:32vw;overflow:hidden;text-overflow:ellipsis}
+#pPick span{font:11px monospace;color:#d1dee2}
+#pPick em{font:600 12px system-ui;color:#fff;border-left:1px solid #536763;padding-left:10px}
+#studio.hand #pStatus{background:#19252d;color:#d1dde2;padding:9px 5px;font:12px/1.4 system-ui;border-top:1px solid #46555e}
+#studio.hand #pStatus.bad{color:#ffcd91;background:#362c24}
+#groups{border-bottom:1px solid #d5dfda;gap:18px;margin:0 12px;padding:0}
+#studio.hand #pocket #groups button{color:#5e6c69;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:9px 0;min-height:42px;font-size:12px}
+#studio.hand #pocket #groups .chosen{border-color:#006450;color:#005442}
+#cards{padding:10px 12px;gap:8px}
+#studio.hand #pocket #cards button{width:clamp(82px,23vw,114px);font-weight:500;font-size:12px;padding:3px 4px 8px;background:#fff;border:1px solid #d5dfdf;border-radius:5px;box-shadow:none}
+#studio.hand #pocket #cards .chosen{background:#e8f5ef;border-color:#007559;box-shadow:inset 0 0 0 1px #007559}
+#cards canvas{height:clamp(46px,7dvh,72px);object-fit:contain}
+#pBottom{border-top:1px solid #d6e0de;padding-top:10px;gap:9px}
+#studio.hand #pocket #pBottom button{border-radius:5px;padding:9px 14px;font-size:13px;min-height:42px}
+#studio.hand #pocket #pSave{color:white;background:#005642;border-color:#005642}
+#studio.hand.preview #pocket #pPreview{background:#daf1e6}
+@media(max-width:355px){#studio.hand #pocket #world button{min-width:32px;padding:4px 6px}#studio.hand #pView{left:5px}#studio.hand #pRail{right:5px}#studio.hand .pHead{padding:7px 6px;gap:4px}#studio.hand #pocket #pBottom button{padding:6px 9px}}
+@media(max-height:595px){#studio.hand #pocket #cards button{width:68px}#cards{padding:4px;gap:4px}#studio.hand #pocket #world #pPick{bottom:3px}}

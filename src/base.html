@@ -257,10 +257,10 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 #remote fieldset{border:0;padding:0;margin:0;min-width:0}#remote select{flex:1}#remote button,#remote select{padding:10px 7px;font-size:14px}#remote input{font-size:16px}
 #actions{margin:8px 0}#actions button{flex:1}#replies{display:flex;gap:5px;overflow:auto;margin-bottom:6px}#replies button{white-space:nowrap}
 @media(max-width:700px){#lab nav button{padding:6px 4px;font-size:11px}#lab nav .row{gap:3px}}
-</style>
-<dialog id="studio">
+/*POCKET*/</style>
+<dialog id="studio"><div id="reviewNote" hidden style="background:#ffe6b0;padding:10px;text-align:center">Phone layout · Review the floor, then Apply &amp; reset or Discard.</div><!--POCKET-->
 <div class="row head"><h2>Layout studio</h2><button id="undo">Undo</button><button id="closeEdit">Discard</button><button class="accent" id="apply">Apply &amp; reset</button></div>
-<div class="studioBody"><div class="kit">
+<div class="studioBody"><button id="pDone">Done</button><div class="kit">
 <small>01 / SITE</small>
 <div class="pair"><label>Width · m<input type="number" id="sizeX" min="10" max="24" step=".2"></label><label>Length · m<input type="number" id="sizeY" min="10" max="24" step=".2"></label></div>
 <div class="row"><button id="resizeMap">Resize</button><button id="blank">New map</button></div>
@@ -284,7 +284,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <div id="toast"></div>
 </div></div>
 </dialog>
-<main id="lab"><nav><h1>Facility designer <em>RobotLab 8.0</em></h1><div class="row"><button id="openChat">Missions</button><button id="pair">Pair phone</button><button id="edit">Edit layout</button><select id="count" aria-label="Scenario"><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option><option value="custom" disabled>My layout</option><option value="4">Lab transfer · R2 in A</option><option value="2">Two red crates</option><option value="1">Single red crate</option><option value="0">Missing red crate</option><option value="3">Obstructed camera</option></select><button id="reset">↺ Reset</button><button id="showGuide">Guide</button></div></nav>
+<main id="lab"><nav><h1>Facility designer <em>RobotLab 9.1</em></h1><div class="row"><button id="openChat">Missions</button><button id="pair">Pair phone</button><button id="edit">Edit layout</button><select id="count" aria-label="Scenario"><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option><option value="custom" disabled>My layout</option><option value="4">Lab transfer · R2 in A</option><option value="2">Two red crates</option><option value="1">Single red crate</option><option value="0">Missing red crate</option><option value="3">Obstructed camera</option></select><button id="reset">↺ Reset</button><button id="showGuide">Guide</button></div></nav>
 <section><article><div class="bar"><b>AGV–01 &nbsp; / &nbsp; <span id="state"></span></b><div class="row"><button id="play">Run route</button><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="view" aria-label="Camera"><option value="general">General view</option><option value="auto">Director</option><option value="arm">Arm detail</option><option value="chase">Follow</option><option value="top">Overhead</option><option value="multi">Four cameras</option><option value="front">Front</option><option value="left">Left</option><option value="right">Right</option><option value="rear">Rear</option></select><button id="full" aria-label="Expand view">⛶</button></div></div>
 <div id="stage"><canvas id="scene"></canvas><canvas id="cargoLabels" hidden role="img"></canvas><span id="badge">01 / DIRECTOR</span><canvas id="mini" width="250" height="312" title="Toggle overhead view"></canvas><div id="quad" hidden><i>FRONT</i><i>LEFT</i><i>REAR</i><i>RIGHT</i></div><div id="general" hidden>
 <button data-camera="top"><b>Bird’s-Eye View (BEV)</b><span></span></button>
@@ -302,7 +302,8 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <dialog id="pairBox"><button id="dismiss">Close</button><h2>Pair a phone</h2><p id="notice" role="status"></p><canvas id="qr" hidden></canvas><div class="row"><button id="create" class="accent">New code</button><button id="copy" hidden>Copy link</button><button id="allow" hidden class="accent">Approve phone</button><button id="end" hidden>End session</button></div><p>Only approve your student's device. Keep this tab visible during the task. Only simulator images are shared.</p></dialog>
 <script>
 'use strict';
-if(!location.hash.startsWith('#remote=')){
+{
+const isPhone=location.hash.startsWith('#remote=')
 const $=id=>document.getElementById(id),names=['Home','Loading dock','Lab A','Production','Lab B'],xy=[[-3.6,5.3],[-3.6,-5.3],[3.6,-5.3],[3.6,5.3],[3.6,0]],colors={red:'#ff6956',blue:'#4295ff'}
 let items,loc,x,y,next,job,phase,paused,delay,lastColor,previous
 const at=z=>items.filter(i=>i.z===z)
@@ -797,7 +798,7 @@ function camera(kind,aspect){
  eye[2]+=Math.max(0,4.02-eye[2])*middle
  return cam(eye,a,aspect,Math.max(57,2*Math.atan(1.98/(d*t*aspect))*180/pi))
 }
-const canvas=$('scene'),gl=canvas.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:true})
+const canvas=$('scene'),gl=isPhone?null:canvas.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:true})
 let gpu
 function initGL(){
  if(!gl)throw Error('WebGL 2 unavailable. Enable graphics acceleration in a recent version of Chrome, Edge or Safari.')
@@ -935,12 +936,12 @@ function feedback(){
  }
  $('diagnosis').textContent=msg;$('diagnosis').dataset.error=err||!testRoute?'1':'0'
  note(msg,!!err||!testRoute);$('apply').disabled=!!err
- plot(G,draft,false,[[testRoute,'#62edcd']])
+ plot(G,draft,false,[[testRoute,'#62edcd']]);paint()
 }
 function remember(){undo.push([copy(draft),selected]);if(undo.length>50)undo.shift();$('undo').disabled=false;$('toast').textContent=''}
 function properties(){
  $('sizeX').value=draft.width;$('sizeY').value=draft.length
- $('readout').textContent=draft.width+' × '+draft.length+' m   /   0.2 m GRID   /   '+draft.cargo.length+' CRATES'
+ $('readout').textContent=draft.width+' × '+draft.length+' m   /   0.2 m GRID   /   '+draft.cargo.length+(draft.cargo.length===1?' CRATE':' CRATES')
  const q=current(),isZ=zoneIndex(),p=$('properties')
  const zl=draft.zones.map((z,i)=>[i,i+' · '+z.name])
  opts($('objects'),[...zl,...draft.boxes.map((b,i)=>[i+zl.length,b.kind+' '+(i+1)])],selected)
@@ -997,7 +998,7 @@ $('hideChat').onclick=()=>chatVisible(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('missions').classList.contains('chatOpen'))chatVisible(false)})
 $('edit').onclick=()=>{
  if(active())return
- draft=null;undo=[];$('toast').textContent='';loadDraft(design);$('studio').showModal()
+ startStudio(design)
 }
 $('closeEdit').onclick=()=>$('studio').close()
 $('objects').onchange=e=>{selected=+e.target.value;properties()}
@@ -1021,7 +1022,7 @@ const icons={
  rack:['Rack','<path fill="#394c56" d="M6 6h52v37H6z"/><path stroke="#da9646" stroke-width="11" stroke-dasharray="12 3" d="M11 15h43M11 32h43"/><path stroke="#fabd57" stroke-width="3" d="M6 23h52M6 40h52"/>'],
  tank:['Tank','<path fill="#758c98" d="M13 13h38v23c0 12-38 12-38 0z"/><path stroke="#374f5f" stroke-width="3" fill="none" d="M13 22q19 13 38 0M13 32q19 13 38 0"/><ellipse cx="32" cy="13" rx="19" ry="9" fill="#b4cbd3"/><ellipse cx="32" cy="12" rx="7" ry="4" fill="#976932"/>'],
  crate:['Crate','<path fill="#2d9677" d="M10 13l22-9 22 9v23L32 45 10 36z"/><path fill="#78d5b3" d="M10 13l22-9 22 9-22 9z"/><path fill="#13634e" d="M32 22l22-9v23l-22 9z"/><path fill="#fff" d="M14 20l13 5v8l-13-5z"/>']}
-function note(s,bad=false){$('hint').textContent=s;$('hint').dataset.error=String(bad)}
+function note(s,bad=false){$('pStatus').textContent=s;$('pStatus').classList.toggle('bad',bad);$('hint').textContent=s;$('hint').dataset.error=String(bad)}
 function choose(k){
  tool=k;board.classList.toggle('placing',!!k)
  for(let b of $('tools').children)b.setAttribute('aria-pressed',String(k===b.dataset.new))
@@ -1096,7 +1097,7 @@ function place(p,preview){
  draft=copy(before)
  const err=addPiece(tool,p)
  if(preview){
- plot(G,draft);note(err||icons[tool][0]+'   /   X '+snap(p[0])+' m    Y '+snap(p[1])+' m',!!err)
+ plot(G,draft);paint();note(err||icons[tool][0]+'   /   X '+snap(p[0])+' m    Y '+snap(p[1])+' m',!!err)
  draft=before;selected=old;return
  }
  if(err){draft=before;selected=old;note(err,true);return}
@@ -1154,6 +1155,11 @@ $('apply').onclick=()=>{
  if(check(draft))return
  const routes=connections(draft),blocked=draft.zones.filter((q,i)=>!routes[i])
  if(blocked.length){note('No access to '+blocked.map(q=>q.name).join(', '),true);$('diagnosis').textContent='No access from start to '+blocked.map(q=>q.name).join(', ')+'. Widen the route.';$('diagnosis').dataset.error='1';return}
+ if(isPhone){
+  if(awaiting)return
+  awaiting=window.submitLayout(copy(draft),layoutRev);$('pocket').inert=awaiting
+  note(awaiting?'Waiting for computer approval…':'Reconnect to the computer.',!awaiting);paint();return
+ }
  design=copy(draft);mode='general';$('view').value=mode;$('count').value='custom';$('studio').close();reset()
 }
 // Project the same crate centers the 3D renderer uses, including a moving gripper.
@@ -1628,8 +1634,11 @@ function syncSelection(){
 }
 $('dropPick').onchange=syncSelection
 $('itemPick').onchange=()=>{destMenus();syncSelection()}
+/*POCKETJS*/
+if(!isPhone){
 $('count').value='detour';reset()
 try{gpu=initGL()}catch(e){errorGL(e)}
 requestAnimationFrame(frame)
+}
 }
 </script><!--COMPOSER--></html>

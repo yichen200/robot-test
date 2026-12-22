@@ -12,7 +12,7 @@ function end(text){
  clearTimeout(timeout)
  const p=peer;peer=null;link=null;approved=false
  p?.destroy()
- if(remote){$('pad').disabled=true;$('retry').hidden=false}
+ if(remote){$('phoneDesign').disabled=true;if($('studio').open)window.mobileStudio.message(text);$('pad').disabled=true;$('retry').hidden=false}
  else{$('qr').hidden=true;$('allow').hidden=true;$('copy').hidden=true;$('create').hidden=false;$('end').hidden=true;$('pair').textContent='Pair phone'}
  notify(text)
 }
@@ -58,6 +58,13 @@ setInterval(()=>{
  }
 },4000)
 function host(){
+ let review=null
+ $('studio').addEventListener('close',()=>{
+  if(!review)return
+  const done=window.mobileStudio.snapshot().rev!==review.rev
+  if(link===review.c)push({type:'review',done,text:done?'Layout applied on the computer.':'Computer declined the layout. Edit and resend.'})
+  $('reviewNote').hidden=true;review=null
+ })
  const dialog=$('pairBox')
  $('pair').onclick=()=>{dialog.showModal();if(!peer)$('create').click()}
  $('dismiss').onclick=()=>dialog.close()
@@ -98,6 +105,20 @@ function host(){
      if($('studio').open)return push({type:'event',text:'The computer is editing the layout. Try again after it closes.'})
      window.lab.send(data.text)
     }
+    if(data.type==='layout'){
+     let text
+     try {
+      const map=data.map
+      if(!map||JSON.stringify(map).length>30000)throw Error()
+      const clean={format:7,width:map.width,length:map.length,start:map.start,blind:!!map.blind,
+       zones:map.zones.map(({name,x,y,d})=>({name,x,y,d})),
+       boxes:map.boxes.map(({kind,x,y,w,h})=>({kind,x,y,w,h})),
+       cargo:map.cargo.map(({id,color,s,z})=>({id,color,s,z}))}
+      text=window.mobileStudio.review(clean,data.rev)
+     }catch{text='Invalid layout.'}
+     if(text)push({type:'review',done:false,text})
+     else review={c,rev:data.rev}
+    }
     if(data.type==='snapshot')window.lab.capture()
    })
   })
@@ -112,7 +133,7 @@ function host(){
  function status(){
   if(!approved)return
   const state=window.lab.mobile()
-  push({type:'status',...state})
+  push({type:'status',...state,...window.mobileStudio.snapshot()})
  }
  window.addEventListener('robot-update',status)
  new MutationObserver(records=>{
@@ -128,7 +149,12 @@ function host(){
 function phone(){
  const [id,key]=location.hash.slice(8).split('.')
  document.title='RobotLab · Remote'
- document.body.innerHTML=`<main id="remote"><div class="remoteTitle"><b>RobotLab</b><span>AGV 01 / REMOTE</span></div>
+ let layout=null,rev=0
+ const studio=$('studio')
+ document.body.replaceChildren(studio)
+ const mount=document.createElement('div')
+ document.body.append(mount)
+ mount.innerHTML=`<main id="remote"><div class="remoteTitle"><b>RobotLab</b><button id="phoneDesign" disabled>Edit layout</button></div>
  <div id="notice" role="status">Connecting to the simulator…</div>
  <button id="retry" hidden>Retry connection</button>
  <div id="summary"><strong id="phase">Waiting for approval</strong><div id="task">Keep the simulator open on your computer.</div></div>
@@ -137,6 +163,11 @@ function phone(){
  <div class="row" id="actions"><button id="pause">Pause</button><button id="snap">Snapshot</button><button id="cancel">Cancel</button><button id="leave">Exit</button></div>
  <div id="replies"></div>
  <form id="phoneForm"><input id="text" placeholder="Send a robot command" aria-label="Command" maxlength="180" autocomplete="off" required><button class="accent">Send</button></form></fieldset></main>`
+ window.submitLayout=(map,rev)=>{
+  if(!approved||!link?.open)return false
+  push({type:'layout',map,rev});return true
+ }
+ $('phoneDesign').onclick=()=>{if(layout&&approved)window.mobileStudio.open(layout,rev)}
  $('retry').onclick=()=>location.reload()
  if(!/^robotlab-[a-f0-9]{32}$/.test(id)||!key)return end('Invalid link. Scan the QR code again.')
  let stock=[],zones=[],lastRev,inventory='',commands=''
@@ -169,7 +200,9 @@ function phone(){
    if(m.type==='confirm'){notify('Pairing code · '+m.code+' · Approve on computer');return}
    if(m.type==='ready'){approved=true;clearTimeout(timeout);$('pad').disabled=false;notify('Connected · Computer simulation');return}
    if(!approved)return
+   if(m.type==='review'){window.mobileStudio.message(m.text,m.done);notify(m.text);return}
    if(m.type==='status'){
+    layout=m.map;rev=m.rev;$('phoneDesign').disabled=!!m.job||!layout
     $('phase').textContent=m.phase;$('task').textContent=m.task
     $('pause').textContent=m.paused?'Resume':'Pause';$('pause').disabled=!m.active
     $('cancel').disabled=!m.job

@@ -1,10 +1,10 @@
-# RobotLab 8.0 | Phone control
+# RobotLab 9.1 | Mobile layout studio
 
 The computer runs the WebGL 2 simulation. A single approved phone sends text commands and receives status and simulated front-camera stills. This does not operate physical hardware, record real cameras, send SMS, or stream live video to the phone. Keep both browsers awake and the simulation tab in the foreground. Opening the HTML file directly works only for solo simulation.
 
 ## Option A | GitHub Pages
 
-Publish docs/index.html as v8.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
+Publish docs/index.html as v9-1.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
 
 ## Option B | Classroom LAN
 
@@ -18,9 +18,17 @@ Publish docs/index.html as v8.html in the existing Pages publishing folder. Open
 - On the computer, select Pair phone. Scan the QR with the phone camera and open the link in a browser within two minutes. Alternatively use Copy link on HTTPS. Do not post the invitation publicly.
 - Check that both devices show the same confirmation code before clicking Approve phone. Do not approve unexpected requests.
 - Select S1 and Clean lab on the phone and tap Move. Alternatively type Move S1 to Clean lab. The computer shows five synchronized views. Select Arm detail for the close-up.
-- On the phone, watch status changes and scroll through the received images. Snapshot requests a new simulated front camera still. Pause and Resume control motion. Cancel requests a return where supported. Layout editing stays on the computer.
+- On the phone, watch status changes and scroll through the received images. Snapshot requests a new simulated front camera still. Pause and Resume control motion. Cancel requests a return where supported. Edit layout is available between missions.
 - On the computer use Phone linked, then End session before switching students. Dropping the connection does not stop an ongoing simulation. Pair again after a reload or disconnect. This is a one-controller demo, not a multi-user classroom queue.
 - If the QR is missing, check that the computer opened the hosted URL and not a local file. If a browser suspends the tab, bring it to the foreground and pair again.
+
+## Mobile building controls
+
+- Open Edit layout on a paired phone, or on a narrow standalone browser (up to 910 CSS pixels wide). The angled view is an isometric drawing of the layout. The computer runs the 3D simulation.
+- Use Floor size to resize or start over. Drag a piece upward from the shelf or select it and tap the floor. Swipe the shelf sideways or filter by category. Select a station, then tap its Edit button to change the name, orientation and crate slots. Place a crate on a station.
+- Move pieces by dragging. Drag empty ground to pan, cycle the zoom button or switch to Top view. Route previews the endpoints chosen under Settings. Settings also contains local save, JSON import/export and layout templates.
+- Send layout submits a copy for review. The computer may adjust it before selecting Apply & reset, or Discard. Until approved, the active facility does not change. In standalone mode Apply layout runs the facility locally. A new plan resets the cargo to the designed starting positions. Save the draft before closing the editor or changing sessions.
+- If pairing drops during review, reconnect before sending again.
 
 ## Validation
 
@@ -48,7 +56,7 @@ Commands are parsed locally using keywords. This is a single-robot simulation wi
 
 Use Node 24 and npm. Run npm ci, then npm run build. Edit src/base.html for the simulation, src/main.tsx for the bridge and the two component modules for the interface. The supplied ChatThread was adapted as a controlled transcript. The supplied AiComposer handles text commands in place of its embedded input. Styles are custom. Attachments and scripted sample replies are disabled. No Pro registry download is required for these supplied-source adaptations.
 
-If GitHub Pages serves /docs, copy docs/index.html to docs/v8.html in the published branch to retain the previous edition. For a root publishing directory put v8.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
+If GitHub Pages serves /docs, copy docs/index.html to docs/v9-1.html in the published branch to retain the previous edition. For a root publishing directory put v9-1.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
 
 ## Screen layout
 
