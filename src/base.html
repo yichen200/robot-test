@@ -284,7 +284,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <div id="toast"></div>
 </div></div>
 </dialog>
-<main id="lab"><nav><h1>Facility designer <em>RobotLab 9.5</em></h1><div class="row"><button id="openChat">Missions</button><button id="pair">Pair phone</button><button id="edit">Edit layout</button><select id="count" aria-label="Scenario"><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option><option value="custom" disabled>My layout</option><option value="4">Lab transfer · R2 in A</option><option value="2">Two red crates</option><option value="1">Single red crate</option><option value="0">Missing red crate</option><option value="3">Obstructed camera</option></select><button id="reset">↺ Reset</button><button id="showGuide">Guide</button></div></nav>
+<main id="lab"><nav><h1>RobotLab <em>Facility simulator</em></h1><div class="row"><button id="openChat">Missions</button><button id="pair">Pair phone</button><button id="edit">Edit layout</button><select id="count" aria-label="Scenario"><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option><option value="custom" disabled>My layout</option><option value="4">Lab transfer · R2 in A</option><option value="2">Two red crates</option><option value="1">Single red crate</option><option value="0">Missing red crate</option><option value="3">Obstructed camera</option></select><button id="reset">↺ Reset</button><button id="showGuide">Guide</button></div></nav>
 <section><article><div class="bar"><b>AGV–01 &nbsp; / &nbsp; <span id="state"></span></b><div class="row"><button id="play">Run route</button><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><select id="view" aria-label="Camera"><option value="general">General view</option><option value="auto">Director</option><option value="arm">Arm detail</option><option value="chase">Follow</option><option value="top">Overhead</option><option value="multi">Four cameras</option><option value="front">Front</option><option value="left">Left</option><option value="right">Right</option><option value="rear">Rear</option></select><button id="full" aria-label="Expand view">⛶</button></div></div>
 <div id="stage"><canvas id="scene"></canvas><canvas id="cargoLabels" hidden role="img"></canvas><span id="badge">01 / DIRECTOR</span><canvas id="mini" width="250" height="312" title="Toggle overhead view"></canvas><div id="quad" hidden><i>FRONT</i><i>LEFT</i><i>REAR</i><i>RIGHT</i></div><div id="general" hidden>
 <button data-camera="top"><b>Bird’s-Eye View (BEV)</b><span></span></button>
@@ -298,7 +298,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <div id="phases"></div><div id="plan"></div><div id="trip"><select id="itemPick" aria-label="Cargo"></select> → <select id="dropPick" aria-label="Destination"></select><button id="go" class="accent">Dispatch</button><span id="routeRead"></span></div><div id="stations"></div></article>
 <aside id="missions"><div class="bar"><b>Mission control</b><div class="row"><button id="stop">Pause</button><button class="x95" id="hideChat" title="Close mission control" aria-label="Close mission control">×</button></div></div><div id="thread"></div><div id="feed" hidden></div><div class="compose"><div id="choices"></div><div id="composer"></div></div></aside></section>
 <footer><span>SIMULATED VIEWS &nbsp; / &nbsp; Drag to orbit · Scroll to zoom · Double-click to reset</span><span id="tele"></span></footer>
-</main><dialog id="guide"><div class="title95"><h2>Student guide</h2><button class="x95" id="closeGuide" title="Close Student guide" aria-label="Close Student guide">×</button></div><p>General view shows five synchronized views. Select a camera to enlarge it. Use General view to return. For a close-up of the gripper choose Arm detail.</p><p>In Edit layout, set width and length to 10–24 m in 0.2 m steps. New map starts a blank floor with one parking space. Resize keeps your pieces. Drag two stations onto the grid and a crate onto a tray. Move Parking to set the home base. Add walls, racks and tanks. Use R to rotate and Delete to remove a selected piece. Undo restores the previous edit. All stops must be reachable.</p><p>Edit layout → choose Starter floor or Detour challenge → Load. Drag stops and barriers. Edit names, directions and cargo slots. Preview a path, then Apply &amp; reset. Select a crate and a destination, then Dispatch. Export JSON before leaving to keep the initial plan. Names and IDs are used in chat, e.g. Move S1 to Clean lab.</p><p>Each station holds three crates. A white ring marks the start. Arrows point toward the trays. The teal line shows the current path, and gold shows the planned delivery. Try moving Wall 1 and recording the new distance.</p><p>Commands use keywords and station names. The simulation uses fixed obstacles and scripted grasping. It does not control physical equipment.</p></dialog>
+</main><dialog id="guide"><div class="title95"><h2>Student guide</h2><button class="x95" id="closeGuide" title="Close Student guide" aria-label="Close Student guide">×</button></div><p>General view shows five synchronized views. Select a camera to enlarge it. Use General view to return. Start delivery runs the displayed task. Choose Change to set another route. Open Menu to pair a phone, edit the layout or switch scenarios. For a close-up of the gripper choose Arm detail.</p><p>In Edit layout, set width and length to 10–24 m in 0.2 m steps. New map starts a blank floor with one parking space. Resize keeps your pieces. Drag two stations onto the grid and a crate onto a tray. Move Parking to set the home base. Add walls, racks and tanks. Use R to rotate and Delete to remove a selected piece. Undo restores the previous edit. All stops must be reachable.</p><p>Edit layout → choose Starter floor or Detour challenge → Load. Drag stops and barriers. Edit names, directions and cargo slots. Preview a path, then Apply &amp; reset. Select Change to choose a crate and destination, then Start delivery. Export JSON before leaving to keep the initial plan. Names and IDs are used in chat, e.g. Move S1 to Clean lab.</p><p>Each station holds three crates. A white ring marks the start. Arrows point toward the trays. The teal line shows the current path, and gold shows the planned delivery. Try moving Wall 1 and recording the new distance.</p><p>Commands use keywords and station names. The simulation uses fixed obstacles and scripted grasping. It does not control physical equipment.</p></dialog>
 <dialog id="pairBox"><div class="title95"><h2>Pair a phone</h2><button class="x95" id="dismiss" title="Close Pair a phone" aria-label="Close Pair a phone">×</button></div><p id="notice" role="status"></p><canvas id="qr" hidden></canvas><div class="row"><button id="create" class="accent">New code</button><button id="copy" hidden>Copy link</button><button id="allow" hidden class="accent">Approve phone</button><button id="end" hidden>End session</button></div><p>Only approve your student's device. Keep this tab visible during the task. Only simulator images are shared.</p></dialog>
 <script>
 'use strict';
@@ -1345,7 +1345,7 @@ function render(){
  if(gpu){$('warn').hidden=phase!=='obscured';if(phase==='obscured')$('warn').textContent='Inspection camera blocked · Recheck to use the offset camera'}
  draw()
  $('state').textContent=paused?'Paused':({obscured:'View blocked',ask:'Choose a crate',dest:'Choose destination',approach:'Collecting',carry:'In transit',visit:'Navigating',return:'Returning item',ready:'Ready',done:'Complete',missing:'No match',cancelled:'Cancelled'})[phase]
- $('plan').textContent=job?(job.kind==='delivery'?((held()?tag(held()):(job.id||job.color||'Select item')+(job.source?' at '+names[job.source]:''))+' → '+(names[job.to]||'Choose destination')):'Go to '+names[job.to]):'At '+names[loc]+' · Select a crate ID to dispatch'
+ $('plan').textContent=job?(job.kind==='delivery'?((held()?tag(held()):(job.id||job.color||'Select item')+(job.source?' at '+names[job.source]:''))+' → '+(names[job.to]||'Choose destination')):'Go to '+names[job.to]):'At '+names[loc]+' · Ready for a new task'
  $('edit').disabled=!!job;$('go').disabled=!!job;$('play').disabled=!!job
  if(!job)dispatchMenus()
  $('routeRead').textContent=job&&routeLen?routeLen.toFixed(1)+' m planned':''
@@ -1360,14 +1360,11 @@ function render(){
  if(phase==='obscured'){chip('Recheck','Recheck')}
  else if(phase==='ask'){
  for(const o of job.options)chip(o.id+' · '+names[o.z],o.id)
- }else if(!active()&&phase!=='dest'){
- for(const o of items)chip(o.id+' · '+names[o.z],o.id)
- chip('Count','Count red blocks');chip(names[0],'Return home')
  }
- if((!armTask||armTask.picking)&&job&&job.kind==='delivery'&&!['return','obscured'].includes(phase)){
+ if(job&&job.kind==='delivery'&&(phase==='dest'||paused)){
  for(let i=1;i<names.length;i++)if(i!==job.to&&i!==job.source)chip('→ '+names[i],names[i])
  }
- if(job&&phase!=='return'&&(!armTask||armTask.picking))chip('Cancel','Cancel')
+ if(job&&(!active()||paused)&&phase!=='return'&&(!armTask||armTask.picking))chip('Cancel','Cancel')
  updateComposer()
 }
 let initialCommand='',revision=0
@@ -1387,7 +1384,7 @@ function reset(){
  const cargo=$('itemPick').value,dest=names[+$('dropPick').value]
  initialCommand=dest?'Move '+cargo+' to '+dest:''
  if($('count').value==='2'||$('count').value==='3')initialCommand='Deliver the red block to Lab A'
- updateComposer();log('Ready at '+names[loc]+'. '+(dest?'Use Dispatch or send a command to move '+cargo+' to '+dest+', or choose a different destination below the camera.':'Choose Edit layout to free up a tray slot.'))
+ updateComposer();log('Ready at '+names[loc]+'. '+(dest?'Select Start delivery to begin. I’ll post photos when I pick up and deliver the crate.':'Open Menu and select Edit layout to free up a tray slot.'))
 }
 let lastSource
 function parseText(s){
@@ -1629,7 +1626,58 @@ $('stop').onclick=()=>send(paused?'Resume':'Pause')
 $('play').onclick=()=>{$('view').value=mode;resetCam();dispatch()}
 $('go').onclick=dispatch
 $('itemPick').onchange=destMenus
+function setup96(){
+ const nav=$('lab').querySelector('nav .row'),bar=$('lab').querySelector('article .bar')
+ const panel=document.createElement('dialog')
+ panel.id='menu96'
+ panel.innerHTML='<div class="title95"><h2>Menu</h2><button id="quit96" class="x95" aria-label="Close menu">×</button></div><div class="body96"><div id="tools96"></div><label>Scenario</label><label>Camera view</label><label>Playback speed</label><div id="other96"></div></div>'
+ document.body.append(panel)
+ for(const id of ['edit','pair'])$('tools96').append($(id))
+ for(const id of ['reset','showGuide'])$('other96').append($(id))
+ panel.querySelectorAll('label').forEach((l,i)=>l.append($(['count','view','speed'][i])))
+ const menu=document.createElement('button')
+ menu.id='toggle96';menu.innerHTML='☰ &nbsp; Menu';menu.onclick=()=>panel.showModal()
+ nav.append(menu)
+ $('quit96').onclick=()=>panel.close()
+ panel.addEventListener('click',e=>{if(e.target.closest('#tools96 button,#other96 button'))panel.close()},true)
+ panel.addEventListener('change',()=>panel.close())
+ $('play').hidden=true
+ bar.id='task96'
+ const cached=['state','full','play'].map(id=>$(id))
+ bar.innerHTML='<div id="brief96"><small id="kicker96"></small><strong id="route96"></strong></div><div id="actions96"></div>'
+ bar.append(...cached)
+ $('actions96').innerHTML='<button id="change96" aria-expanded="false">Change</button>'
+ $('actions96').append($('go'),$('stop'))
+ $('go').textContent='Start delivery'
+ $('change96').onclick=()=>{const open=bar.classList.toggle('change');$('change96').textContent=open?'Done':'Change';$('change96').setAttribute('aria-expanded',String(open))}
+ $('trip').before($('phases'))
+ bar.after($('trip'))
+ $('trip').prepend('Cargo ')
+ $('stage').append($('full'))
+ const tray=document.createElement('details')
+ tray.id='inventory96';tray.innerHTML='<summary>Station inventory</summary>'
+ $('stations').before(tray);tray.append($('stations'))
+ $('lab').querySelector('aside .bar b').textContent='Robot updates'
+ $('openChat').textContent='Updates'
+}
+function guide96(){
+ if(isPhone||!$('brief96'))return
+ const run=active(),ask=!!job&&!run,bar=$('task96'),id=$('itemPick').value,o=items.find(t=>t.id===id),dest=names[+$('dropPick').value]
+ if(job||!dest||!o){bar.classList.remove('change');$('change96').textContent='Change';$('change96').setAttribute('aria-expanded','false')}
+ $('kicker96').textContent=job?'AGV 01   /   '+$('state').textContent:phase==='done'?'Complete   /   Next delivery':'AGV 01   /   '+$('state').textContent
+ $('route96').textContent=job?$('plan').textContent:o&&dest?id+'   ·   '+names[o.z]+'   →   '+dest:'Open Menu to edit the layout'
+ $('change96').hidden=!!job
+ $('go').hidden=!!job||!dest
+ $('stop').hidden=!run
+ $('phases').hidden=!run
+ $('lab').classList.toggle('need96',ask)
+ $('lab').classList.toggle('run96',run)
+ if(ask){
+  if(matchMedia('(max-width:910px)').matches||$('lab').classList.contains('chatClosed'))chatVisible(true)
+ }
+}
 function updateComposer(){
+ guide96()
  window.dispatchEvent(new Event('robot-update'))
 }
 window.lab={
@@ -1651,7 +1699,8 @@ $('dropPick').onchange=syncSelection
 $('itemPick').onchange=()=>{destMenus();syncSelection()}
 /*POCKETJS*/
 if(!isPhone){
-$('count').value='detour';reset()
+ setup96()
+ $('count').value='detour';reset()
 try{gpu=initGL()}catch(e){errorGL(e)}
 requestAnimationFrame(frame)
 }

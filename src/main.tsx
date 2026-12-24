@@ -6,28 +6,20 @@ declare global {
 }
 const {send,state}=window.lab
 function Command(){
- useLayoutEffect(()=>{
-  const select=(e:Event)=>{
-   const {old,command}=(e as CustomEvent).detail
-   setDraft(text=>!text||text===old?command:text)
-  }
-  window.addEventListener("selection-changed",select)
-  return ()=>window.removeEventListener("selection-changed",select)
- },[])
  const [mission,setMission]=useState(state)
- const [draft,setDraft]=useState(mission.initialCommand)
+ const [draft,setDraft]=useState("")
  useLayoutEffect(()=>{
   const update=()=>{
    const next=state()
-   if(next.revision!==mission.revision)setDraft(next.initialCommand)
+   if(next.revision!==mission.revision)setDraft("")
    else if(next.busy&&!mission.busy)setDraft("")
    setMission(next)
   }
   window.addEventListener("robot-update",update)
   return ()=>window.removeEventListener("robot-update",update)
  },[mission])
- return <AiComposer value={draft} onValueChange={setDraft} accept={false} busy={mission.busy} onStop={()=>send("Pause")}
- onSubmit={text=>send(text)} placeholder="Send a robot command" suggestions={mission.suggestions}/>
+ return <AiComposer value={draft} onValueChange={setDraft} accept={false} busy={false} onStop={()=>send("Pause")}
+ onSubmit={text=>send(text)} placeholder="Type a command…" suggestions={[]}/>
 }
 createRoot(document.getElementById("composer")!).render(<Command/>)
 

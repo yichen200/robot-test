@@ -1,10 +1,13 @@
-# RobotLab 9.5 | Desktop and mobile layout studio
+# RobotLab 9.6 | Desktop and mobile layout studio
+
+## First delivery
+Read the crate ID, pickup station and destination at the top. Select Start delivery. Use Change to choose another crate or destination. Pause to see available rerouting and cancellation options. Open Menu for Edit layout, Pair phone, scenarios, camera settings, speed, reset and the guide.
 
 The computer runs the WebGL 2 simulation. A single approved phone sends text commands and receives status and simulated front-camera stills. This does not operate physical hardware, record real cameras, send SMS, or stream live video to the phone. Keep both browsers awake and the simulation tab in the foreground. Opening the HTML file directly works only for solo simulation.
 
 ## Option A | GitHub Pages
 
-Publish docs/index.html as v9-5.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
+Publish docs/index.html as v9-6.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
 
 ## Option B | Classroom LAN
 
@@ -15,7 +18,7 @@ Publish docs/index.html as v9-5.html in the existing Pages publishing folder. Op
 
 ## Pair and run
 
-- On the computer, select Pair phone. Scan the QR with the phone camera and open the link in a browser within two minutes. Alternatively use Copy link on HTTPS. Do not post the invitation publicly.
+- On the computer, select Menu → Pair phone. Scan the QR with the phone camera and open the link in a browser within two minutes. Alternatively use Copy link on HTTPS. Do not post the invitation publicly.
 - Check that both devices show the same confirmation code before clicking Approve phone. Do not approve unexpected requests.
 - Select S1 and Clean lab on the phone and tap Move. Alternatively type Move S1 to Clean lab. The computer shows five synchronized views. Select Arm detail for the close-up.
 - On the phone, watch status changes and scroll through the received images. Snapshot requests a new simulated front camera still. Pause and Resume control motion. Cancel requests a return where supported. Edit layout is available between missions.
@@ -56,7 +59,7 @@ Commands are parsed locally using keywords. This is a single-robot simulation wi
 
 Use Node 24 and npm. Run npm ci, then npm run build. Edit src/base.html for the simulation, src/main.tsx for the bridge and the two component modules for the interface. The supplied ChatThread was adapted as a controlled transcript. The supplied AiComposer handles text commands in place of its embedded input. Styles are custom. Attachments and scripted sample replies are disabled. No Pro registry download is required for these supplied-source adaptations.
 
-If GitHub Pages serves /docs, copy docs/index.html to docs/v9-5.html in the published branch to retain the previous edition. For a root publishing directory put v9-5.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
+If GitHub Pages serves /docs, copy docs/index.html to docs/v9-6.html in the published branch to retain the previous edition. For a root publishing directory put v9-6.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
 
 ## Screen layout
 
