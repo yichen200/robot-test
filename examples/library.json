@@ -1,0 +1,85 @@
+{
+  "format": 7,
+  "width": 20,
+  "length": 16,
+  "start": 0,
+  "zones": [
+    {
+      "name": "Home",
+      "x": -7,
+      "y": 0,
+      "d": 0
+    },
+    {
+      "name": "Book returns",
+      "x": -6,
+      "y": -4,
+      "d": 0
+    },
+    {
+      "name": "Sorting",
+      "x": 6,
+      "y": 4,
+      "d": 2
+    }
+  ],
+  "boxes": [
+    {
+      "kind": "books",
+      "x": -5,
+      "y": 4,
+      "w": 2.8,
+      "h": 0.8
+    },
+    {
+      "kind": "desk",
+      "x": 0,
+      "y": -5,
+      "w": 2.4,
+      "h": 1.8
+    },
+    {
+      "kind": "kiosk",
+      "x": 5,
+      "y": -4,
+      "w": 1,
+      "h": 0.8
+    },
+    {
+      "kind": "trolley",
+      "x": 1,
+      "y": 4,
+      "w": 1.4,
+      "h": 0.8
+    },
+    {
+      "kind": "wall",
+      "x": -1,
+      "y": 0,
+      "w": 6,
+      "h": 0.8
+    },
+    {
+      "kind": "books",
+      "x": -5,
+      "y": 6,
+      "w": 2.8,
+      "h": 0.8
+    }
+  ],
+  "cargo": [
+    {
+      "id": "B1",
+      "color": "green",
+      "z": 1,
+      "s": 1
+    }
+  ],
+  "project": {
+    "title": "Library returns",
+    "goal": "",
+    "team": "",
+    "crate": "B1",
+    "to": 2
+  }
+}

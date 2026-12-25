@@ -112,7 +112,7 @@ function host(){
       if(!map||JSON.stringify(map).length>30000)throw Error()
       const clean={format:7,project:map.project,width:map.width,length:map.length,start:map.start,blind:!!map.blind,
        zones:map.zones.map(({name,x,y,d})=>({name,x,y,d})),
-       boxes:map.boxes.map(({kind,x,y,w,h})=>({kind,x,y,w,h})),
+       boxes:map.boxes.map(({kind,x,y,w,h,turn})=>({kind,x,y,w,h,turn})),
        cargo:map.cargo.map(({id,color,s,z})=>({id,color,s,z}))}
       text=window.mobileStudio.review(clean,data.rev)
      }catch{text='Invalid layout.'}

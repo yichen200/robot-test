@@ -1,0 +1,85 @@
+{
+  "format": 7,
+  "width": 20,
+  "length": 16,
+  "start": 0,
+  "zones": [
+    {
+      "name": "Home",
+      "x": -7,
+      "y": 0,
+      "d": 0
+    },
+    {
+      "name": "Sample intake",
+      "x": -6,
+      "y": -4,
+      "d": 0
+    },
+    {
+      "name": "Analysis",
+      "x": 6,
+      "y": 4,
+      "d": 2
+    }
+  ],
+  "boxes": [
+    {
+      "kind": "bench",
+      "x": 0,
+      "y": -5,
+      "w": 2.8,
+      "h": 1.2
+    },
+    {
+      "kind": "hood",
+      "x": 5,
+      "y": -4,
+      "w": 2,
+      "h": 1.2
+    },
+    {
+      "kind": "cabinet",
+      "x": -6,
+      "y": 4,
+      "w": 1.4,
+      "h": 0.8
+    },
+    {
+      "kind": "sink",
+      "x": 1,
+      "y": 4,
+      "w": 1.6,
+      "h": 1
+    },
+    {
+      "kind": "wall",
+      "x": -1,
+      "y": 0,
+      "w": 6,
+      "h": 0.8
+    },
+    {
+      "kind": "bench",
+      "x": 0,
+      "y": -3,
+      "w": 2.8,
+      "h": 1.2
+    }
+  ],
+  "cargo": [
+    {
+      "id": "S1",
+      "color": "green",
+      "z": 1,
+      "s": 1
+    }
+  ],
+  "project": {
+    "title": "Chemistry teaching lab",
+    "goal": "",
+    "team": "",
+    "crate": "S1",
+    "to": 2
+  }
+}

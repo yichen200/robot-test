@@ -1,0 +1,85 @@
+{
+  "format": 7,
+  "width": 20,
+  "length": 16,
+  "start": 0,
+  "zones": [
+    {
+      "name": "Home",
+      "x": -7,
+      "y": 0,
+      "d": 0
+    },
+    {
+      "name": "Pharmacy",
+      "x": -6,
+      "y": -4,
+      "d": 0
+    },
+    {
+      "name": "Ward desk",
+      "x": 6,
+      "y": 4,
+      "d": 2
+    }
+  ],
+  "boxes": [
+    {
+      "kind": "bed",
+      "x": -6,
+      "y": 4,
+      "w": 2.4,
+      "h": 1.2
+    },
+    {
+      "kind": "cart",
+      "x": -2,
+      "y": -5,
+      "w": 1.2,
+      "h": 0.8
+    },
+    {
+      "kind": "screen",
+      "x": 5,
+      "y": -4,
+      "w": 2,
+      "h": 0.4
+    },
+    {
+      "kind": "locker",
+      "x": 1,
+      "y": 4,
+      "w": 1.6,
+      "h": 0.8
+    },
+    {
+      "kind": "wall",
+      "x": -1,
+      "y": 0,
+      "w": 6,
+      "h": 0.8
+    },
+    {
+      "kind": "bed",
+      "x": -6,
+      "y": 6,
+      "w": 2.4,
+      "h": 1.2
+    }
+  ],
+  "cargo": [
+    {
+      "id": "M1",
+      "color": "green",
+      "z": 1,
+      "s": 1
+    }
+  ],
+  "project": {
+    "title": "Hospital supplies",
+    "goal": "",
+    "team": "",
+    "crate": "M1",
+    "to": 2
+  }
+}

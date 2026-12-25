@@ -278,3 +278,29 @@
 #maps99 #status99.incomplete{background:#fff1d7;color:#814816}
 #maps99 #importBtn{width:100%}
 #mobileFiles99{white-space:nowrap}
+#studio #groups{display:block;margin:0;padding:5px 0;border:0}
+#studio #kit10{width:100%;padding:8px 10px;color:#004e41;background:#edf5f2;border:1px solid #b9d2c8;font:600 14px system-ui;border-radius:6px;cursor:pointer}
+#studio.desk94.blue #tools{display:none}
+#studio.desk94.blue #cards{display:grid}
+#studio.desk94 #cards button{font-size:12px;line-height:1.25}
+#studio #cards .dock10:after{content:'DOCK';display:block;font:700 9px system-ui;letter-spacing:1px;color:#006653}
+#studio #cards .dock10{background:#e8f4ef}
+#studio.hand #groups{padding:5px 7px 0}
+#studio.hand #kit10{font-size:16px}
+#studio.hand #cards button{white-space:normal}
+#studio.hand #pocket #cards button{width:96px;font-size:12px}
+#studio.hand #cards{align-items:stretch}
+#studio.hand #cards canvas{height:42px}
+@media(orientation:landscape) and (max-height:600px){
+ #studio.hand #groups{position:sticky;top:0;background:#f8faf9;padding:2px;z-index:1}
+ #studio.hand #pocket #cards button{width:100%;min-height:62px;font-size:10px;overflow-wrap:anywhere}
+ #studio.hand #cards{height:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #studio.hand #cards canvas{height:32px}
+}
+#studio.desk94 .kit .row{margin-bottom:10px}
+#studio.desk94 .kit #pattern{flex:1;min-width:0;padding:8px 3px}
+#studio.desk94 #cards canvas{height:clamp(34px,5.5vh,62px)}
+#studio.desk94 #cards{gap:5px;padding-top:4px}
+#studio.desk94 #cards button{padding:3px 1px}
+#studio.desk94 .kit{padding:12px}
+#studio.desk94 .kit #groups{position:sticky;top:-12px;background:white;z-index:1}

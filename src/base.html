@@ -265,9 +265,10 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <label>Team<input id="team99" maxlength="32" placeholder="Team 01"></label>
 <label>Who needs this robot, and why?<textarea id="goal99" maxlength="180" rows="2" placeholder="Describe the task and who benefits."></textarea></label>
 <div class="example99"><label>Pickup<select id="cargo99"></select></label><label>Delivery<select id="dest99"></select></label></div>
+<label>PNG style<select id="style101"><option value="scene">Scene + route · Presentation</option><option value="model">Scene only · Clean model</option><option value="blueprint">Blueprint · Top view</option></select></label>
 <p id="status99" role="status"></p>
 <div class="example99"><button id="export" class="accent">Download JSON</button><button id="png99">Download PNG</button></div>
-<p>JSON reopens in RobotLab. PNG shows the floor plan and planned route for your presentation.</p>
+<p>JSON reopens in RobotLab. Scene images include the entire floor, even when zoomed in.</p>
 <button id="importBtn">Open a JSON map</button><input id="file" hidden type="file" accept=".json,application/json">
 </dialog><!--POCKET--><dialog id="confirm95" aria-labelledby="question95"><h2 id="question95">Discard layout changes?</h2><p>The simulator will keep its current layout.</p><div class="row"><button id="stay95" autofocus>Keep editing</button><button id="leave95">Discard &amp; close</button></div></dialog>
 <div class="row head"><h2>Layout studio</h2><button id="files99">Map files</button><button id="undo">Undo</button><button id="closeEdit">Discard</button><button class="accent" id="apply">Apply &amp; reset</button><button class="x95" id="closeStudio" title="Close layout studio" aria-label="Close layout studio">×</button></div>
@@ -275,10 +276,11 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <small>01 / SITE</small>
 <div class="pair"><label>Width · m<input type="number" id="sizeX" min="10" max="24" step=".2"></label><label>Length · m<input type="number" id="sizeY" min="10" max="24" step=".2"></label></div>
 <div class="row"><button id="resizeMap">Resize</button><button id="blank">New map</button></div>
+<div class="row"><select id="pattern" aria-label="Example floor"><option value="empty">Starter floor</option><option value="neighborhood">Neighborhood</option><option value="hospital">Hospital</option><option value="library">Library</option><option value="chemistry">Chemistry lab</option><option value="4">Process lab</option><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option></select><button id="loadSample">Load</button></div>
 <small>02 / BUILD KIT</small>
 <div id="tools"></div>
-<p>Drag a component onto the floor. Drop crates on a station. Parking sets the robot’s home.</p>
-<div class="row"><select id="pattern"><option value="empty">Starter floor</option><option value="4">Process lab</option><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option></select><button id="loadSample">Load</button></div>
+<p>Dock cards accept crates. Equipment blocks the robot’s path. Load replaces the floor. Changing the build kit keeps your layout.</p>
+
 </div>
 <div class="stage7"><div class="desktopBar"><div id="readout"></div><button id="blue94">Blueprint</button></div><div class="mapHolder"><canvas id="board" width="840" height="1128" aria-label="Interactive facility plan"></canvas></div><div id="hint" role="status"></div></div>
 <div class="controls">
@@ -308,7 +310,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <div id="phases"></div><div id="plan"></div><div id="trip"><select id="itemPick" aria-label="Cargo"></select> → <select id="dropPick" aria-label="Destination"></select><button id="go" class="accent">Dispatch</button><span id="routeRead"></span></div><div id="stations"></div></article>
 <aside id="missions"><div class="bar"><b>Mission control</b><div class="row"><button id="stop">Pause</button><button class="x95" id="hideChat" title="Close mission control" aria-label="Close mission control">×</button></div></div><div id="thread"></div><div id="feed" hidden></div><div class="compose"><div id="choices"></div><div id="composer"></div></div></aside></section>
 <footer><span>SIMULATED VIEWS &nbsp; / &nbsp; Drag to orbit · Scroll to zoom · Double-click to reset</span><span id="tele"></span></footer>
-</main><dialog id="guide"><div class="title95"><h2>Student guide</h2><button class="x95" id="closeGuide" title="Close Student guide" aria-label="Close Student guide">×</button></div><p>General view shows five synchronized views. Select a camera to enlarge it. Use General view to return. In Mission control, select a crate and destination to fill the command. Edit it or type a different command. Send or Enter runs the command. Open Menu to pair a phone, edit the layout or switch scenarios. For a close-up of the gripper choose Arm detail.</p><p>In Menu → Edit layout, choose New map to start from scratch. Use Map files to download the editable JSON and a PNG for your presentation. On a phone, open Settings → Map files. To replay a project, open its JSON and choose Apply &amp; reset.</p><p>In Edit layout, set width and length to 10–24 m in 0.2 m steps. New map starts a blank floor with one parking space. Resize keeps your pieces. Drag two stations onto the grid and a crate onto a tray. Move Parking to set the home base. Add walls, racks and tanks. Use R to rotate and Delete to remove a selected piece. Undo restores the previous edit. All stops must be reachable.</p><p>Edit layout → choose Starter floor or Detour challenge → Load. Drag stops and barriers. Edit names, directions and cargo slots. Preview a path, then Apply &amp; reset. Choose a crate and destination, then press Send. Export JSON before leaving to keep the initial plan. Names and IDs are used in chat, e.g. Move S1 to Clean lab.</p><p>Each station holds three crates. A white ring marks the start. Arrows point toward the trays. The teal line shows the current path, and gold shows the planned delivery. Try moving Wall 1 and recording the new distance.</p><p>Commands use keywords and station names. The simulation uses fixed obstacles and scripted grasping. It does not control physical equipment.</p></dialog>
+</main><dialog id="guide"><div class="title95"><h2>Student guide</h2><button class="x95" id="closeGuide" title="Close Student guide" aria-label="Close Student guide">×</button></div><p>General view shows five synchronized views. Select a camera to enlarge it. Use General view to return. In Mission control, select a crate and destination to fill the command. Edit it or type a different command. Send or Enter runs the command. Open Menu to pair a phone, edit the layout or switch scenarios. For a close-up of the gripper choose Arm detail.</p><p>Select Hospital, Library or Chemistry lab in the build kit. Dock cards are robot stops. Other equipment occupies floor space. Drop a crate on a dock. Choose a floor and press Load to replace the layout, or choose New map to start from scratch. Use Map files to download the editable JSON and a PNG for your presentation. On a phone, open Settings → Map files. To replay a project, open its JSON and choose Apply &amp; reset.</p><p>In Edit layout, set width and length to 10–24 m in 0.2 m steps. New map starts a blank floor with one parking space. Resize keeps your pieces. Drag two stations onto the grid and a crate onto a tray. Move Parking to set the home base. Add walls, racks and tanks. Use R to rotate and Delete to remove a selected piece. Undo restores the previous edit. All stops must be reachable.</p><p>Edit layout → choose Starter floor or Detour challenge → Load. Drag stops and barriers. Edit names, directions and cargo slots. Preview a path, then Apply &amp; reset. Choose a crate and destination, then press Send. Export JSON before leaving to keep the initial plan. Names and IDs are used in chat, e.g. Move S1 to Clean lab.</p><p>Each station holds three crates. A white ring marks the start. Arrows point toward the trays. The teal line shows the current path, and gold shows the planned delivery. Try moving Wall 1 and recording the new distance.</p><p>Commands use keywords and station names. The simulation uses fixed obstacles and scripted grasping. It does not control physical equipment.</p></dialog>
 <dialog id="pairBox"><div class="title95"><h2>Pair a phone</h2><button class="x95" id="dismiss" title="Close Pair a phone" aria-label="Close Pair a phone">×</button></div><p id="notice" role="status"></p><canvas id="qr" hidden></canvas><div class="row"><button id="create" class="accent">New code</button><button id="copy" hidden>Copy link</button><button id="allow" hidden class="accent">Approve phone</button><button id="end" hidden>End session</button></div><p>Only approve your student's device. Keep this tab visible during the task. Only simulator images are shared.</p></dialog>
 <script>
 'use strict';
@@ -334,7 +336,9 @@ const palette={red:'#f8806f',blue:'#74baff',green:'#68dfb1',yellow:'#f4c258'}
 const dirs=['North','East','South','West']
 let design,draft,selected=0,editing=false,undoStack=[],dragItem=null,route=[],legGoal=null,routeLen=0,blocks=[],version=0,layoutStatus=''
 const station=(name,x,y,d=0)=>({name,x,y,d}),ob=(kind,x,y,w,h)=>({kind,x,y,w,h})
+/*KITS10*/
 function sample(v='4'){
+ if(['hospital','library','chemistry','neighborhood'].includes(v))return floor10(v)
  if(v==='kit')return {"format": 7, "width": 20, "length": 14, "start": 0, "zones": [{"name": "Home", "x": -7, "y": 4, "d": 0}, {"name": "Bay 1", "x": -6, "y": -2.8, "d": 0}, {"name": "Bay 2", "x": 6, "y": -2.8, "d": 0}], "boxes": [{"kind": "wall", "x": 0, "y": -3, "w": 3.2, "h": 0.6}, {"kind": "rack", "x": -4, "y": 3, "w": 3.2, "h": 1.2}, {"kind": "tank", "x": 4, "y": 2, "w": 2, "h": 2}], "cargo": [{"id": "K1", "z": 1, "s": 1, "color": "green"}]}
  let zones=[station('Home',-3.6,5.2,2),station('Loading dock',-3.6,-5.2),station('Lab A',3.6,-5.2),station('Production',3.6,5.2,2),station('Lab B',3.6,0,1)]
  let boxes=[ob('tank',0,0,3.2,5.6),ob('rack',-6,0,1.2,7.2),ob('rack',6,-4.6,1.2,3.4),ob('rack',6,4.6,1.2,3.4)]
@@ -411,7 +415,8 @@ function check(L,structOnly=false){
  if(!L||L.format!==7||![L.width,L.length].every(n=>Number.isFinite(n)&&n>=10&&n<=24&&n===snap(n))||!Array.isArray(L.zones)||!Array.isArray(L.boxes)||!Array.isArray(L.cargo)||L.zones.length<1||L.zones.length>9||L.boxes.length>36||L.cargo.length>24||!Number.isInteger(L.start)||!L.zones[L.start])return 'Invalid layout file.'
  const grid=n=>Number.isFinite(n)&&Math.abs(n)<=24&&Math.abs(snap(n)-n)<1e-6
  for(const q of L.zones)if(!q||!grid(q.x)||!grid(q.y)||!Number.isInteger(q.d)||q.d<0||q.d>3||typeof q.name!=='string'||!/^[\p{L}\p{N} _-]{1,22}$/u.test(q.name)||!q.name.trim())return 'Use a 1–22 character station name and 0.2 m coordinates.'
- for(const q of L.boxes)if(!q||!grid(q.x)||!grid(q.y)||!grid(q.w)||!grid(q.h)||Math.min(q.w,q.h)<.4||!['rack','wall','tank'].includes(q.kind))return 'Obstacle sizes must be at least 0.4 m, in 0.2 m steps.'
+ for(const q of L.boxes)if(q?.name!==undefined&&(typeof q.name!=='string'||q.name.length>22||/[\x00-\x1f]/.test(q.name)))return 'Use up to 22 characters per object label.'
+ for(const q of L.boxes)if(!q||!grid(q.x)||!grid(q.y)||!grid(q.w)||!grid(q.h)||Math.min(q.w,q.h)<.4||(!['rack','wall','tank'].includes(q.kind)&&!(typeof q.kind==='string'&&isAsset(q.kind)))||(q.turn!=null&&![0,1,2,3].includes(q.turn)))return 'Obstacle sizes must be at least 0.4 m, in 0.2 m steps.'
  for(const q of L.cargo)if(!q||typeof q.id!=='string'||!/^[A-Z][A-Z0-9]{0,4}[0-9]$/.test(q.id)||!Object.keys(palette).includes(q.color)||!Number.isInteger(q.z)||q.z<1||!L.zones[q.z]||![0,1,2].includes(q.s))return 'Crate ID must start with a letter and end in a digit, e.g. R2 or KIT12 (2–6 characters).'
  if(structOnly)return ''
  if(L.zones.length<3)return 'Add at least two cargo stations.'
@@ -516,7 +521,7 @@ for(let i=1;i<names.length;i++){
 }
 for(let o of design.boxes){
  const {x:a,y:b,w,h}=o
- if(o.kind==='tank'){
+ if(isAsset(o.kind)){for(const part of parts10(o.kind,a,b,w,h,o.turn))box(...part)}else if(o.kind==='tank'){
  box(a,b,0,w,h,.18,'2a3c46')
  let n=Math.max(1,Math.floor(Math.max(w,h)/Math.min(w,h))),r=Math.min(w,h)*.39
  for(let i=0;i<n;i++){
@@ -907,12 +912,13 @@ function plot(g,L,small=false,paths=[],printing=false){
  }
  L.boxes.forEach((o,j)=>{
  const b=bbox(o.x,o.y,o.w,o.h),sel=!printing&&!small&&selected===L.zones.length+j
- rect(b,o.kind==='tank'?'#3a5163':'#594632',sel?'#fff5ce':'#e6a35d',sel?5:2)
+ rect(b,isAsset(o.kind)?'#35495b':o.kind==='tank'?'#3a5163':'#594632',sel?'#fff5ce':'#e6a35d',sel?5:2)
  if(!small){
  if(o.kind==='tank'){g.beginPath();g.arc(X(o.x),Y(o.y),Math.min(o.w,o.h)*sc*.39,0,2*pi);g.strokeStyle='#a6becf';g.stroke()}
  else for(let k=1;k<Math.max(o.w,o.h)*2;k++){let t=k*.5
  line(o.w>o.h?[[b[0]+t,b[1]],[b[0]+t,b[3]]]:[[b[0],b[1]+t],[b[2],b[1]+t]],'#ffc27950',2)}
- label(g,o.kind.toUpperCase()+' '+(j+1),X(o.x),Y(o.y),'#ffe1ad',16,o.w*sc-5)
+ g.save();g.translate(X(o.x),Y(o.y));if(o.h>o.w)g.rotate(-pi/2)
+ label(g,(o.name||furniture[o.kind]?.[0]||o.kind).toUpperCase(),0,0,'#ffe1ad',Math.min(16,Math.min(o.w,o.h)*sc*.55),Math.max(o.w,o.h)*sc-5);g.restore()
  }
  })
  for(let [p,color] of paths)if(p?.length>1){line(p,'#07121a',small?7:11);line(p,color,small?4:6);for(let q of p.slice(1,-1)){g.fillStyle=color;g.beginPath();g.arc(X(q[0]),Y(q[1]),small?3:6,0,pi*2);g.fill()}}
@@ -957,7 +963,7 @@ function feedback(){
  let msg=err;testRoute=null
  if(!err&&a&&b){
  testRoute=path(pos(a),pos(b),expanded(draft))
- msg=testRoute?'A*  ·  '+lengthOf(testRoute).toFixed(1)+' m  ·  '+Math.max(0,testRoute.length-2)+' turns':'Route blocked. Widen the aisle or move an obstacle.'
+ msg=testRoute?'A*  ·  '+lengthOf(testRoute).toFixed(1)+' m  ·  '+Math.max(0,testRoute.length-2)+(testRoute.length===3?' turn':' turns'):'Route blocked. Widen the aisle or move an obstacle.'
  }
  $('diagnosis').textContent=msg;$('diagnosis').dataset.error=err||!testRoute?'1':'0'
  note(msg,!!err||!testRoute);$('apply').disabled=!!err
@@ -969,7 +975,7 @@ function properties(){
  $('readout').textContent=draft.width+' × '+draft.length+' m   /   0.2 m GRID   /   '+draft.cargo.length+(draft.cargo.length===1?' CRATE':' CRATES')
  const q=current(),isZ=zoneIndex(),p=$('properties')
  const zl=draft.zones.map((z,i)=>[i,i+' · '+z.name])
- opts($('objects'),[...zl,...draft.boxes.map((b,i)=>[i+zl.length,b.kind+' '+(i+1)])],selected)
+ opts($('objects'),[...zl,...draft.boxes.map((b,i)=>[i+zl.length,b.name||(furniture[b.kind]?.[0]||b.kind)+' '+(i+1)])],selected)
  opts($('origin'),zl,$('origin').value||draft.start)
  opts($('target'),zl,$('target').value||1)
  $('remove').disabled=selected===0;$('undo').disabled=!undo.length
@@ -978,11 +984,21 @@ function properties(){
  let l=document.createElement('label');l.textContent=title
  let f=document.createElement(type==='select'?'select':'input')
  if(type==='select')opts(f,options,q[key])
- else{f.type=type;f.value=q[key];if(type==='number')f.step='.2';else f.maxLength=22}
+ else{f.type=type;f.value=q[key]??'';if(type==='number')f.step='.2';else f.maxLength=22}
  f.onchange=()=>{remember();q[key]=type==='text'?f.value.trim():snap(+f.value);properties()}
  l.append(f);parent.append(l);return f
  }
  if(isZ)field(p,'Station name','name','text')
+ else{
+  const f=field(p,'Map label','name','text')
+  f.placeholder='e.g. Building A';f.id='objectLabel'
+  f.oninput=()=>{if(!f.dataset.started){remember();f.dataset.started='1'}q.name=f.value.trim();$('objects').selectedOptions[0].textContent=q.name||icons[q.kind][0];paint();plot(G,draft)}
+  f.onchange=()=>{f.dataset.started='';f.value=q.name||'';feedback()}
+  const shape=field(p,'Appearance','kind','select',[...Object.keys(furniture),'wall','tank','rack'].map(k=>[k,icons[k][0]]))
+  shape.id='objectShape'
+  shape.onchange=()=>{remember();q.kind=shape.value;q.turn=0;properties()}
+  const hint=document.createElement('small');hint.textContent='Robots avoid this footprint. Add a Station for deliveries.';p.append(hint)
+ }
  let pair=document.createElement('div');pair.className='pair';p.append(pair)
  field(pair,'X · east (m)','x');field(pair,'Y · south (m)','y')
  if(!isZ){
@@ -1050,6 +1066,8 @@ const icons={
  rack:['Rack','<path fill="#394c56" d="M6 6h52v37H6z"/><path stroke="#da9646" stroke-width="11" stroke-dasharray="12 3" d="M11 15h43M11 32h43"/><path stroke="#fabd57" stroke-width="3" d="M6 23h52M6 40h52"/>'],
  tank:['Tank','<path fill="#758c98" d="M13 13h38v23c0 12-38 12-38 0z"/><path stroke="#374f5f" stroke-width="3" fill="none" d="M13 22q19 13 38 0M13 32q19 13 38 0"/><ellipse cx="32" cy="13" rx="19" ry="9" fill="#b4cbd3"/><ellipse cx="32" cy="12" rx="7" ry="4" fill="#976932"/>'],
  crate:['Crate','<path fill="#2d9677" d="M10 13l22-9 22 9v23L32 45 10 36z"/><path fill="#78d5b3" d="M10 13l22-9 22 9-22 9z"/><path fill="#13634e" d="M32 22l22-9v23l-22 9z"/><path fill="#fff" d="M14 20l13 5v8l-13-5z"/>']}
+for(const [k,[name]] of Object.entries(furniture))icons[k]=[name,'']
+for(const [k,name] of Object.entries(docks))icons[k]=[name,icons.zone[1]]
 function note(s,bad=false){$('pStatus').textContent=s;$('pStatus').classList.toggle('bad',bad);$('hint').textContent=s;$('hint').dataset.error=String(bad)}
 function choose(k){
  tool=k;board.classList.toggle('placing',!!k)
@@ -1077,7 +1095,7 @@ $('resizeMap').onclick=()=>{
 $('rotate').onclick=()=>{
  const q=current();remember()
  if(zoneIndex())q.d=(q.d+1)%4
- else [q.w,q.h]=[q.h,q.w]
+ else{[q.w,q.h]=[q.h,q.w];if(isAsset(q.kind))q.turn=((q.turn||0)+1)%4}
  properties()
 }
 $('studio').addEventListener('keydown',e=>{
@@ -1109,15 +1127,21 @@ function addPiece(k,p){
  draft.cargo.push({id:'K'+n,color:['green','yellow','blue','red'][(n-1)%4],z:i,s});selected=i
  }else if(k==='parking'){
  selected=draft.start=0;Object.assign(draft.zones[0],{x:a,y:b})
- }else if(k==='zone'){
+ }else if(k==='zone'||isDock(k)){
  if(z>=9)return 'Maximum of eight cargo stations.'
  let n=z;while(draft.zones.some(q=>q.name==='Bay '+n))n++
  const d=b<=0?0:2
- selected=z;draft.zones.push(station('Bay '+n,a,snap(b+(d? -2.13:2.13)),d))
+ let title='Bay '+n
+ if(isDock(k)){
+  title=docks[k];let j=2
+  while(draft.zones.some(q=>q.name.toLowerCase()===title.toLowerCase()))title=docks[k]+' '+j++
+ }
+ selected=z;draft.zones.push(station(title,a,snap(b+(d? -2.13:2.13)),d))
  }else{
  if(draft.boxes.length>=36)return 'Maximum of 36 obstacles.'
  selected=z+draft.boxes.length
- draft.boxes.push(ob(k,a,b,k==='tank'?2:3.2,k==='wall'?.8:k==='tank'?2:1.2))
+ if(isAsset(k))draft.boxes.push(ob(k,a,b,...furniture[k].slice(1)))
+ else draft.boxes.push(ob(k,a,b,k==='tank'?2:3.2,k==='wall'?.8:k==='tank'?2:1.2))
  }
 }
 function place(p,preview){
@@ -1190,11 +1214,12 @@ function plan99(){
  return {pickup,delivery,cargo,to,total:(lengthOf(pickup)+lengthOf(delivery)).toFixed(1)}
 }
 function status99(){
- const result=plan99(),err=check(draft,true)
+ const result=plan99(),err=check(draft,true),plain=$('style101').value==='model'
  $('status99').textContent=result.issue?'Draft only. '+result.issue:result.total+' m planned from start through pickup to delivery.'
  $('status99').classList.toggle('incomplete',!!result.issue)
  $('export').disabled=!!err
- $('png99').disabled=!!result.issue
+ $('png99').disabled=plain?!!err:!!result.issue
+ if(plain&&!err)$('status99').textContent='Full scene · 2560 × 1440 px · No route or overlays.'
 }
 function targets99(){
  const obj=draft.cargo.find(o=>o.id===$('cargo99').value)
@@ -1232,8 +1257,15 @@ $('export').onclick=()=>{
  const t=store99()
  save99(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}),file99(t)+'.json')
 }
+$('style101').onchange=status99
 $('png99').onclick=()=>{
- const r=plan99();if(r.issue)return status99()
+ const kind=$('style101').value,r=plan99()
+ if(kind==='model'?check(draft,true):r.issue)return status99()
+ if(kind!=='blueprint'){
+  const t=store99(),c=image101(t,r,kind)
+  c.toBlob(blob=>{if(blob)save99(blob,file99(t)+'-'+kind+'.png');else $('status99').textContent='Try the blueprint option.'},'image/png')
+  return
+ }
  filesTouched99=true
  const t=store99(),m=document.createElement('canvas')
  plot(m.getContext('2d'),draft,false,[[r.pickup,'#ffce70'],[r.delivery,'#69ead1']],true)
@@ -1255,7 +1287,7 @@ $('png99').onclick=()=>{
  g.font="21px Arial";let line='',row=0
  for(const ch of t.goal.replace(/\s+/g," ")){const next=line+ch;if(g.measureText(next).width>width-100||ch==='\n'){const cut=line.lastIndexOf(' ');const take=cut>line.length*.65&&ch!=='\n'?cut+1:line.length;text99(line.slice(0,take),48,y+136+row++*27,'21px Arial','#38564f');line=line.slice(take)}if(ch!=='\n')line+=ch}
  text99(line,48,y+136+row*27,'21px Arial','#38564f')
- c.toBlob(blob=>{if(blob)save99(blob,file99(t)+'.png');else $('status99').textContent='Image unavailable. Download JSON instead.'},'image/png')
+ c.toBlob(blob=>{if(blob)save99(blob,file99(t)+'-blueprint.png');else $('status99').textContent='Image unavailable. Download JSON instead.'},'image/png')
 }
 $('importBtn').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
@@ -1265,7 +1297,7 @@ $('file').onchange=async e=>{
   const map=JSON.parse(await f.text())
   if(!maps99.open)return
   const err=check(map,true);if(err)throw Error(err)
-  store99();loadDraft(map);maps99.close();sheet();fit93()
+  store99();loadDraft(map);patternTab=Object.keys(kits).find(k=>k!=='all'&&map.boxes.some(o=>isAsset(o.kind)&&kits[k].includes(o.kind)))||'all';shelf();maps99.close();sheet();fit93()
   note('Opened '+(map.project?.title||'layout')+'. Undo restores the previous layout.')
  }catch(err){$('status99').textContent='Cannot open map. '+err.message}
  e.target.value=''
@@ -1336,6 +1368,10 @@ function drawLabels(){
   return {i,name:q.name,ax,ay,bx,by,cx:(ax+bx)/2,cy:(ay+by)/2,
    w:Math.min(Math.ceil(g.measureText(q.name).width)+20,W*.45),color:i?'#fffef3':'#87d9ff'}
  })
+ for(const o of design.boxes.filter(o=>o.name)){
+  const [ax,ay]=project([o.x-o.w/2,o.y-o.h/2]),[bx,by]=project([o.x+o.w/2,o.y+o.h/2])
+  sites.push({i:-1,name:o.name,ax,ay,bx,by,cx:(ax+bx)/2,cy:(ay+by)/2,w:Math.min(g.measureText(o.name).width+18,W*.4),color:'#cee3ed'})
+ }
  layer.setAttribute('aria-label',sites.map(s=>s.name).join(', ')+'. '+layer.getAttribute('aria-label'))
  const blockers=sites.map(s=>[s.ax,s.ay,s.bx,s.by])
  const overlap=(a,b,w,h,[l,t,r,d])=>a<r+3&&a+w>l-3&&b<d+3&&b+h>t-3
@@ -1367,7 +1403,7 @@ function drawLabels(){
  }
  for(const {i,name,a,b,w,u,v} of sites){
   g.beginPath();g.roundRect(a,b,w,h,5)
-  g.fillStyle=i?'#fffef3':'#00568f';g.fill()
+  g.fillStyle=i<0?'#cee3ed':i?'#fffef3':'#00568f';g.fill()
   g.strokeStyle=i?'#103831':'white';g.lineWidth=1.6;g.stroke()
   g.fillStyle=i?'#0c302b':'white';g.fillText(name,u,v+.5,w-12)
  }
