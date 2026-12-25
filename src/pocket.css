@@ -245,3 +245,24 @@
 #lab #inventory96 summary{font:500 13px system-ui}
 #lab #openChat,#lab.chatClosed #openChat{background:white;color:#174338;border-color:#c9d8d2}
 #lab #task96 #go:hover,#lab #task96 #stop:hover{background:#003e31}
+#lab article{grid-template-rows:minmax(0,1fr) auto auto}
+#lab #stage{grid-row:1}
+#lab #phases{grid-row:2}
+#lab #inventory96{grid-row:3}
+#lab #missions .compose{display:block;flex:none;padding:14px;background:#fff}
+#lab #missions #trip:not([hidden]){display:grid;grid-template-columns:minmax(0,1.15fr) auto minmax(0,1fr);border:0;gap:6px;padding:0;margin-bottom:12px;align-items:end}
+#lab #missions.manual98 #trip:not([hidden]){display:none}
+#missions #trip label{display:grid;gap:6px;color:#48695d;font:600 12px system-ui}
+#lab #missions #trip select{min-width:0;width:100%;max-width:none;font:500 14px system-ui;border:1px solid #c6d7ce;background:white;color:#143e34;padding:9px 4px;border-radius:6px;text-overflow:ellipsis}
+#missions #trip span{line-height:39px;color:#648475}
+#restore98{display:none}
+#missions.manual98:not(.working98) #restore98{display:block;margin:0 0 8px;padding:4px 0;font-size:13px;color:#075543;background:none;border:0;text-decoration:underline;text-underline-offset:3px}
+#lab #task96{padding:9px 14px;background:#f1f7f3;gap:6px;flex:none;border-bottom:1px solid #dae7df}
+#lab #task96 #route96{font:600 15px system-ui}
+#lab #task96 #actions96{width:auto;flex:none}
+#lab #task96 #stop{font-size:13px;padding:7px 12px}
+#missions.working98 #thread>div>div:first-child{display:none}
+#lab #openChat{background:#00523f;color:white}
+#lab #composer textarea{min-height:26px}
+@media(min-width:911px){#lab:not(.chatClosed)>section{grid-template-columns:minmax(0,1fr) clamp(357px,30vw,490px)}}
+@media(max-height:580px){#lab #missions .compose{padding:7px}#lab #missions #trip:not([hidden]){margin-bottom:5px}#lab #missions{overflow:auto}#lab #missions #thread{min-height:120px}}

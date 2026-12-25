@@ -2,24 +2,27 @@ import {useState,useLayoutEffect} from "react"
 import {createRoot} from "react-dom/client"
 import {AiComposer} from "./ai-composer"
 declare global {
- interface Window{lab:{send:(text:string)=>void,state:()=>{revision:number,initialCommand:string,busy:boolean,suggestions:string[]}}}
+ interface Window{lab:{submit98:(text:string)=>void,send:(text:string)=>void,state:()=>{revision:number,initialCommand:string,busy:boolean,job:boolean,delivery:string}}}
 }
 const {send,state}=window.lab
 function Command(){
  const [mission,setMission]=useState(state)
- const [draft,setDraft]=useState("")
+ const [draft,setDraft]=useState(mission.initialCommand)
  useLayoutEffect(()=>{
   const update=()=>{
    const next=state()
-   if(next.revision!==mission.revision)setDraft("")
-   else if(next.busy&&!mission.busy)setDraft("")
+   if(next.revision!==mission.revision)setDraft(next.initialCommand)
+   else if(next.job!==mission.job)setDraft(next.delivery)
    setMission(next)
   }
+  const fill=(e:Event)=>setDraft((e as CustomEvent).detail.command)
   window.addEventListener("robot-update",update)
-  return ()=>window.removeEventListener("robot-update",update)
+  window.addEventListener("selection-changed",fill)
+  return ()=>{window.removeEventListener("robot-update",update);window.removeEventListener("selection-changed",fill)}
  },[mission])
+ useLayoutEffect(()=>{window.dispatchEvent(new CustomEvent("draft98",{detail:draft}))},[draft,mission])
  return <AiComposer value={draft} onValueChange={setDraft} accept={false} busy={false} onStop={()=>send("Pause")}
- onSubmit={text=>send(text)} placeholder="Type a command…" suggestions={[]}/>
+ onSubmit={text=>window.lab.submit98(text)} placeholder={mission.job?"Reply or ask for status…":"Type a command…"} suggestions={[]}/>
 }
 createRoot(document.getElementById("composer")!).render(<Command/>)
 

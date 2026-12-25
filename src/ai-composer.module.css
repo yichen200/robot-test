@@ -12,3 +12,6 @@
 .suggestions{margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}
 .suggestion{background:#f9f8f0;border:1px solid #dad7c2;font-size:12px;padding:6px 9px;border-radius:18px;overflow-wrap:anywhere;text-align:left}
 @media(max-width:650px){.field{font-size:16px}}
+
+.send,.send:hover:enabled{width:auto;min-width:78px;border-radius:7px;padding:0 16px;font:600 14px system-ui}
+.panel{border-radius:10px}
