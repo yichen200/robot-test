@@ -1,0 +1,90 @@
+{
+  "format": 7,
+  "zones": [
+    {
+      "name": "Home",
+      "x": -3.8,
+      "y": 2.6,
+      "d": 0
+    },
+    {
+      "name": "Book returns",
+      "x": -3.6,
+      "y": 4.8,
+      "d": 2
+    },
+    {
+      "name": "Sorting",
+      "x": 3.6,
+      "y": -5.4,
+      "d": 0
+    },
+    {
+      "name": "Repair desk",
+      "x": 3.6,
+      "y": 4.8,
+      "d": 2
+    },
+    {
+      "name": "Hold shelf",
+      "x": -3.6,
+      "y": -5.4,
+      "d": 0
+    }
+  ],
+  "boxes": [
+    {
+      "kind": "wall",
+      "x": -1.8,
+      "y": 0,
+      "w": 9,
+      "h": 0.8
+    },
+    {
+      "kind": "rack",
+      "x": -5.6,
+      "y": -2.8,
+      "w": 1.2,
+      "h": 3
+    },
+    {
+      "kind": "rack",
+      "x": 0.2,
+      "y": -4.2,
+      "w": 2,
+      "h": 3
+    },
+    {
+      "kind": "rack",
+      "x": 0.4,
+      "y": 4.8,
+      "w": 1.2,
+      "h": 2
+    }
+  ],
+  "cargo": [
+    {
+      "id": "B1",
+      "color": "green",
+      "z": 1,
+      "s": 1
+    },
+    {
+      "id": "B2",
+      "color": "yellow",
+      "z": 4,
+      "s": 0
+    }
+  ],
+  "start": 0,
+  "blind": false,
+  "width": 14,
+  "length": 18.8,
+  "project": {
+    "title": "Campus library returns",
+    "team": "Team 01",
+    "goal": "Library staff need to move returned books to sorting without blocking the public walkway. A mobile robot carries a closed bin around the partition.",
+    "crate": "B1",
+    "to": 2
+  }
+}

@@ -1,4 +1,4 @@
-# RobotLab 9.8 | Desktop and mobile layout studio
+# RobotLab 9.9 | Desktop and mobile layout studio
 
 ## First delivery
 Open Mission control. Choose a crate and destination to fill the command, or type a command. Press Send or Enter to execute. Use delivery form restores the selectors. Pause to see rerouting and cancellation options. Menu contains the layout editor, phone pairing, scenarios and camera settings.
@@ -7,7 +7,7 @@ The computer runs the WebGL 2 simulation. A single approved phone sends text com
 
 ## Option A | GitHub Pages
 
-Publish docs/index.html as v9-8.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
+Publish docs/index.html as v9-9.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
 
 ## Option B | Classroom LAN
 
@@ -43,14 +43,14 @@ Local WebSocket pairing, phone controls, state and three image deliveries were e
 2. Drag Station onto the grid twice. The arrow connects the robot stop to the tray. Select a station to rename it, change its direction or set the start. Place Parking to relocate Home and start there. One vehicle uses one home base.
 3. Drag Crate onto a tray or its numbered stop. Set its ID and color in the inspector. Each of the eight possible stations holds three crates. Clear an ID to remove it.
 4. Place Wall, Tank or Rack, then change width and depth. Drag to reposition. Rotate with R, remove with Delete and undo with Undo. On touchscreens select a piece and tap the map. A maximum of 36 obstacles is supported.
-5. Test routes with the two selectors. All stops must be reachable from the start before Apply & reset. Export JSON saves the initial design. Version 6 layouts import at 14 × 18.8 m.
+5. Test routes with the two selectors. All stops must be reachable from the start before Apply & reset. Map files → Download JSON saves the initial design. Version 6 layouts import at 14 × 18.8 m.
 6. Try Build kit · K1 for the 20 × 14 m example. Run route delivers K1 to Bay 2. General view shows five synchronized views. Click a view to enlarge it and use General view to return. Choose Arm detail for a gripper close-up. On phones the four cameras sit below the map.
 
 ## Classroom demo
 
 1. Send the prefilled "Move S1 to Clean lab" with Enter or the arrow. Shift+Enter inserts a line break. The square pauses the task. Resume continues it. Cancel requests a return when available.
 2. Watch the robot pick up S1 and deliver it. The transcript includes camera snapshots. Use Arm detail for a close-up or Overhead for the route.
-3. Click Edit layout. Shorten Wall 1, preview the new path, and apply. Export JSON to preserve your initial design. Try importing examples/Blocked.json, then restore access by shortening the wall.
+3. Click Edit layout. Shorten Wall 1, preview the new path, and apply. Map files → Download JSON to preserve your initial design. Try importing examples/Blocked.json, then restore access by shortening the wall.
 4. Test the Two red crates scenario and answer the clarification with "The left red one".
 
 Commands are parsed locally using keywords. This is a single-robot simulation with static obstacles, simulated images and kinematic grasping. It does not connect to a cloud model or real hardware.
@@ -59,7 +59,7 @@ Commands are parsed locally using keywords. This is a single-robot simulation wi
 
 Use Node 24 and npm. Run npm ci, then npm run build. Edit src/base.html for the simulation, src/main.tsx for the bridge and the two component modules for the interface. The supplied ChatThread was adapted as a controlled transcript. The supplied AiComposer handles text commands in place of its embedded input. Styles are custom. Attachments and scripted sample replies are disabled. No Pro registry download is required for these supplied-source adaptations.
 
-If GitHub Pages serves /docs, copy docs/index.html to docs/v9-8.html in the published branch to retain the previous edition. For a root publishing directory put v9-8.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
+If GitHub Pages serves /docs, copy docs/index.html to docs/v9-9.html in the published branch to retain the previous edition. For a root publishing directory put v9-9.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
 
 ## Screen layout
 
@@ -67,3 +67,8 @@ The desktop console uses the available viewport height. The conversation scrolls
 
 ## Desktop studio
 Open Edit layout to use the same isometric rendering as the phone. Drag from Build Kit or select a piece and click the floor. Scroll over a point to zoom, drag empty space to pan, and use Fit to reset. Top view keeps the same editor. Blueprint switches to the original engineering grid. The desktop reviews a submitted phone layout before applying it. Both devices should open the same release.
+
+## Student maps
+Use Menu → Edit layout → Map files. In the mobile editor use Settings → Map files. Name the scenario and team, explain the need and choose the demonstration task. JSON stores the starting layout, not live robot state. A structurally valid unfinished draft can be reopened. PNG requires a valid layout with reachable stops and an available destination. Gold shows the approach and teal shows delivery. The planned distance includes both legs. The editor route tester can use different endpoints.
+
+Open a JSON map → Apply & reset restores a runnable design. The example in examples/Team-01-Campus-library-returns.json is paired with a PNG. See examples/COLL100-Scenario-Design.pdf for the student activity.

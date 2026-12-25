@@ -266,3 +266,15 @@
 #lab #composer textarea{min-height:26px}
 @media(min-width:911px){#lab:not(.chatClosed)>section{grid-template-columns:minmax(0,1fr) clamp(357px,30vw,490px)}}
 @media(max-height:580px){#lab #missions .compose{padding:7px}#lab #missions #trip:not([hidden]){margin-bottom:5px}#lab #missions{overflow:auto}#lab #missions #thread{min-height:120px}}
+#studio #maps99{width:min(480px,94vw);max-height:92dvh;overflow:auto;background:#fff;color:#143b32;border:1px solid #bccfc6;border-radius:13px;padding:0 19px 18px}
+#maps99::backdrop{background:#0c292589}
+#maps99 .title99{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#fff;padding:12px 0;border-bottom:1px solid #dae4df;z-index:1}
+#studio #maps99 h2{font:700 23px Georgia;margin:0}
+#studio #maps99 label{display:grid;gap:5px;margin:10px 0;font:600 13px system-ui}
+#studio #maps99 input:not([hidden]),#studio #maps99 textarea,#studio #maps99 select{min-width:0;width:100%;font:15px system-ui;padding:9px;border:1px solid #c3d5ce;border-radius:6px;background:#fff;color:#163d32}
+#maps99 .example99{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#maps99 p{font:14px/1.4 system-ui;color:#48675f;margin:12px 0}
+#maps99 #status99{padding:10px;background:#e7f4ed;border-radius:5px;margin-top:2px}
+#maps99 #status99.incomplete{background:#fff1d7;color:#814816}
+#maps99 #importBtn{width:100%}
+#mobileFiles99{white-space:nowrap}

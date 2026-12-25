@@ -258,9 +258,20 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 #actions{margin:8px 0}#actions button{flex:1}#replies{display:flex;gap:5px;overflow:auto;margin-bottom:6px}#replies button{white-space:nowrap}
 @media(max-width:700px){#lab nav button{padding:6px 4px;font-size:11px}#lab nav .row{gap:3px}}
 /*POCKET*/</style>
-<dialog id="studio"><div id="reviewNote" hidden style="background:#ffe6b0;padding:10px;text-align:center">Phone layout · Review the floor, then Apply &amp; reset or Discard.</div><!--POCKET--><dialog id="confirm95" aria-labelledby="question95"><h2 id="question95">Discard layout changes?</h2><p>The simulator will keep its current layout.</p><div class="row"><button id="stay95" autofocus>Keep editing</button><button id="leave95">Discard &amp; close</button></div></dialog>
-<div class="row head"><h2>Layout studio</h2><button id="undo">Undo</button><button id="closeEdit">Discard</button><button class="accent" id="apply">Apply &amp; reset</button><button class="x95" id="closeStudio" title="Close layout studio" aria-label="Close layout studio">×</button></div>
-<div class="studioBody"><div id="sheetHead95"><button id="pDone">Done</button><button class="x95" id="sheetClose" title="Close panel" aria-label="Close panel">×</button></div><div class="kit">
+<dialog id="studio"><div id="reviewNote" hidden style="background:#ffe6b0;padding:10px;text-align:center">Phone layout · Review the floor, then Apply &amp; reset or Discard.</div><dialog id="maps99" aria-labelledby="mapHeading99">
+<div class="title99"><h2 id="mapHeading99">Map files</h2><button class="x95" id="close99" aria-label="Close map files">×</button></div>
+<p>Save the starting layout for another team to run. Live robot positions and chat are excluded.</p>
+<label>Scenario name<input id="title99" maxlength="54" placeholder="Campus library returns"></label>
+<label>Team<input id="team99" maxlength="32" placeholder="Team 01"></label>
+<label>Who needs this robot, and why?<textarea id="goal99" maxlength="180" rows="2" placeholder="Describe the task and who benefits."></textarea></label>
+<div class="example99"><label>Pickup<select id="cargo99"></select></label><label>Delivery<select id="dest99"></select></label></div>
+<p id="status99" role="status"></p>
+<div class="example99"><button id="export" class="accent">Download JSON</button><button id="png99">Download PNG</button></div>
+<p>JSON reopens in RobotLab. PNG shows the floor plan and planned route for your presentation.</p>
+<button id="importBtn">Open a JSON map</button><input id="file" hidden type="file" accept=".json,application/json">
+</dialog><!--POCKET--><dialog id="confirm95" aria-labelledby="question95"><h2 id="question95">Discard layout changes?</h2><p>The simulator will keep its current layout.</p><div class="row"><button id="stay95" autofocus>Keep editing</button><button id="leave95">Discard &amp; close</button></div></dialog>
+<div class="row head"><h2>Layout studio</h2><button id="files99">Map files</button><button id="undo">Undo</button><button id="closeEdit">Discard</button><button class="accent" id="apply">Apply &amp; reset</button><button class="x95" id="closeStudio" title="Close layout studio" aria-label="Close layout studio">×</button></div>
+<div class="studioBody"><div id="sheetHead95"><button id="pDone">Done</button><button id="mobileFiles99">Map files</button><button class="x95" id="sheetClose" title="Close panel" aria-label="Close panel">×</button></div><div class="kit">
 <small>01 / SITE</small>
 <div class="pair"><label>Width · m<input type="number" id="sizeX" min="10" max="24" step=".2"></label><label>Length · m<input type="number" id="sizeY" min="10" max="24" step=".2"></label></div>
 <div class="row"><button id="resizeMap">Resize</button><button id="blank">New map</button></div>
@@ -280,7 +291,6 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <label><input id="clearance" type="checkbox" checked> Show robot clearance</label>
 <div id="diagnosis" role="status"></div>
 <div class="row"><button id="saveDraft">Save locally</button><button id="restoreDraft">Restore</button></div>
-<div class="row"><button id="export">Export JSON</button><button id="importBtn">Import JSON</button><input id="file" hidden type="file" accept=".json"></div>
 <div id="toast"></div>
 </div></div>
 </dialog>
@@ -298,7 +308,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <div id="phases"></div><div id="plan"></div><div id="trip"><select id="itemPick" aria-label="Cargo"></select> → <select id="dropPick" aria-label="Destination"></select><button id="go" class="accent">Dispatch</button><span id="routeRead"></span></div><div id="stations"></div></article>
 <aside id="missions"><div class="bar"><b>Mission control</b><div class="row"><button id="stop">Pause</button><button class="x95" id="hideChat" title="Close mission control" aria-label="Close mission control">×</button></div></div><div id="thread"></div><div id="feed" hidden></div><div class="compose"><div id="choices"></div><div id="composer"></div></div></aside></section>
 <footer><span>SIMULATED VIEWS &nbsp; / &nbsp; Drag to orbit · Scroll to zoom · Double-click to reset</span><span id="tele"></span></footer>
-</main><dialog id="guide"><div class="title95"><h2>Student guide</h2><button class="x95" id="closeGuide" title="Close Student guide" aria-label="Close Student guide">×</button></div><p>General view shows five synchronized views. Select a camera to enlarge it. Use General view to return. In Mission control, select a crate and destination to fill the command. Edit it or type a different command. Send or Enter runs the command. Open Menu to pair a phone, edit the layout or switch scenarios. For a close-up of the gripper choose Arm detail.</p><p>In Edit layout, set width and length to 10–24 m in 0.2 m steps. New map starts a blank floor with one parking space. Resize keeps your pieces. Drag two stations onto the grid and a crate onto a tray. Move Parking to set the home base. Add walls, racks and tanks. Use R to rotate and Delete to remove a selected piece. Undo restores the previous edit. All stops must be reachable.</p><p>Edit layout → choose Starter floor or Detour challenge → Load. Drag stops and barriers. Edit names, directions and cargo slots. Preview a path, then Apply &amp; reset. Choose a crate and destination, then press Send. Export JSON before leaving to keep the initial plan. Names and IDs are used in chat, e.g. Move S1 to Clean lab.</p><p>Each station holds three crates. A white ring marks the start. Arrows point toward the trays. The teal line shows the current path, and gold shows the planned delivery. Try moving Wall 1 and recording the new distance.</p><p>Commands use keywords and station names. The simulation uses fixed obstacles and scripted grasping. It does not control physical equipment.</p></dialog>
+</main><dialog id="guide"><div class="title95"><h2>Student guide</h2><button class="x95" id="closeGuide" title="Close Student guide" aria-label="Close Student guide">×</button></div><p>General view shows five synchronized views. Select a camera to enlarge it. Use General view to return. In Mission control, select a crate and destination to fill the command. Edit it or type a different command. Send or Enter runs the command. Open Menu to pair a phone, edit the layout or switch scenarios. For a close-up of the gripper choose Arm detail.</p><p>In Menu → Edit layout, choose New map to start from scratch. Use Map files to download the editable JSON and a PNG for your presentation. On a phone, open Settings → Map files. To replay a project, open its JSON and choose Apply &amp; reset.</p><p>In Edit layout, set width and length to 10–24 m in 0.2 m steps. New map starts a blank floor with one parking space. Resize keeps your pieces. Drag two stations onto the grid and a crate onto a tray. Move Parking to set the home base. Add walls, racks and tanks. Use R to rotate and Delete to remove a selected piece. Undo restores the previous edit. All stops must be reachable.</p><p>Edit layout → choose Starter floor or Detour challenge → Load. Drag stops and barriers. Edit names, directions and cargo slots. Preview a path, then Apply &amp; reset. Choose a crate and destination, then press Send. Export JSON before leaving to keep the initial plan. Names and IDs are used in chat, e.g. Move S1 to Clean lab.</p><p>Each station holds three crates. A white ring marks the start. Arrows point toward the trays. The teal line shows the current path, and gold shows the planned delivery. Try moving Wall 1 and recording the new distance.</p><p>Commands use keywords and station names. The simulation uses fixed obstacles and scripted grasping. It does not control physical equipment.</p></dialog>
 <dialog id="pairBox"><div class="title95"><h2>Pair a phone</h2><button class="x95" id="dismiss" title="Close Pair a phone" aria-label="Close Pair a phone">×</button></div><p id="notice" role="status"></p><canvas id="qr" hidden></canvas><div class="row"><button id="create" class="accent">New code</button><button id="copy" hidden>Copy link</button><button id="allow" hidden class="accent">Approve phone</button><button id="end" hidden>End session</button></div><p>Only approve your student's device. Keep this tab visible during the task. Only simulator images are shared.</p></dialog>
 <script>
 'use strict';
@@ -393,6 +403,10 @@ function path(a,b,B=blocks){
 const lengthOf=p=>p.slice(1).reduce((n,q,i)=>n+dist(q,p[i]),0)
 const pos=q=>[q.x,q.y]
 function check(L,structOnly=false){
+ if(L?.project!=null){
+ const t=L.project
+ if(typeof t.title!=='string'||t.title.length>54||typeof t.team!=='string'||t.team.length>32||typeof t.goal!=='string'||t.goal.length>180||typeof t.crate!=='string'||t.crate.length>6||!Number.isInteger(t.to))return 'Invalid scenario details.'
+ }
  if(L?.format===6){L.width=14;L.length=18.8;L.format=7}
  if(!L||L.format!==7||![L.width,L.length].every(n=>Number.isFinite(n)&&n>=10&&n<=24&&n===snap(n))||!Array.isArray(L.zones)||!Array.isArray(L.boxes)||!Array.isArray(L.cargo)||L.zones.length<1||L.zones.length>9||L.boxes.length>36||L.cargo.length>24||!Number.isInteger(L.start)||!L.zones[L.start])return 'Invalid layout file.'
  const grid=n=>Number.isFinite(n)&&Math.abs(n)<=24&&Math.abs(snap(n)-n)<1e-6
@@ -879,7 +893,7 @@ let undo=[],testRoute=null
 function label(g,t,x,y,color,size=18,w=180){
  g.font='600 '+size+'px Arial,sans-serif';g.textBaseline='middle';g.textAlign='center';g.fillStyle=color;g.fillText(t,x,y,w)
 }
-function plot(g,L,small=false,paths=[]){
+function plot(g,L,small=false,paths=[],printing=false){
  const hw=L.width/2,hh=L.length/2
  if(!small&& (g.canvas.width!==Math.round(L.width*60)||g.canvas.height!==Math.round(L.length*60))){g.canvas.width=Math.round(L.width*60);g.canvas.height=Math.round(L.length*60)}
  const sc=g.canvas.width/L.width,X=u=>(hw+u)*sc,Y=v=>(hh+v)*sc
@@ -889,10 +903,10 @@ function plot(g,L,small=false,paths=[]){
  if(!small){
  for(let k=-Math.ceil(hw*5);k<=hw*5;k++)line([[k/5,-hh],[k/5,hh]],k%5?'#14222d':'#233646',1)
  for(let k=-Math.ceil(hh*5);k<=hh*5;k++)line([[-hw,k/5],[hw,k/5]],k%5?'#14222d':'#233646',1)
- if($('clearance').checked){for(const r of expanded(L))rect(r,'#ffb2640c','#af875155',1);rect([1.36-hw,1.36-hh,hw-1.36,hh-1.36],'#0000','#926c4766',2)}
+ if(!printing&&$('clearance').checked){for(const r of expanded(L))rect(r,'#ffb2640c','#af875155',1);rect([1.36-hw,1.36-hh,hw-1.36,hh-1.36],'#0000','#926c4766',2)}
  }
  L.boxes.forEach((o,j)=>{
- const b=bbox(o.x,o.y,o.w,o.h),sel=!small&&selected===L.zones.length+j
+ const b=bbox(o.x,o.y,o.w,o.h),sel=!printing&&!small&&selected===L.zones.length+j
  rect(b,o.kind==='tank'?'#3a5163':'#594632',sel?'#fff5ce':'#e6a35d',sel?5:2)
  if(!small){
  if(o.kind==='tank'){g.beginPath();g.arc(X(o.x),Y(o.y),Math.min(o.w,o.h)*sc*.39,0,2*pi);g.strokeStyle='#a6becf';g.stroke()}
@@ -903,7 +917,7 @@ function plot(g,L,small=false,paths=[]){
  })
  for(let [p,color] of paths)if(p?.length>1){line(p,'#07121a',small?7:11);line(p,color,small?4:6);for(let q of p.slice(1,-1)){g.fillStyle=color;g.beginPath();g.arc(X(q[0]),Y(q[1]),small?3:6,0,pi*2);g.fill()}}
  L.zones.forEach((q,i)=>{
- const a=X(q.x),b=Y(q.y),d=q.d*pi/2,sel=!small&&i===selected
+ const a=X(q.x),b=Y(q.y),d=q.d*pi/2,sel=!printing&&!small&&i===selected
  const color=sel?'#ffdf91':'#69d6c0'
  if(i){
  rect(bay(q),sel?'#504632':'#16413f',color,sel?5:2)
@@ -1162,9 +1176,100 @@ board.onpointerup=board.onlostpointercapture=board.onpointercancel=()=>{if(dragI
 
 $('saveDraft').onclick=()=>{try{if(check(draft))throw Error(check(draft));localStorage.setItem('vc-layout-7',JSON.stringify(draft));$('toast').textContent='Saved on this browser.'}catch(e){$('toast').textContent=e.message}}
 $('restoreDraft').onclick=()=>{try{let l=localStorage.getItem('vc-layout-7')||localStorage.getItem('vc-layout-6');if(!l)throw Error('No saved layout here.');loadDraft(JSON.parse(l))}catch(e){$('toast').textContent=e.message}}
-$('export').onclick=()=>{if(check(draft)){$('toast').textContent=check(draft);return}let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}));a.download='facility.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+const maps99=$('maps99')
+function plan99(){
+ const cargo=draft.cargo.find(o=>o.id===$('cargo99').value),to=+$('dest99').value
+ const issue=check(draft)
+ if(issue)return {issue}
+ if(!cargo||!to)return {issue:'Choose a crate with an available destination.'}
+ const network=connections(draft)
+ const blocked=network.findIndex(p=>!p)
+ if(blocked>=0)return {issue:'No route from the start to '+draft.zones[blocked].name+'.'}
+ const pickup=network[cargo.z],delivery=path(pos(draft.zones[cargo.z]),pos(draft.zones[to]),expanded(draft))
+ if(!delivery)return {issue:'No delivery route.'}
+ return {pickup,delivery,cargo,to,total:(lengthOf(pickup)+lengthOf(delivery)).toFixed(1)}
+}
+function status99(){
+ const result=plan99(),err=check(draft,true)
+ $('status99').textContent=result.issue?'Draft only. '+result.issue:result.total+' m planned from start through pickup to delivery.'
+ $('status99').classList.toggle('incomplete',!!result.issue)
+ $('export').disabled=!!err
+ $('png99').disabled=!!result.issue
+}
+function targets99(){
+ const obj=draft.cargo.find(o=>o.id===$('cargo99').value)
+ opts($('dest99'),draft.zones.map((q,i)=>[i,q.name]).filter(([i])=>obj&&i&&i!==obj.z&&draft.cargo.filter(o=>o.z===i).length<3),draft.project?.to||2)
+ status99()
+}
+function store99(){
+ const project={title:$('title99').value.trim(),team:$('team99').value.trim(),goal:$('goal99').value.trim(),crate:$('cargo99').value,to:+$('dest99').value}
+ if(JSON.stringify(project)!==JSON.stringify(draft.project)&&(draft.project||project.title||project.team||project.goal||filesTouched99))draft.project=project
+ return project
+}
+let filesTouched99=false
+$('files99').onclick=$('mobileFiles99').onclick=()=>{
+ filesTouched99=false
+ const t=draft.project||{}
+ for(const k of ['title','team','goal'])$(k+'99').value=t[k]||''
+ opts($('cargo99'),draft.cargo.map(o=>[o.id,o.id+' · '+draft.zones[o.z].name]),t.crate)
+ targets99()
+ maps99.showModal()
+}
+$('cargo99').onchange=()=>{filesTouched99=true;targets99()}
+$('dest99').onchange=()=>{filesTouched99=true;status99()}
+$('close99').onclick=()=>{store99();maps99.close()}
+maps99.oncancel=()=>{store99()}
+maps99.onkeydown=e=>e.stopPropagation()
+function save99(blob,name){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(blob);a.download=name
+ document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function file99(t){return [t.team,t.title||'RobotLab-map'].filter(Boolean).join('-').replace(/[^\p{L}\p{N}_-]+/gu,'-')}
+$('export').onclick=()=>{
+ filesTouched99=true
+ const t=store99()
+ save99(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}),file99(t)+'.json')
+}
+$('png99').onclick=()=>{
+ const r=plan99();if(r.issue)return status99()
+ filesTouched99=true
+ const t=store99(),m=document.createElement('canvas')
+ plot(m.getContext('2d'),draft,false,[[r.pickup,'#ffce70'],[r.delivery,'#69ead1']],true)
+ const c=document.createElement('canvas'),g=c.getContext('2d'),width=c.width=Math.max(1000,m.width+96)
+ c.height=m.height+416
+ g.fillStyle='#f6f7f1';g.fillRect(0,0,width,c.height)
+ function text99(str,x,y,font,color,limit=width-96){g.font=font;g.fillStyle=color;g.fillText(str,x,y,limit)}
+ text99('ROBOTLAB     /     COLL 100                                    '+(t.team||'SCENARIO MAP'),48,49,'bold 21px monospace','#00604d')
+ text99(t.title||'Robot delivery plan',48,110,'bold 46px Arial','#103c34')
+ text99(draft.width+' × '+draft.length+' m     /     '+draft.zones.length+' stations     /     '+draft.cargo.length+' crates     /     Start at '+draft.zones[draft.start].name,48,151,'23px Arial','#355b53')
+ g.drawImage(m,(width-m.width)/2,180)
+ const y=180+m.height
+ text99('Move '+t.crate+' from '+draft.zones[r.cargo.z].name+' to '+draft.zones[r.to].name,48,y+47,'bold 29px Arial','#0b433a')
+ g.fillStyle='#dc9e30';g.fillRect(48,y+74,40,8)
+ g.fillStyle='#19ab90';g.fillRect(285,y+74,40,8)
+ text99('To pickup',103,y+86,'22px Arial','#29463e')
+ text99('To delivery',340,y+86,'22px Arial','#29463e')
+ text99('Planned distance   '+r.total+' m',width-348,y+86,'bold 21px Arial','#29463e')
+ g.font="21px Arial";let line='',row=0
+ for(const ch of t.goal.replace(/\s+/g," ")){const next=line+ch;if(g.measureText(next).width>width-100||ch==='\n'){const cut=line.lastIndexOf(' ');const take=cut>line.length*.65&&ch!=='\n'?cut+1:line.length;text99(line.slice(0,take),48,y+136+row++*27,'21px Arial','#38564f');line=line.slice(take)}if(ch!=='\n')line+=ch}
+ text99(line,48,y+136+row*27,'21px Arial','#38564f')
+ c.toBlob(blob=>{if(blob)save99(blob,file99(t)+'.png');else $('status99').textContent='Image unavailable. Download JSON instead.'},'image/png')
+}
 $('importBtn').onclick=()=>$('file').click()
-$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>64000)throw Error('Use a layout JSON under 64 KB.');loadDraft(JSON.parse(await f.text()))}catch(err){$('toast').textContent=err.message}e.target.value=''}
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ try{
+  if(f.size>64000)throw Error('Use a layout JSON under 64 KB.')
+  const map=JSON.parse(await f.text())
+  if(!maps99.open)return
+  const err=check(map,true);if(err)throw Error(err)
+  store99();loadDraft(map);maps99.close();sheet();fit93()
+  note('Opened '+(map.project?.title||'layout')+'. Undo restores the previous layout.')
+ }catch(err){$('status99').textContent='Cannot open map. '+err.message}
+ e.target.value=''
+}
 $('apply').onclick=()=>{
  if(check(draft))return
  const routes=connections(draft),blocked=draft.zones.filter((q,i)=>!routes[i])
@@ -1402,7 +1507,7 @@ function parseText(s){
 }
 function dispatchMenus(){
  const old=$('itemPick').value
- opts($('itemPick'),items.map(o=>[o.id,o.id+' · '+names[o.z]]),old||($('count').value==='4'?'R2':items[0].id))
+ opts($('itemPick'),items.map(o=>[o.id,o.id+' · '+names[o.z]]),old||design.project?.crate||($('count').value==='4'?'R2':items[0].id))
  destMenus()
 }
 function destMenus(){
@@ -1410,7 +1515,7 @@ function destMenus(){
  if(!o)return
  const last=+$('dropPick').value
  const list=names.map((n,i)=>[i,n]).filter(([i])=>i&&i!==o.z&&at(i).length<3)
- opts($('dropPick'),list,last||($('count').value==='4'?4:2))
+ opts($('dropPick'),list,last||design.project?.to||($('count').value==='4'?4:2))
  $('go').disabled=$('play').disabled=!list.length||!!job
 }
 function dispatch(){
