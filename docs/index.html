@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RobotLab 11.5 · Scenario Designer</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RobotLab 11.6 · Scenario Designer</title>
 <style>
 *{box-sizing:border-box}body{background:#0b1015;color:#e7ecf1;margin:0;font:14px/1.45 system-ui,sans-serif;--line:#2d3741;--a:#71e4ce;--mut:#98a9bc;color-scheme:dark}header,nav,.row,form,footer,.bar{display:flex;align-items:center;gap:10px}header{height:62px;border-bottom:1px solid var(--line);padding:0 2.4%;background:#10171e}header b{font-size:17px;letter-spacing:-.5px}header svg{color:var(--a)}header span{color:#adbcc9;border-left:1px solid #455262;padding-left:16px;margin-left:7px}small,label,footer,.cam span,.cam i,.tag{font:11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1px;color:var(--mut)}.tag{color:var(--a);margin-left:auto}main{width:95.2%;max-width:1760px;margin:auto}nav{justify-content:space-between;margin:17px 0;flex-wrap:wrap}h1{font-size:clamp(20px,2vw,29px);letter-spacing:-.8px;font-weight:560;margin:0}h1 em{color:var(--mut);font-size:.62em;font-style:normal;font-weight:400;margin-left:9px}
 button,select,input{font:inherit;border:1px solid #394653;color:inherit;background:#1a242f;padding:8px 11px;border-radius:6px;min-width:0}button,select{cursor:pointer}button:hover:enabled{border-color:var(--a);color:var(--a)}button:disabled{opacity:.45;cursor:default}
@@ -699,6 +699,7 @@ const furniture={
  building:['Building',3.6,2.4],booth:['Gatehouse',2,1.6],parcel:['Parcel lockers',2,.8],hedge:['Planter',2.8,1],seat:['Park bench',2,.8],canopy:['Shelter',3,1.6],block:['Blank block',2,2],
  bed:['Patient bed',2.4,1.2],cart:['Supply cart',1.2,.8],screen:['Privacy screen',2,.4],locker:['Med cabinet',1.6,.8],
  books:['Bookshelf',2.8,.8],desk:['Study desk',2.4,1.8],kiosk:['Self checkout',1,.8],trolley:['Book cart',1.4,.8],
+ island:['Island bench',5.8,1.6],analyzer:['Analyzer',4,1.2],reagents:['Reagent shelf',3.2,.8],
  bench:['Lab bench',2.8,1.2],hood:['Fume hood',2,1.2],cabinet:['Safety cabinet',1.4,.8],sink:['Wash station',1.6,1]
 }
 const docks={gate:'Main gate',lobby:'Lobby',pharmacy:'Pharmacy',ward:'Ward desk',returns:'Book returns',sort:'Sorting',samples:'Sample intake',analysis:'Analysis'}
@@ -707,18 +708,31 @@ const kits={
  all:['zone','parking','wall','tank','rack','crate','block'],
  hospital:['pharmacy','ward','bed','cart','screen','locker','crate','wall','parking'],
  library:['returns','sort','books','desk','kiosk','trolley','crate','wall','parking'],
- chemistry:['samples','analysis','bench','hood','cabinet','sink','crate','wall','parking']
+ chemistry:['samples','analysis','island','reagents','analyzer','bench','hood','cabinet','sink','crate','wall','parking']
 }
 const isAsset=k=>Object.hasOwn(furniture,k),isDock=k=>Object.hasOwn(docks,k)
 kits.custom=['block','zone','building','canopy','booth','parcel','hedge','seat','desk','locker','kiosk','bench','rack','tank','wall','crate']
 function floor10(k){
- if(k==='chemistry')return {format:7,width:20,length:16,start:0,
- zones:[station('Home',-7,0),station('Intake',-6,-4),station('Analysis',6,4,2)],
- boxes:[{...ob('bench',1,-5.6,3,1.2),name:'Workbench'},{...ob('hood',6,-5.6,2,1.2),name:'Hood'},
- {...ob('sink',-6,5,1.6,1),name:'Wash area'},ob('cabinet',-2.6,5,1.4,.8),
- {...ob('wall',0,0,9.6,.6),name:'Partition'}],
- cargo:[{id:'S1',color:'green',z:1,s:1}],
- project:{title:'Chemistry lab',team:'',goal:'After the ID check, bring the sealed mock sample to the analyst.',crate:'S1',to:2}}
+ if(k==='chemistry'){
+  const lab=(kind,x,y,w,h,name,turn=0)=>({...ob(kind,x,y,w,h),turn,...(name?{name}:{})})
+  return {format:7,width:24,length:22,start:0,
+   zones:[station('Home',-9,6.8),station('Intake',-8.6,-2.4,3),station('Analysis',8.6,2.4,1)],
+   boxes:[
+    lab('island',-4.4,-5,5.8,1.6,'Workbench'),lab('island',4.4,-5,5.8,1.6,'Bench B'),
+    lab('island',-4.4,0,5.8,1.6,'Bench C',2),lab('island',4.4,0,5.8,1.6,'Bench D'),
+    lab('island',-4.4,5,5.8,1.6,'Bench E',2),lab('island',4.4,5,5.8,1.6,'Bench F',2),
+    lab('cabinet',-10,-9.8,1.4,.8),lab('hood',-7.6,-9.8,2.4,1.2,'Hood'),
+    lab('hood',-5,-9.8,2.4,1.2),lab('reagents',-1.8,-9.8,3.2,.8,'Reagents'),
+    lab('sink',1.4,-9.8,2.4,1.2),lab('analyzer',5,-9.8,4,1.2,'Instruments'),
+    lab('bench',9,-9.8,3.6,1.2),
+    lab('sink',-7.8,9.8,2.4,1.2,'Wash area',2),lab('bench',-4.6,9.8,3.6,1.2,null,2),
+    lab('analyzer',5,9.8,4,1.2,'Spectrometer',2),lab('reagents',9,9.8,3.2,.8,null,2),
+    lab('cabinet',-11,1.8,1,1.6,null,3),lab('cabinet',-11,3.6,1,1.6,null,3),
+    lab('bench',10.8,-5.8,1.2,3.2,null,1),lab('sink',10.8,-2.6,1.2,2.4,null,1)],
+   cargo:[{id:'S1',color:'green',z:1,s:1}],
+   project:{title:'Chemistry lab',team:'',goal:'After the ID check, take sealed mock sample S1 through the bench aisles to the analyst at Analysis.',crate:'S1',to:2}}
+ }
+
 
  if(k==='neighborhood'){
   const item=(kind,name,x,y)=>({...ob(kind,x,y,...furniture[kind].slice(1)),name})
@@ -752,6 +766,58 @@ function parts10(k,x,y,w,h,turn=0,real=false){
    put(i*.24,.46,.18,.455,.07,1.56,col)
    put(i*.055,.497,.88,.025,.006,.29,ink)
   }
+ }
+ if(['island','analyzer','reagents'].includes(k)){
+  const island=k==='island',rack=k==='reagents',n=island?6:4
+  put(0,0,0,.94,.82,.13,ink)
+  put(0,0,.13,.97,.9,.81,'728a94')
+  for(const s of island?[-1,1]:[1])for(let i=0;i<n;i++){
+   const X=((i+.5)/n-.5)*.96
+   put(X,s*.458,.15,.95/n,.034,.76,i%3?'dee8eb':'b7d4d9')
+   put(X,s*.48,.77,.42/n,.018,.037,dark)
+  }
+  put(0,0,.94,1,1,.085,'243c49')
+  if(rack||island){
+   const count=rack?3:2
+   for(const X of [-.455,0,.455])put(X,0,1.025,.018,.14,rack?1.16:.78,steel)
+   for(let l=0;l<count;l++){
+    const z=1.27+l*.39
+    put(0,0,z,.94,rack?.84:.24,.048,'d5e5ea')
+    put(0,rack?.41:.116,z,.94,.018,.052,'38858b')
+    if(!real)for(let j=0;j<10;j++){
+     if(island&&((j+2*l+Math.round(x+y))%4===0))continue
+     let X=(j-4.5)*.086
+     put(X,0,z+.05,.041,.145,.21,j%3?'965426':'89c5cb')
+     put(X,0,z+.26,.031,.11,.055,j%2?'255da1':'dedfd8')
+    }
+   }
+   if(island){
+    put(-.32,.29,1.025,.19,.32,.14,white)
+    put(-.32,.31,1.165,.105,.18,.035,'74a9b8')
+    put(-.32,.42,1.166,.07,.05,.025,ink)
+    put(.3,-.31,1.025,.16,.28,.15,'498ea1')
+    for(let j=0;j<6;j++)put(.24+j*.024,-.3,1.175,.016,.055,.125,j%2?'ef9f45':'51d3c2')
+    put(-.26,-.29,1.025,.21,.29,.025,white)
+    put(-.26,-.29,1.05,.18,.24,.014,ink)
+    put(-.26,-.14,1.05,.013,.03,.28,steel);put(-.26,-.21,1.33,.013,.17,.045,steel)
+   }
+  }else{
+   put(-.25,0,1.025,.37,.77,.49,white)
+   put(-.25,-.05,1.515,.32,.58,.06,'6c9cab')
+   put(-.25,.39,1.13,.24,.021,.23,ink)
+   put(-.28,.41,1.17,.14,.018,.14,'50baba')
+   for(let j=0;j<3;j++){
+    let z=1.025+j*.29
+    put(.09,-.06,z,.21,.68,.28,'e0e5e6')
+    put(.09,.29,z+.11,.17,.04,.07,j===1?aqua:steel)
+   }
+   put(.336,-.12,1.025,.07,.09,.4,steel)
+   put(.336,-.09,1.305,.216,.08,.53,ink)
+   put(.336,-.04,1.34,.2,.025,.46,'316985')
+   for(let j=0;j<7;j++)put(.258+j*.025,-.02,1.39,.014,.015,.04+.22*Math.abs(sin(j*2)),aqua)
+   put(.334,.28,1.025,.19,.21,.04,ink)
+  }
+  return parts
  }
  if(k==='building'||k==='booth'){
   const n=1
@@ -892,13 +958,13 @@ function vessels115(o){
  const first=faces.length
  const w=o.turn%2?o.h:o.w,h=o.turn%2?o.w:o.h
  const F=(x,y,z,r,a,b,c)=>tube([x*w,y*h,z],[x*w,y*h,z+a],r,c,12,b)
- if(o.kind==='bench'||o.kind==='hood'){
+ if(o.kind==='bench'||o.kind==='hood'||o.kind==='island'){
   for(let j=0;j<2;j++){
    const x=.12+j*.155,y=.1+j*.09,r=Math.min(w*.066,h*.095)*(1-j*.19)
-   F(x,y,1.09,r,.105,r*.82,j?'cf8739':'1c96ae')
-   F(x,y,1.195,r*.82,.14,r*.32,'b6dae1')
-   F(x,y,1.335,r*.32,.115,r*.32,'d7edf1')
-   F(x,y,1.45,r*.41,.02,r*.41,'85becd')
+   F(x,o.kind==='island'?y+.14:y,o.kind==='island'?1.025:1.09,r,o.kind==='island'?.17:.105,r*.82,j?'cf8739':'1c96ae')
+   F(x,o.kind==='island'?y+.14:y,1.195,r*.82,.14,r*.32,'b6dae1')
+   F(x,o.kind==='island'?y+.14:y,1.335,r*.32,.115,r*.32,'d7edf1')
+   F(x,o.kind==='island'?y+.14:y,1.45,r*.41,.02,r*.41,'85becd')
   }
  }
  if(o.kind==='bench')for(let i=-2;i<=2;i++){
@@ -911,6 +977,22 @@ function vessels115(o){
  convert(first,(o.turn||0)*pi/2,o.x,o.y)
 }
 
+function islandGlass116(o){
+ const first=faces.length,rack=o.kind==='reagents'
+ const w=o.turn%2?o.h:o.w,h=o.turn%2?o.w:o.h
+ for(let l=0;l<(rack?3:2);l++)for(let j=0;j<10;j++){
+  if(!rack&&((j+2*l+Math.round(o.x+o.y))%4===0))continue
+  const X=(j-4.5)*.086*w,z=1.318+l*.39,r=Math.min(.09,w*.03,h*.09)
+  const bottle=(a,b,s,c)=>tube([X,0,z+a],[X,0,z+b],r*s,c,8)
+  const shoulder=.155+.022*((j*3+l)%4)
+  bottle(0,shoulder,1,(j+l)%3?'965125':'80b9c5')
+  bottle(.062,.147,1.02,'f9f7ed')
+  bottle(shoulder,shoulder+.052,.68,(j+l)%2?'2454a2':'e2d3bb')
+ }
+ convert(first,(o.turn||0)*pi/2,o.x,o.y)
+ if(!rack)vessels115(o)
+}
+
 function sample(v='4'){
  if(v==='chain112'){
   const L=sample('two11');L.zones[3].name='Bay 3'
@@ -918,7 +1000,7 @@ function sample(v='4'){
   return L
  }
  if(v==='two11'){
-  const L=floor10('chemistry');L.zones.push(station('Analysis 2',1.6,3.8,2));return L
+  const L=floor10('chemistry');L.zones.push(station('Analysis 2',0,7.4,2));return L
  }
  if(['hospital','library','chemistry','neighborhood'].includes(v))return floor10(v)
  if(v==='kit')return {"format": 7, "width": 20, "length": 14, "start": 0, "zones": [{"name": "Home", "x": -7, "y": 4, "d": 0}, {"name": "Bay 1", "x": -6, "y": -2.8, "d": 0}, {"name": "Bay 2", "x": 6, "y": -2.8, "d": 0}], "boxes": [{"kind": "wall", "x": 0, "y": -3, "w": 3.2, "h": 0.6}, {"kind": "rack", "x": -4, "y": 3, "w": 3.2, "h": 1.2}, {"kind": "tank", "x": 4, "y": 2, "w": 2, "h": 2}], "cargo": [{"id": "K1", "z": 1, "s": 1, "color": "green"}]}
@@ -1144,7 +1226,7 @@ for(let i=1;i<names.length;i++){
 for(let o of design.boxes){
  const {x:a,y:b,w,h}=o
  if(isAsset(o.kind)){for(const part of parts10(o.kind,a,b,w,h,o.turn,true))box(...part)
- if(['bench','hood'].includes(o.kind))vessels115(o)}else if(o.kind==='tank'){
+ if(['bench','hood'].includes(o.kind))vessels115(o);if(['island','reagents'].includes(o.kind))islandGlass116(o)}else if(o.kind==='tank'){
  box(a,b,0,w,h,.18,'2a3c46')
  let n=Math.max(1,Math.floor(Math.max(w,h)/Math.min(w,h))),r=Math.min(w,h)*.39
  for(let i=0;i<n;i++){
@@ -1443,7 +1525,7 @@ function camera(kind,aspect){
  if(kind==='top')return cam([0,0,14],[0,0,0],aspect,54,true)
  if(['front','left','right','rear'].includes(kind)){
  const a=angle+({front:0,left:-pi/2,right:pi/2,rear:pi})[kind]
- if(kind==='front'&&loc>=names.length&&next===null&&design.boxes.some(o=>o.name?.trim()===place113(loc)&&['bench','hood','sink'].includes(o.kind))){
+ if(kind==='front'&&loc>=names.length&&next===null&&design.boxes.some(o=>o.name?.trim()===place113(loc)&&['bench','hood','sink','island','analyzer','reagents'].includes(o.kind))){
   return cam(world(0,.91,1.93,a),world(0,2.55,1.24,a),aspect,Math.min(90,Math.max(53,2*Math.atan(1.06/aspect)*180/pi)))
  }
  return cam(world(kind==='front'?pan:0,.79,1.37,a),world(0,2,.64,a),aspect,84)
@@ -2376,7 +2458,7 @@ function approach113(i){
    if(safe(q,blocks))candidates.push(q)
   }
  }
- const inspect=['bench','hood','sink'].includes(o.kind)
+ const inspect=['bench','hood','sink','island','analyzer','reagents'].includes(o.kind)
  const orientation=(o.turn||0)*pi/2
  const front=[-sin(orientation),cos(orientation)]
  const gap=(Math.abs(front[0])*o.w+Math.abs(front[1])*o.h)/2+2

@@ -1,4 +1,4 @@
-# RobotLab 11.5 | Scenario Designer
+# RobotLab 11.6 | Scenario Designer
 
 ## Save a layout
 
@@ -21,9 +21,9 @@ Orange shows the pickup path, green the first delivery and purple the onward tri
 Open docs/index.html in a WebGL 2 browser. The editor opens directly on the chemistry teaching lab. The lab is a fictional floor plan for a classroom simulation. No real sample, chemical handling or physical robot is involved.
 
 1. Read the task. The analyst needs a sealed mock sample after the intake team checks its ID. The operator decides when the box is ready.
-2. Find Home, Intake and Analysis on the 20 × 16 m floor. A partition separates the receiving and work areas. The robot must leave clearance around the partition and equipment. Orange connects the start to pickup and green connects pickup to delivery.
+2. Find Home, Intake and Analysis on the 24 × 22 m floor. Six double-sided benches form two cross aisles and a central passage. The robot must leave clearance around the partition and equipment. Orange connects the start to pickup and green connects pickup to delivery.
 3. Predict the path, then choose Run delivery. Observe pickup, movement and release. The mission thread reports simulated travel and time. For a close-up choose Arm detail.
-4. Reopen Menu → Edit layout. Suppose staff need to extend a work area. Move the partition to the left so the west aisle narrows. Does the robot use the other end? Record the new distance and explain the difference. A red mark indicates an access or layout problem. Undo restores the previous edit.
+4. Reopen Menu → Edit layout. Suppose a team needs more work space. Extend Bench C eastward by increasing its width from 5.8 m to 7.0 m and changing its X position from −4.4 to −3.8 m. Can the robot still use the central passage? Record the new distance and explain the difference. A red mark indicates an access or layout problem. Undo restores the previous edit.
 
 ## Compare destinations
 
@@ -35,7 +35,7 @@ Use New map for a blank floor or select an example and press Load. Place two sta
 
 ## Option A | GitHub Pages
 
-Publish docs/index.html as v11.5.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
+Publish docs/index.html as v11.6.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
 
 ## Option B | Classroom LAN
 
@@ -59,5 +59,7 @@ A paired phone submits edits for computer review. After approval tap Move on the
 Use npm ci and npm run build. The generated docs/index.html contains the application and notices. Public Pages pairing and physical phones should be tested on the classroom network.
 
 ## Chemistry lab visuals
+
+The default room is a teaching simulation. Island bench, Reagent shelf and Analyzer are movable components in the Chemistry lab kit. Use Go to Bench D to see an island up close. The original sparse layout remains available in examples/Compact.json.
 
 Maps with a fume hood or a title containing Chemistry or Chemical Lab use the laboratory finish. Try Go to Workbench and Go to Hood separately. The robot prefers the front of named benches, sinks and hoods when accessible. The equipment is illustrative. The editor and exported maps use simplified geometry.

@@ -1,73 +1,213 @@
 {
   "format": 7,
-  "width": 20,
-  "length": 16,
+  "width": 24,
+  "length": 22,
   "start": 0,
   "zones": [
     {
       "name": "Home",
-      "x": -7,
-      "y": 0,
+      "x": -9,
+      "y": 6.8,
       "d": 0
     },
     {
       "name": "Intake",
-      "x": -6,
-      "y": -4,
-      "d": 0
+      "x": -8.6,
+      "y": -2.4,
+      "d": 3
     },
     {
       "name": "Analysis",
-      "x": 6,
-      "y": 4,
-      "d": 2
+      "x": 8.6,
+      "y": 2.4,
+      "d": 1
     },
     {
       "name": "Analysis 2",
-      "x": 1.6,
-      "y": 3.8,
+      "x": 0,
+      "y": 7.4,
       "d": 2
     }
   ],
   "boxes": [
     {
-      "kind": "bench",
-      "x": 1,
-      "y": -5.6,
-      "w": 3,
-      "h": 1.2,
+      "kind": "island",
+      "x": -4.4,
+      "y": -5,
+      "w": 5.8,
+      "h": 1.6,
+      "turn": 0,
       "name": "Workbench"
     },
     {
-      "kind": "hood",
-      "x": 6,
-      "y": -5.6,
-      "w": 2,
-      "h": 1.2,
-      "name": "Hood"
+      "kind": "island",
+      "x": 4.4,
+      "y": -5,
+      "w": 5.8,
+      "h": 1.6,
+      "turn": 0,
+      "name": "Bench B"
     },
     {
-      "kind": "sink",
-      "x": -6,
+      "kind": "island",
+      "x": -4.4,
+      "y": 0,
+      "w": 5.8,
+      "h": 1.6,
+      "turn": 2,
+      "name": "Bench C"
+    },
+    {
+      "kind": "island",
+      "x": 4.4,
+      "y": 0,
+      "w": 5.8,
+      "h": 1.6,
+      "turn": 0,
+      "name": "Bench D"
+    },
+    {
+      "kind": "island",
+      "x": -4.4,
       "y": 5,
-      "w": 1.6,
-      "h": 1,
-      "name": "Wash area"
+      "w": 5.8,
+      "h": 1.6,
+      "turn": 2,
+      "name": "Bench E"
+    },
+    {
+      "kind": "island",
+      "x": 4.4,
+      "y": 5,
+      "w": 5.8,
+      "h": 1.6,
+      "turn": 2,
+      "name": "Bench F"
     },
     {
       "kind": "cabinet",
-      "x": -2.6,
-      "y": 5,
+      "x": -10,
+      "y": -9.8,
       "w": 1.4,
-      "h": 0.8
+      "h": 0.8,
+      "turn": 0
     },
     {
-      "kind": "wall",
-      "x": 0,
-      "y": 0,
-      "w": 9.6,
-      "h": 0.6,
-      "name": "Partition"
+      "kind": "hood",
+      "x": -7.6,
+      "y": -9.8,
+      "w": 2.4,
+      "h": 1.2,
+      "turn": 0,
+      "name": "Hood"
+    },
+    {
+      "kind": "hood",
+      "x": -5,
+      "y": -9.8,
+      "w": 2.4,
+      "h": 1.2,
+      "turn": 0
+    },
+    {
+      "kind": "reagents",
+      "x": -1.8,
+      "y": -9.8,
+      "w": 3.2,
+      "h": 0.8,
+      "turn": 0,
+      "name": "Reagents"
+    },
+    {
+      "kind": "sink",
+      "x": 1.4,
+      "y": -9.8,
+      "w": 2.4,
+      "h": 1.2,
+      "turn": 0
+    },
+    {
+      "kind": "analyzer",
+      "x": 5,
+      "y": -9.8,
+      "w": 4,
+      "h": 1.2,
+      "turn": 0,
+      "name": "Instruments"
+    },
+    {
+      "kind": "bench",
+      "x": 9,
+      "y": -9.8,
+      "w": 3.6,
+      "h": 1.2,
+      "turn": 0
+    },
+    {
+      "kind": "sink",
+      "x": -7.8,
+      "y": 9.8,
+      "w": 2.4,
+      "h": 1.2,
+      "turn": 2,
+      "name": "Wash area"
+    },
+    {
+      "kind": "bench",
+      "x": -4.6,
+      "y": 9.8,
+      "w": 3.6,
+      "h": 1.2,
+      "turn": 2
+    },
+    {
+      "kind": "analyzer",
+      "x": 5,
+      "y": 9.8,
+      "w": 4,
+      "h": 1.2,
+      "turn": 2,
+      "name": "Spectrometer"
+    },
+    {
+      "kind": "reagents",
+      "x": 9,
+      "y": 9.8,
+      "w": 3.2,
+      "h": 0.8,
+      "turn": 2
+    },
+    {
+      "kind": "cabinet",
+      "x": -11,
+      "y": 1.8,
+      "w": 1,
+      "h": 1.6,
+      "turn": 3
+    },
+    {
+      "kind": "cabinet",
+      "x": -11,
+      "y": 3.6,
+      "w": 1,
+      "h": 1.6,
+      "turn": 3
+    },
+    {
+      "kind": "bench",
+      "x": 10.8,
+      "y": -5.8,
+      "w": 1.2,
+      "h": 3.2,
+      "turn": 1
+    },
+    {
+      "kind": "sink",
+      "x": 10.8,
+      "y": -2.6,
+      "w": 1.2,
+      "h": 2.4,
+      "turn": 1
     }
   ],
   "cargo": [
@@ -81,7 +221,7 @@
   "project": {
     "title": "Chemistry lab",
     "team": "",
-    "goal": "After the ID check, bring the sealed mock sample to the analyst.",
+    "goal": "After the ID check, take sealed mock sample S1 through the bench aisles to the analyst at Analysis.",
     "crate": "S1",
     "to": 2
   }
