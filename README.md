@@ -1,4 +1,8 @@
-# RobotLab 11.3 | Scenario Designer
+# RobotLab 11.4 | Scenario Designer
+
+## Save a layout
+
+Press Save or Ctrl/Cmd + S to replace the single local map in this browser. Open Map files → Restore local map to recover it. On phones, open Settings first. Download JSON for a portable copy. Save keeps the current assignment. To include a preview route, choose Use destination before saving. Saving does not run a task or send a layout.
 
 ## Travel without cargo
 
@@ -31,7 +35,7 @@ Use New map for a blank floor or select an example and press Load. Place two sta
 
 ## Option A | GitHub Pages
 
-Publish docs/index.html as v11-3.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
+Publish docs/index.html as v11-4.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
 
 ## Option B | Classroom LAN
 

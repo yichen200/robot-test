@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RobotLab 11.3 · Scenario Designer</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RobotLab 11.4 · Scenario Designer</title>
 <style>
 *{box-sizing:border-box}body{background:#0b1015;color:#e7ecf1;margin:0;font:14px/1.45 system-ui,sans-serif;--line:#2d3741;--a:#71e4ce;--mut:#98a9bc;color-scheme:dark}header,nav,.row,form,footer,.bar{display:flex;align-items:center;gap:10px}header{height:62px;border-bottom:1px solid var(--line);padding:0 2.4%;background:#10171e}header b{font-size:17px;letter-spacing:-.5px}header svg{color:var(--a)}header span{color:#adbcc9;border-left:1px solid #455262;padding-left:16px;margin-left:7px}small,label,footer,.cam span,.cam i,.tag{font:11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1px;color:var(--mut)}.tag{color:var(--a);margin-left:auto}main{width:95.2%;max-width:1760px;margin:auto}nav{justify-content:space-between;margin:17px 0;flex-wrap:wrap}h1{font-size:clamp(20px,2vw,29px);letter-spacing:-.8px;font-weight:560;margin:0}h1 em{color:var(--mut);font-size:.62em;font-style:normal;font-weight:400;margin-left:9px}
 button,select,input{font:inherit;border:1px solid #394653;color:inherit;background:#1a242f;padding:8px 11px;border-radius:6px;min-width:0}button,select{cursor:pointer}button:hover:enabled{border-color:var(--a);color:var(--a)}button:disabled{opacity:.45;cursor:default}
@@ -273,7 +273,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <div class="example99"><button id="saveDraft">Save locally</button><button id="restoreDraft">Restore local map</button></div>
 <div id="toast" role="status"></div><button id="importBtn">Open a JSON map</button><input id="file" hidden type="file" accept=".json,application/json">
 </dialog><!--POCKET--><dialog id="confirm95" aria-labelledby="question95"><h2 id="question95">Discard layout changes?</h2><p>The simulator will keep its current layout.</p><div class="row"><button id="stay95" autofocus>Keep editing</button><button id="leave95">Discard &amp; close</button></div></dialog>
-<div class="row head"><h2>Scenario Designer</h2><button id="files99">Map files</button><button id="undo">Undo</button><button id="closeEdit">Discard</button><button class="accent" id="apply">Apply &amp; reset</button><button class="x95" id="closeStudio" title="Close layout studio" aria-label="Close layout studio">×</button></div>
+<div id="saved114" hidden><span role="status" id="note114"></span><button id="copy114">Download JSON</button><button aria-label="Close save message" id="dismiss114">×</button></div><div class="row head"><h2>Scenario Designer</h2><button id="files99">Map files</button><button id="undo">Undo</button><button id="closeEdit">Discard</button><button id="quick114" title="Save on this browser (Ctrl or Cmd + S)">Save</button><button class="accent" id="apply">Apply &amp; reset</button><button class="x95" id="closeStudio" title="Close layout studio" aria-label="Close layout studio">×</button></div>
 <div class="studioBody"><div id="sheetHead95"><button id="pDone">Done</button><button id="mobileFiles99">Map files</button><button class="x95" id="sheetClose" title="Close panel" aria-label="Close panel">×</button></div><div class="kit">
 <small>01 / SITE</small>
 <div class="pair"><label>Width · m<input type="number" id="sizeX" min="10" max="24" step=".2"></label><label>Length · m<input type="number" id="sizeY" min="10" max="24" step=".2"></label></div>
@@ -1336,7 +1336,34 @@ board.onpointermove=e=>{
 }
 board.onpointerup=board.onlostpointercapture=board.onpointercancel=()=>{if(dragItem){dragItem=null;properties()}}
 
-$('saveDraft').onclick=()=>{try{store99();if(check(draft,true))throw Error(check(draft,true));localStorage.setItem('vc-layout-7',JSON.stringify(draft));$('toast').textContent='Saved on this browser.'}catch(e){$('toast').textContent=e.message}}
+let timer114
+function save114(){
+ if(maps99.open)store99()
+ const issue=check(draft,true)
+ let msg=issue
+ const snapshot=JSON.stringify(draft,null,2),name=file99(draft.project||{})+'.json'
+ if(!issue){
+  try{
+   localStorage.setItem('vc-layout-7',snapshot)
+   msg='Saved in this browser.'+(route11?.alt?' Preview excluded.':'')
+  }catch{msg='Browser storage unavailable. Download JSON to keep a copy.'}
+ }
+ if(maps99.open){$('toast').textContent=msg;return}
+ $('note114').textContent=msg
+ $('copy114').hidden=!!issue
+ $('copy114').onclick=()=>save99(new Blob([snapshot],{type:'application/json'}),name)
+ $('saved114').hidden=false
+ clearTimeout(timer114)
+ timer114=setTimeout(()=>$('saved114').hidden=true,6500)
+}
+$('quick114').onclick=$('mobile114').onclick=$('saveDraft').onclick=save114
+$('dismiss114').onclick=()=>$('saved114').hidden=true
+$('studio').addEventListener('close',()=>$('saved114').hidden=true)
+$('studio').addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&!e.shiftKey&&!e.altKey){
+  e.preventDefault();if(!e.repeat)save114()
+ }
+},true)
 $('restoreDraft').onclick=()=>{try{let l=localStorage.getItem('vc-layout-7')||localStorage.getItem('vc-layout-6');if(!l)throw Error('No saved layout here.');loadDraft(JSON.parse(l));maps99.close();sheet();fit93()}catch(e){$('toast').textContent=e.message}}
 const maps99=$('maps99')
 function plan99(){

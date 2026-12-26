@@ -335,3 +335,12 @@
 #studio #route111 .green111{border-color:#00775d}
 #studio #route111 .blue111{border-color:#1667ae;border-bottom-style:dashed}
 #studio #route111 .purple112{border-color:#8346bf} #studio #more112[hidden]{display:none!important}
+#studio #quick114,#studio.hand #pocket #mobile114{background:#e6f4ed;color:#005341;border:1px solid #8bb6a6;font-weight:650}
+#studio.hand #pocket .pHead :is(#mobile114,#pMap){min-width:46px;padding:6px;font-size:14px}
+#studio.hand .pHead{gap:5px}
+#studio.hand .pHead div{min-width:0}
+#studio.hand .pHead div>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#studio #saved114:not([hidden]){position:absolute;z-index:300;top:75px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:8px 10px;background:#103e35;color:white;border-radius:9px;box-shadow:0 4px 20px #0003;font:14px/1.4 system-ui}
+#studio #saved114 button{background:transparent;border:0;color:white;white-space:nowrap;padding:6px;text-decoration:underline;font-size:13px}
+#studio #saved114 #dismiss114{font-size:22px;text-decoration:none}
+#studio #saved114 [hidden]{display:none}
