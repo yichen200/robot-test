@@ -115,7 +115,7 @@
  #studio.hand #pStatus{grid-row:3;display:block;font-size:11px;max-height:37px;padding:3px;line-height:1.25}
  #studio.hand #pBottom{grid-row:4;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:4px}
  #studio.hand #pocket #pBottom button{min-height:38px;padding:4px}
- #studio.hand #pSave{grid-column:1/-1;grid-row:2}
+ #studio.hand #pSave{grid-column:1;grid-row:1} #studio.hand #pTools{grid-column:2;grid-row:1}
  #studio.hand #pView,#studio.hand #pRail{flex-direction:column;top:7px;gap:0}
  #studio.hand #pView{left:6px}
  #studio.hand #pRail{right:6px}
@@ -304,3 +304,9 @@
 #studio.desk94 #cards button{padding:3px 1px}
 #studio.desk94 .kit{padding:12px}
 #studio.desk94 .kit #groups{position:sticky;top:-12px;background:white;z-index:1}
+#studio #selected103{font:600 19px system-ui;margin:.5rem 0;color:#164c40}
+#studio #advanced103{border-top:1px solid #dce3de;margin-top:18px;padding:12px 0}
+#studio #advanced103 summary{cursor:pointer;font:600 15px system-ui;color:#15594c;padding:6px 0}
+#studio #hint[data-error=true],#studio.hand #pStatus.bad{color:#fff4f4;background:#8e2031;border-radius:4px;padding:5px 8px;max-height:none}
+#studio #pBottom{grid-template-columns:1fr auto}
+#studio #toast:empty{display:none}

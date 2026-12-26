@@ -1,35 +1,26 @@
 {
-  "format": 6,
+  "format": 7,
+  "width": 20,
+  "length": 16,
+  "start": 0,
   "zones": [
     {
       "name": "Home",
-      "x": -3.8,
-      "y": 2.6,
+      "x": -7,
+      "y": 0,
       "d": 0
     },
     {
-      "name": "Receiving",
-      "x": -3.6,
-      "y": 4.8,
+      "name": "Pharmacy",
+      "x": -6,
+      "y": -4,
+      "d": 0
+    },
+    {
+      "name": "Ward desk",
+      "x": 6,
+      "y": 4,
       "d": 2
-    },
-    {
-      "name": "Clean lab",
-      "x": 3.6,
-      "y": -5.4,
-      "d": 0
-    },
-    {
-      "name": "Packing",
-      "x": 3.6,
-      "y": 4.8,
-      "d": 2
-    },
-    {
-      "name": "Storage",
-      "x": -3.6,
-      "y": -5.4,
-      "d": 0
     }
   ],
   "boxes": [
@@ -37,45 +28,37 @@
       "kind": "wall",
       "x": 0,
       "y": 0,
-      "w": 13,
-      "h": 0.8
+      "w": 0.8,
+      "h": 14
     },
     {
-      "kind": "rack",
-      "x": -5.6,
-      "y": -2.8,
-      "w": 1.2,
-      "h": 3
+      "kind": "bed",
+      "x": -6,
+      "y": 4,
+      "w": 2.4,
+      "h": 1.2
     },
     {
-      "kind": "tank",
-      "x": 0.2,
-      "y": -4.2,
-      "w": 2,
-      "h": 3
-    },
-    {
-      "kind": "rack",
-      "x": 0.4,
-      "y": 4.8,
-      "w": 1.2,
-      "h": 2
+      "kind": "bed",
+      "x": -6,
+      "y": 6,
+      "w": 2.4,
+      "h": 1.2
     }
   ],
   "cargo": [
     {
-      "id": "S1",
+      "id": "M1",
       "color": "green",
       "z": 1,
       "s": 1
-    },
-    {
-      "id": "K2",
-      "color": "yellow",
-      "z": 4,
-      "s": 0
     }
   ],
-  "start": 0,
-  "blind": false
+  "project": {
+    "title": "Hospital supplies",
+    "goal": "",
+    "team": "",
+    "crate": "M1",
+    "to": 2
+  }
 }

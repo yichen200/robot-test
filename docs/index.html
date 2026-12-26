@@ -375,7 +375,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
  #studio.hand #pStatus{grid-row:3;display:block;font-size:11px;max-height:37px;padding:3px;line-height:1.25}
  #studio.hand #pBottom{grid-row:4;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:4px}
  #studio.hand #pocket #pBottom button{min-height:38px;padding:4px}
- #studio.hand #pSave{grid-column:1/-1;grid-row:2}
+ #studio.hand #pSave{grid-column:1;grid-row:1} #studio.hand #pTools{grid-column:2;grid-row:1}
  #studio.hand #pView,#studio.hand #pRail{flex-direction:column;top:7px;gap:0}
  #studio.hand #pView{left:6px}
  #studio.hand #pRail{right:6px}
@@ -564,6 +564,12 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 #studio.desk94 #cards button{padding:3px 1px}
 #studio.desk94 .kit{padding:12px}
 #studio.desk94 .kit #groups{position:sticky;top:-12px;background:white;z-index:1}
+#studio #selected103{font:600 19px system-ui;margin:.5rem 0;color:#164c40}
+#studio #advanced103{border-top:1px solid #dce3de;margin-top:18px;padding:12px 0}
+#studio #advanced103 summary{cursor:pointer;font:600 15px system-ui;color:#15594c;padding:6px 0}
+#studio #hint[data-error=true],#studio.hand #pStatus.bad{color:#fff4f4;background:#8e2031;border-radius:4px;padding:5px 8px;max-height:none}
+#studio #pBottom{grid-template-columns:1fr auto}
+#studio #toast:empty{display:none}
 </style>
 <dialog id="studio"><div id="reviewNote" hidden style="background:#ffe6b0;padding:10px;text-align:center">Phone layout · Review the floor, then Apply &amp; reset or Discard.</div><dialog id="maps99" aria-labelledby="mapHeading99">
 <div class="title99"><h2 id="mapHeading99">Map files</h2><button class="x95" id="close99" aria-label="Close map files">×</button></div>
@@ -576,7 +582,8 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <p id="status99" role="status"></p>
 <div class="example99"><button id="export" class="accent">Download JSON</button><button id="png99">Download PNG</button></div>
 <p>JSON reopens in RobotLab. Scene images include the entire floor, even when zoomed in.</p>
-<button id="importBtn">Open a JSON map</button><input id="file" hidden type="file" accept=".json,application/json">
+<div class="example99"><button id="saveDraft">Save locally</button><button id="restoreDraft">Restore local map</button></div>
+<div id="toast" role="status"></div><button id="importBtn">Open a JSON map</button><input id="file" hidden type="file" accept=".json,application/json">
 </dialog><div id="pocket">
 <div class="pHead"><button id="pClose" aria-label="Close layout studio" title="Close layout studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div><strong>Layout studio</strong><small id="pSize"></small></div><button id="pMap">Floor size</button></div>
 <div id="world">
@@ -587,7 +594,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 </div>
 <div id="pStatus" role="status"></div>
 <div id="shelf"><div id="groups"><select id="kit10" aria-label="Component collection"><option value="all">Basics</option><option value="custom">Custom shapes</option><option value="neighborhood">Neighborhood</option><option value="hospital">Hospital</option><option value="library">Library</option><option value="chemistry">Chemistry lab</option></select></div><div id="cards"></div></div>
-<div id="pBottom"><button id="pPreview">Route</button><button class="accent" id="pSave">Apply layout</button><button id="pTools">Settings</button></div>
+<div id="pBottom"><button class="accent" id="pSave">Apply layout</button><button id="pTools">Settings</button></div>
 </div>
 <dialog id="confirm95" aria-labelledby="question95"><h2 id="question95">Discard layout changes?</h2><p>The simulator will keep its current layout.</p><div class="row"><button id="stay95" autofocus>Keep editing</button><button id="leave95">Discard &amp; close</button></div></dialog>
 <div class="row head"><h2>Layout studio</h2><button id="files99">Map files</button><button id="undo">Undo</button><button id="closeEdit">Discard</button><button class="accent" id="apply">Apply &amp; reset</button><button class="x95" id="closeStudio" title="Close layout studio" aria-label="Close layout studio">×</button></div>
@@ -604,15 +611,11 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <div class="stage7"><div class="desktopBar"><div id="readout"></div><button id="blue94">Blueprint</button></div><div class="mapHolder"><canvas id="board" width="840" height="1128" aria-label="Interactive facility plan"></canvas></div><div id="hint" role="status"></div></div>
 <div class="controls">
 
-<hr><small>03 &nbsp; / &nbsp; SELECTED OBJECT</small>
-<div class="row"><select id="objects" aria-label="Object"></select><button id="rotate">Rotate ↻</button><button id="remove">Delete</button></div>
+<small>03 / SELECTED OBJECT</small><h3 id="selected103"></h3>
+<div class="row"><button id="rotate">Rotate ↻</button><button id="remove">Delete</button></div>
 <div id="properties"></div>
-<hr><small>04 &nbsp; / &nbsp; TEST ROUTE</small>
-<div class="row"><select id="origin" aria-label="Route origin"></select>→<select id="target" aria-label="Route destination"></select></div>
-<label><input id="clearance" type="checkbox" checked> Show robot clearance</label>
-<div id="diagnosis" role="status"></div>
-<div class="row"><button id="saveDraft">Save locally</button><button id="restoreDraft">Restore</button></div>
-<div id="toast"></div>
+<details id="advanced103"><summary>Advanced</summary><div id="coordinates103"></div>
+<label><input id="clearance" type="checkbox"> Show robot clearance</label></details>
 </div></div>
 </dialog>
 <main id="lab"><nav><h1>RobotLab <em>Facility simulator</em></h1><div class="row"><button id="openChat">Missions</button><button id="pair">Pair phone</button><button id="edit">Edit layout</button><select id="count" aria-label="Scenario"><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option><option value="custom" disabled>My layout</option><option value="4">Lab transfer · R2 in A</option><option value="2">Two red crates</option><option value="1">Single red crate</option><option value="0">Missing red crate</option><option value="3">Obstructed camera</option></select><button id="reset">↺ Reset</button><button id="showGuide">Guide</button></div></nav>
@@ -845,7 +848,7 @@ function clearLine(a,b,B){
  return true
 }
 // A* on a 20 cm lattice. Check complete segments, including diagonals and shortcut edges.
-function path(a,b,B=blocks){
+function path(a,b,B=blocks,diagnostic=false){
  if(!safe(a,B)||!safe(b,B))return null
  if(clearLine(a,b,B))return dist(a,b)<1e-6?[a]:[a,b]
  const key=([u,v])=>Math.round(u*5)+62+125*(Math.round(v*5)+62),start=key(a),goal=key(b)
@@ -858,15 +861,21 @@ function path(a,b,B=blocks){
  let k=pop();if(closed[k])continue;closed[k]=1
  if(k===goal){
  let pts=[b];while(k!==start){k=prev[k];pts.push(point(k))}
- pts.reverse();let out=[a]
+ pts.reverse();if(diagnostic)return pts;let out=[a]
  for(let i=0;i<pts.length-1;){let j=pts.length-1;while(j>i+1&&!clearLine(pts[i],pts[j],B))j--;out.push(pts[j]);i=j}
  return out
  }
  const p=point(k)
  for(let delta of [1,-1,125,-125,124,-124,126,-126]){
  let j=k+delta;if(closed[j])continue
- const q=point(j),cost=g[k]+dist(p,q)
- if(cost>=g[j]||!safe(q,B)||!clearLine(p,q,B))continue
+ const q=point(j)
+ let cost=g[k]+dist(p,q)
+ if(cost>=g[j])continue
+ if(diagnostic){
+  if(Math.abs(q[0])>B.mx||Math.abs(q[1])>B.my)continue
+  if(!clearLine(p,q,B))cost+=100
+  if(cost>=g[j])continue
+ }else if(!safe(q,B)||!clearLine(p,q,B))continue
  g[j]=cost;prev[j]=k;push(j,cost+dist(q,b))
  }
  }
@@ -1362,7 +1371,7 @@ function errorGL(e){$('warn').hidden=false;$('warn').textContent=String(e);conso
 const zoneIndex=()=>selected<draft.zones.length
 const current=()=>zoneIndex()?draft.zones[selected]:draft.boxes[selected-draft.zones.length]
 const board=$('board'),G=board.getContext('2d')
-let undo=[],testRoute=null
+let undo=[]
 function label(g,t,x,y,color,size=18,w=180){
  g.font='600 '+size+'px Arial,sans-serif';g.textBaseline='middle';g.textAlign='center';g.fillStyle=color;g.fillText(t,x,y,w)
 }
@@ -1415,6 +1424,7 @@ function plot(g,L,small=false,paths=[],printing=false){
  })
  if(small){g.translate(X(x),Y(y));g.rotate(angle);g.fillStyle='#fff';g.beginPath();g.moveTo(0,-16);g.lineTo(11,12);g.lineTo(0,7);g.lineTo(-11,12);g.fill()}
  else label(g,'N ↑',32,29,'#a2c4d7',19)
+ if(!printing&&!small&&L===draft)warningOverlay103(g,(a,b)=>[X(a),Y(b)],20)
  g.restore()
 }
 function mini(){
@@ -1426,26 +1436,92 @@ function opts(node,list,index=0){
  for(let [v,label] of list){let o=document.createElement('option');o.value=v;o.textContent=label;node.append(o)}
  node.value=String(index);if(node.selectedIndex<0)node.selectedIndex=0
 }
-function feedback(){
- const err=check(draft),a=draft.zones[+$('origin').value],b=draft.zones[+$('target').value]
- let msg=err;testRoute=null
- if(!err&&a&&b){
- testRoute=path(pos(a),pos(b),expanded(draft))
- msg=testRoute?'A*  ·  '+lengthOf(testRoute).toFixed(1)+' m  ·  '+Math.max(0,testRoute.length-2)+(testRoute.length===3?' turn':' turns'):'Route blocked. Widen the aisle or move an obstacle.'
+// A diagnostic walk can cross clearance masks at high cost. Never send it to the robot.
+let warnings103=[],unreachable103=new Set(),timer103
+function scan103(L){
+ const B=expanded(L),rs=rects(L),marks=[],bad=new Set(),stops=L.zones
+ const hit=(a,b)=>a[0]<b[2]-.001&&a[2]>b[0]+.001&&a[1]<b[3]-.001&&a[3]>b[1]+.001
+ const touched=new Set()
+ function mark(i){if(!touched.has(i)){marks.push(rs[i]);touched.add(i)}}
+ const stop=i=>{if(!bad.has(i)){bad.add(i);marks.push(bbox(...pos(stops[i]),1.5,1.5))}}
+ let message=''
+ for(const [i,r] of rs.entries()){
+  if(r[0]<-L.width/2+.24||r[1]<-L.length/2+.4||r[2]>L.width/2-.24||r[3]>L.length/2-.4){
+   mark(i);message='Move the highlighted object inside the floor.'
+  }
+  for(let j=0;j<i;j++)if(hit(r,rs[j])){mark(i);mark(j);message||='Separate the overlapping objects.'}
  }
- $('diagnosis').textContent=msg;$('diagnosis').dataset.error=err||!testRoute?'1':'0'
- note(msg,!!err||!testRoute);$('apply').disabled=!!err
- plot(G,draft,false,[[testRoute,'#62edcd']]);paint()
+ for(const [i,z] of stops.entries()){
+  if(!safe(pos(z),B)){
+   stop(i);message||='Clear the stopping area at '+z.name+'.'
+   B.forEach(([a,b,c,d],j)=>{if(z.x>=a&&z.x<=c&&z.y>=b&&z.y<=d)mark(j)})
+  }
+  for(let j=0;j<i;j++)if(dist(pos(z),pos(stops[j]))<1.1){stop(i);stop(j);message||='Separate the highlighted stops.'}
+  if(i){
+   const d=z.d*pi/2,h=bbox(z.x+.85*sin(d),z.y-.85*cos(d),z.d%2?1.9:2.78,z.d%2?2.78:1.9)
+   rs.forEach((r,j)=>{if(j!==i-1&&hit(r,h)){mark(j);stop(i);message||='Clear the arm space at '+z.name+'.'}})
+  }
+ }
+ const disconnected=[]
+ if(safe(pos(stops[L.start]),B)){
+  const root=pos(stops[L.start])
+  for(const [i,z] of stops.entries()){
+   if(i===L.start||bad.has(i)||path(root,pos(z),B))continue
+   stop(i);disconnected.push(z.name)
+   const trace=path(root,pos(z),B,true)||[]
+   let run=[]
+   function flush(){if(run.length){const v=run[Math.floor(run.length/2)];marks.push(bbox(...v,.86,.86));run=[]}}
+   for(const [x,y] of trace){
+    let inside=false
+    B.forEach(([a,b,c,d],j)=>{if(x>=a&&x<=c&&y>=b&&y<=d){mark(j);inside=true}})
+    if(inside)run.push([x,y]);else flush()
+   }
+   flush()
+  }
+ }
+ if(disconnected.length)message||='Blocked: '+disconnected.join(', ')+'. Widen the red passage.'
+ return {marks,bad,message}
+}
+function warningOverlay103(g,P,size){
+ g.save();g.lineJoin='round'
+ for(const [a,b,c,d] of warnings103){
+  const points=[[a,b],[c,b],[c,d],[a,d]].map(p=>P(...p))
+  g.beginPath();points.forEach(p=>g.lineTo(...p));g.closePath()
+  g.fillStyle='#f3243659';g.fill();g.lineWidth=size*.38;g.strokeStyle='#fff9';g.stroke()
+  g.strokeStyle='#e31c36';g.lineWidth=size*.23;g.stroke()
+ }
+ for(const [a,b,c,d] of warnings103){
+  if(c-a>1.51||d-b>1.51)continue
+  const [u,v]=P((a+c)/2,(b+d)/2)
+  g.beginPath();g.arc(u,v,size,0,2*pi);g.fillStyle='#cb102b';g.fill();g.strokeStyle='white';g.lineWidth=size*.16;g.stroke()
+  g.beginPath()
+  for(const s of [-1,1]){g.moveTo(u-size*.4,v-s*size*.4);g.lineTo(u+size*.4,v+s*size*.4)}
+  g.stroke()
+ }
+ g.restore()
+}
+function moving103(){
+ clearTimeout(timer103)
+ $('apply').disabled=true;$('pSave').disabled=true
+ warnings103=[];unreachable103.clear()
+ note('Checking access…')
+ timer103=setTimeout(feedback,110)
+}
+function feedback(){
+ clearTimeout(timer103)
+ const err=check(draft),result=scan103(draft)
+ warnings103=result.marks;unreachable103=result.bad
+ const issue=result.message||err
+ note(issue||'All stations reachable.',!!issue)
+ $('apply').disabled=!!issue
+ plot(G,draft);paint()
 }
 function remember(){undo.push([copy(draft),selected]);if(undo.length>50)undo.shift();$('undo').disabled=false;$('toast').textContent=''}
 function properties(){
  $('sizeX').value=draft.width;$('sizeY').value=draft.length
  $('readout').textContent=draft.width+' × '+draft.length+' m   /   0.2 m GRID   /   '+draft.cargo.length+(draft.cargo.length===1?' CRATE':' CRATES')
  const q=current(),isZ=zoneIndex(),p=$('properties')
- const zl=draft.zones.map((z,i)=>[i,i+' · '+z.name])
- opts($('objects'),[...zl,...draft.boxes.map((b,i)=>[i+zl.length,b.name||(furniture[b.kind]?.[0]||b.kind)+' '+(i+1)])],selected)
- opts($('origin'),zl,$('origin').value||draft.start)
- opts($('target'),zl,$('target').value||1)
+ $('selected103').textContent=isZ?(selected?'Station':'Parking'):icons[q.kind][0]
  $('remove').disabled=selected===0;$('undo').disabled=!undo.length
  p.replaceChildren()
  function field(parent,title,key,type='number',options=[]){
@@ -1460,14 +1536,11 @@ function properties(){
  else{
   const f=field(p,'Map label','name','text')
   f.placeholder='e.g. Building A';f.id='objectLabel'
-  f.oninput=()=>{if(!f.dataset.started){remember();f.dataset.started='1'}q.name=f.value.trim();$('objects').selectedOptions[0].textContent=q.name||icons[q.kind][0];paint();plot(G,draft)}
+  f.oninput=()=>{if(!f.dataset.started){remember();f.dataset.started='1'}q.name=f.value.trim();paint();plot(G,draft)}
   f.onchange=()=>{f.dataset.started='';f.value=q.name||'';feedback()}
-  const shape=field(p,'Appearance','kind','select',[...Object.keys(furniture),'wall','tank','rack'].map(k=>[k,icons[k][0]]))
-  shape.id='objectShape'
-  shape.onchange=()=>{remember();q.kind=shape.value;q.turn=0;properties()}
   const hint=document.createElement('small');hint.textContent='Robots avoid this footprint. Add a Station for deliveries.';p.append(hint)
  }
- let pair=document.createElement('div');pair.className='pair';p.append(pair)
+ let pair=document.createElement('div');pair.className='pair';$('coordinates103').replaceChildren(pair)
  field(pair,'X · east (m)','x');field(pair,'Y · south (m)','y')
  if(!isZ){
  let size=document.createElement('div');size.className='pair';p.append(size);field(size,'Width (m)','w');field(size,'Depth (m)','h')
@@ -1492,7 +1565,7 @@ function properties(){
 function loadDraft(l){
  const e=check(l,true);if(e)throw Error(e)
  if(draft)remember()
- choose('');draft=copy(l);selected=1<l.zones.length?1:0;$('origin').value='1';$('target').value='2';properties()
+ choose('');draft=copy(l);selected=1<l.zones.length?1:0;properties()
 }
 $('showGuide').onclick=()=>$('guide').showModal()
 $('closeGuide').onclick=()=>$('guide').close()
@@ -1513,8 +1586,7 @@ $('edit').onclick=()=>{
  startStudio(design)
 }
 $('closeEdit').onclick=()=>$('studio').close()
-$('objects').onchange=e=>{selected=+e.target.value;properties()}
-$('origin').onchange=$('target').onchange=$('clearance').onchange=feedback
+$('clearance').onchange=feedback
 $('undo').onclick=()=>{if(undo.length){[draft,selected]=undo.pop();properties()}}
 $('loadSample').onclick=()=>loadDraft(sample($('pattern').value))
 $('remove').onclick=()=>{
@@ -1623,7 +1695,6 @@ function place(p,preview){
  if(err){draft=before;selected=old;note(err,true);return}
  const result=draft,id=selected;draft=before;selected=old;remember()
  draft=result;selected=id;choose('')
- if(draft.zones.length>=3&&$('origin').value===$('target').value){$('origin').value='1';$('target').value='2'}
  properties()
 }
 for(const [k,[title,art]] of Object.entries(icons)){
@@ -1662,12 +1733,12 @@ board.onpointermove=e=>{
  let p=pointer(e),v=dragItem
  if(!v.saved){if(dist(v.p,p)<.08)return;remember();v.saved=true}
  const q=current();q.x=Math.max(.4-draft.width/2,Math.min(draft.width/2-.4,snap(v.base[0]+p[0]-v.p[0])));q.y=Math.max(.4-draft.length/2,Math.min(draft.length/2-.4,snap(v.base[1]+p[1]-v.p[1])))
- plot(G,draft,false);note('X '+q.x+' m   /   Y '+q.y+' m');$('diagnosis').textContent='X '+q.x+' m · Y '+q.y+' m'
+ moving103();plot(G,draft,false)
 }
 board.onpointerup=board.onlostpointercapture=board.onpointercancel=()=>{if(dragItem){dragItem=null;properties()}}
 
-$('saveDraft').onclick=()=>{try{if(check(draft))throw Error(check(draft));localStorage.setItem('vc-layout-7',JSON.stringify(draft));$('toast').textContent='Saved on this browser.'}catch(e){$('toast').textContent=e.message}}
-$('restoreDraft').onclick=()=>{try{let l=localStorage.getItem('vc-layout-7')||localStorage.getItem('vc-layout-6');if(!l)throw Error('No saved layout here.');loadDraft(JSON.parse(l))}catch(e){$('toast').textContent=e.message}}
+$('saveDraft').onclick=()=>{try{store99();if(check(draft,true))throw Error(check(draft,true));localStorage.setItem('vc-layout-7',JSON.stringify(draft));$('toast').textContent='Saved on this browser.'}catch(e){$('toast').textContent=e.message}}
+$('restoreDraft').onclick=()=>{try{let l=localStorage.getItem('vc-layout-7')||localStorage.getItem('vc-layout-6');if(!l)throw Error('No saved layout here.');loadDraft(JSON.parse(l));maps99.close();sheet();fit93()}catch(e){$('toast').textContent=e.message}}
 const maps99=$('maps99')
 function plan99(){
  const cargo=draft.cargo.find(o=>o.id===$('cargo99').value),to=+$('dest99').value
@@ -1701,7 +1772,7 @@ function store99(){
 }
 let filesTouched99=false
 $('files99').onclick=$('mobileFiles99').onclick=()=>{
- filesTouched99=false
+ filesTouched99=false;$('toast').textContent=''
  const t=draft.project||{}
  for(const k of ['title','team','goal'])$(k+'99').value=t[k]||''
  opts($('cargo99'),draft.cargo.map(o=>[o.id,o.id+' · '+draft.zones[o.z].name]),t.crate)
@@ -1766,14 +1837,14 @@ $('file').onchange=async e=>{
   if(!maps99.open)return
   const err=check(map,true);if(err)throw Error(err)
   store99();loadDraft(map);patternTab=Object.keys(kits).find(k=>k!=='all'&&map.boxes.some(o=>isAsset(o.kind)&&kits[k].includes(o.kind)))||'all';shelf();maps99.close();sheet();fit93()
-  note('Opened '+(map.project?.title||'layout')+'. Undo restores the previous layout.')
+  feedback()
  }catch(err){$('status99').textContent='Cannot open map. '+err.message}
  e.target.value=''
 }
 $('apply').onclick=()=>{
  if(check(draft))return
  const routes=connections(draft),blocked=draft.zones.filter((q,i)=>!routes[i])
- if(blocked.length){note('No access to '+blocked.map(q=>q.name).join(', '),true);$('diagnosis').textContent='No access from start to '+blocked.map(q=>q.name).join(', ')+'. Widen the route.';$('diagnosis').dataset.error='1';return}
+ if(blocked.length){feedback();return}
  if(isPhone){
   if(awaiting)return
   awaiting=window.submitLayout(copy(draft),layoutRev);lock95(awaiting)
@@ -2544,7 +2615,7 @@ island.onpointermove=e=>{
   const p=coords(e),q=current()
   q.x=snap(Math.min(draft.width/2-.4,Math.max(.4-draft.width/2,a.start[0]+p[0]-a.p[0])))
   q.y=snap(Math.min(draft.length/2-.4,Math.max(.4-draft.length/2,a.start[1]+p[1]-a.p[1])))
-  note('X '+q.x+' m   /   Y '+q.y+' m')
+  moving103()
  }else{
   const limit=(n,l)=>Math.max(-l,Math.min(l,n))
   panX=limit(a.x+u[0]-a.screen[0],island.clientWidth*zoomMap)
@@ -2580,8 +2651,8 @@ function startStudio(l){
  patternTab=Object.keys(kits).find(key=>key!=='all'&&l.boxes.some(o=>isAsset(o.kind)&&kits[key].includes(o.kind)))||'all';draft=null;undo=[];$('toast').textContent='';loadDraft(l)
  studio.showModal()
  shelf();paint()
- if(!mobile)note('Drag to move · Scroll to zoom · Drag empty floor to pan · Fit to reset')
- if(mobile){$('pPreview').textContent='Route';note('Drag to build · Pinch to zoom · Fit to reset')}
+ feedback()
+
 }
 $('pDone').onclick=()=>sheet()
 $('pMap').onclick=()=>sheet('mapOnly')
@@ -2596,7 +2667,6 @@ $('pZoom').onclick=()=>{zoomMap=zoomMap<2?2:zoomMap<4?4:1;panX=panY=0;paint()
   if(hit){const [x,y]=projectMap(hit.x,hit.y,.8);panX=island.clientWidth/2-x;panY=island.clientHeight/2-y;paint()}
  }}
 $('pNight').onclick=()=>{night=!night;$('world').classList.toggle('dark',night);$('pNight').setAttribute('aria-pressed',String(night));paint()}
-$('pPreview').onclick=()=>{choose('');$('pPreview').textContent=studio.classList.toggle('preview')?'× Route':'Route';feedback()}
 for(let k of ['Rotate','Delete','Undo'])$('p'+k).onclick=()=>{choose('');$(k==='Delete'?'remove':k.toLowerCase()).click()}
 $('kit10').onchange=e=>{patternTab=e.target.value;choose('');shelf();feedback()}
 $('loadSample').addEventListener('click',()=>{
@@ -2718,7 +2788,7 @@ function renderFloor101(island,w,h,ratio,flat,night,zoomMap,panX,panY,selected,h
    g.beginPath();g.arc(...stop,5,0,pi*2);g.fillStyle='#143e48';g.fill();g.strokeStyle='white';g.lineWidth=1;g.stroke()
   }
  }
- if(!out&&desk94()&&$('clearance').checked){
+ if(!out&&$('clearance').checked){
   g.save();g.beginPath();floor.forEach(([a,b])=>g.lineTo(a,b));g.clip();g.setLineDash([5,4])
   for(const [a,b,c,d] of expanded(draft)){
    const points=quad((a+c)/2,(b+d)/2,c-a,d-b,0)
@@ -2733,9 +2803,6 @@ function renderFloor101(island,w,h,ratio,flat,night,zoomMap,panX,panY,selected,h
    if(points.length>1){line(points,'#ffffffdf',7);line(points,tone,4)}
    for(const [a,b] of points){g.fillStyle=tone;g.beginPath();g.arc(a,b,4,0,pi*2);g.fill()}
   }
- }else if(!out&&(preview||desk94()&&!gesture&&!pull)&&testRoute){
-  const route=testRoute.map(([x,y])=>P(x,y))
-  line(route,'#133f34',6);line(route,'#73f6cf',3)
  }
  // Draw rear footprints first. The center of a long wall can lie in front of its nearer neighbour.
  const behind=(a,b)=>{
@@ -2786,6 +2853,7 @@ function renderFloor101(island,w,h,ratio,flat,night,zoomMap,panX,panY,selected,h
   ;[roof[0],roof[1],foot[1],foot[2],foot[3],roof[3]].forEach(([a,b])=>hull.lineTo(a,b));hull.closePath()
   hotspots.push({i,x,y,hull,uv:P(x,y,k==='tank'||k==='rack'?1.6:k==='wall'?1:.3)})
  }
+ if(!out)warningOverlay103(g,P,wide?8:10)
  if(out?.plain)return
  const occupied=[]
  for(const obj of all.filter(o=>o.q.name).sort((a,b)=>(b.i===selected)-(a.i===selected))){
@@ -2810,7 +2878,7 @@ function renderFloor101(island,w,h,ratio,flat,night,zoomMap,panX,panY,selected,h
   if(u===undefined)continue
   occupied.push([u,v,len])
   if(Math.hypot(cx-u,cy-v)>23){line([[cx,cy],[u,v]],'#fff9',2.4);line([[cx,cy],[u,v]],'#203640',1)}
-  g.fillStyle=obj.i===selected?'#005842':'#102631f2';g.beginPath();g.roundRect(u-len/2,v-(out?14:9),len,out?28:18,out?6:3);g.fill()
+  g.fillStyle=!out&&unreachable103.has(obj.i)?'#b21029':obj.i===selected?'#005842':'#102631f2';g.beginPath();g.roundRect(u-len/2,v-(out?14:9),len,out?28:18,out?6:3);g.fill()
   label(g,text,u,v,'#fff9e8',out?15:11,len-9);hotspots.push({i:obj.i,x:obj.x,y:obj.y,uv:[u,v],len})
  }
 }

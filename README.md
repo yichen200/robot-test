@@ -1,4 +1,4 @@
-# RobotLab 10.2 | Desktop and mobile layout studio
+# RobotLab 10.3 | Desktop and mobile layout studio
 
 ## First delivery
 Open Mission control. Choose a crate and destination to fill the command, or type a command. Press Send or Enter to execute. Use delivery form restores the selectors. Pause to see rerouting and cancellation options. Menu contains the layout editor, phone pairing, scenarios and camera settings.
@@ -7,7 +7,7 @@ The computer runs the WebGL 2 simulation. A single approved phone sends text com
 
 ## Option A | GitHub Pages
 
-Publish docs/index.html as v10-2.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
+Publish docs/index.html as v10-3.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
 
 ## Option B | Classroom LAN
 
@@ -29,7 +29,7 @@ Publish docs/index.html as v10-2.html in the existing Pages publishing folder. O
 
 - Open Edit layout on a paired phone, or on a narrow standalone browser (up to 910 CSS pixels wide). The angled view is an isometric drawing of the layout. The computer runs the 3D simulation.
 - Use Floor size to resize or start over. Drag a piece upward from the shelf or select it and tap the floor. Swipe the shelf sideways or filter by category. Select a station, then tap its Edit button to change the name, orientation and crate slots. Place a crate on a station.
-- Move pieces by dragging. Drag empty ground to pan, pinch to zoom, tap Fit to reset the view or switch to Top view. In landscape, drag left from the component tray. Route previews the endpoints chosen under Settings. Settings also contains local save, JSON import/export and layout templates.
+- Move pieces by dragging. Drag empty ground to pan, pinch to zoom, tap Fit to reset the view or switch to Top view. In landscape, drag left from the component tray. Open Settings → Map files for local storage and JSON files.
 - Send layout submits a copy for review. The computer may adjust it before selecting Apply & reset, or Discard. Until approved, the active facility does not change. In standalone mode Apply layout runs the facility locally. A new plan resets the cargo to the designed starting positions. Save the draft before closing the editor or changing sessions.
 - If pairing drops during review, reconnect before sending again.
 
@@ -43,7 +43,7 @@ Local WebSocket pairing, phone controls, state and three image deliveries were e
 2. Drag Station onto the grid twice. The arrow connects the robot stop to the tray. Select a station to rename it, change its direction or set the start. Place Parking to relocate Home and start there. One vehicle uses one home base.
 3. Drag Crate onto a tray or its numbered stop. Set its ID and color in the inspector. Each of the eight possible stations holds three crates. Clear an ID to remove it.
 4. Place Wall, Tank or Rack, then change width and depth. Drag to reposition. Rotate with R, remove with Delete and undo with Undo. On touchscreens select a piece and tap the map. A maximum of 36 obstacles is supported.
-5. Test routes with the two selectors. All stops must be reachable from the start before Apply & reset. Map files → Download JSON saves the initial design. Version 6 layouts import at 14 × 18.8 m.
+5. Access is checked automatically. Red marks indicate blocked stops or conflicts. All stops must be reachable from the start before Apply & reset. Map files → Download JSON saves the initial design. Version 6 layouts import at 14 × 18.8 m.
 6. Try Build kit · K1 for the 20 × 14 m example. Run route delivers K1 to Bay 2. General view shows five synchronized views. Click a view to enlarge it and use General view to return. Choose Arm detail for a gripper close-up. On phones the four cameras sit below the map.
 
 ## Classroom demo
@@ -59,7 +59,7 @@ Commands are parsed locally using keywords. This is a single-robot simulation wi
 
 Use Node 24 and npm. Run npm ci, then npm run build. Edit src/base.html for the simulation, src/main.tsx for the bridge and the two component modules for the interface. The supplied ChatThread was adapted as a controlled transcript. The supplied AiComposer handles text commands in place of its embedded input. Styles are custom. Attachments and scripted sample replies are disabled. No Pro registry download is required for these supplied-source adaptations.
 
-If GitHub Pages serves /docs, copy docs/index.html to docs/v10-2.html in the published branch to retain the previous edition. For a root publishing directory put v10-2.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
+If GitHub Pages serves /docs, copy docs/index.html to docs/v10-3.html in the published branch to retain the previous edition. For a root publishing directory put v10-3.html in the root. The source ZIP is for editing. Only the generated HTML is needed for deployment. Check your component redistribution rights before publishing.
 
 ## Screen layout
 
@@ -69,7 +69,7 @@ The desktop console uses the available viewport height. The conversation scrolls
 Open Edit layout to use the same isometric rendering as the phone. Drag from Build Kit or select a piece and click the floor. Scroll over a point to zoom, drag empty space to pan, and use Fit to reset. Top view keeps the same editor. Blueprint switches to the original engineering grid. The desktop reviews a submitted phone layout before applying it. Both devices should open the same release.
 
 ## Student maps
-Use Menu → Edit layout → Map files. In the mobile editor use Settings → Map files. Name the scenario and team, explain the need and choose the demonstration task. JSON stores the starting layout, not live robot state. A structurally valid unfinished draft can be reopened. Under PNG style, choose Scene + route for a 2560 × 1440 slide, Scene only for a clean isometric rendering, or Blueprint for the top view. Exports frame the full floor regardless of editor zoom. Scene only accepts a structurally valid draft. Each route export requires a valid layout with reachable stops and an available destination. Gold shows the approach and teal shows delivery. The planned distance includes both legs. The editor route tester can use different endpoints.
+Use Menu → Edit layout → Map files. In the mobile editor use Settings → Map files. Name the scenario and team, explain the need and choose the demonstration task. JSON stores the starting layout, not live robot state. A structurally valid unfinished draft can be reopened. Under PNG style, choose Scene + route for a 2560 × 1440 slide, Scene only for a clean isometric rendering, or Blueprint for the top view. Exports frame the full floor regardless of editor zoom. Scene only accepts a structurally valid draft. Each route export requires a valid layout with reachable stops and an available destination. Gold shows the approach and teal shows delivery. The planned distance includes both legs. 
 
 Open a JSON map → Apply & reset restores a runnable design. The example in examples/Team-01-Campus-library-returns.json is paired with a PNG. See examples/COLL100-Scenario-Design.pdf for the student activity.
 
@@ -84,11 +84,14 @@ Open Menu → Edit layout. Under Site, select a floor and press Load to replace 
 
 A DOCK is a named station with three crate slots and a robot stop. Rename it or change its direction in the inspector. Place crates on docks. Furniture and equipment are static obstacles, including carts. The robot handles simulated crates only. No clinical or chemical operations are modeled.
 
-Choose Map files to save a project as JSON or export a labeled floor plan as PNG. Use RobotLab 10.2 on both devices for new maps. Older builds cannot load the new furniture types. The examples folder contains hospital.json, library.json and chemistry.json.
+Choose Map files to save a project as JSON or export a labeled floor plan as PNG. Use RobotLab 10.3 on both devices for new maps. Older builds cannot load the new furniture types. The examples folder contains hospital.json, library.json and chemistry.json.
 
 ## Design your own setting
-Open Menu → Edit layout. In Site, choose Neighborhood and Load for a worked example. For a blank site set the dimensions and choose New map. Select Custom shapes in Build kit to mix assets without replacing your floor. Drag an item onto the floor or tap its card and then tap the floor. Select it and edit Map label (up to 22 characters), Appearance, width and depth. On phones tap Edit on the selected item. Changing appearance preserves the footprint and resets the rotation. Blank block is a generic solid.
+Open Menu → Edit layout. In Site, choose Neighborhood and Load for a worked example. For a blank site set the dimensions and choose New map. Select Custom shapes in Build kit to mix assets without replacing your floor. Drag an item onto the floor or tap its card and then tap the floor. Select it and edit Map label (up to 22 characters), width and depth. On phones tap Edit on the selected item. Use Advanced to enter precise coordinates or show clearance. Blank block is a generic solid.
  
 All scenery is treated as a solid obstacle. A label alone does not create a destination. Add a Station next to a building, give the station a distinct name, and leave its approach clear. Use two stations and a crate to test a delivery. Parking sets Home. The Neighborhood example uses a small indoor test floor representing a residential block. Run "Move P1 to East lobby". Try moving a planter, then compare the planned paths.
 
 Map files saves editable JSON. Scene + route and Blueprint include object labels. Scene only hides labels. The simulator shows map labels in the bird's-eye view. Dense designs may hide overlapping labels. Use this build on both devices.
+
+## Automatic access checks
+Open examples/Blocked.json via Map files. Select the long wall and reduce Depth from 14 to 8 m. The red marks clear when a detour becomes possible. Undo to see the warning again. Layout studio checks every stop from the selected start using the simulation planner. It also checks docking space, the gripper approach and intersecting footprints. When a route is impossible a separate diagnostic search highlights a possible passage to widen. This is a suggestion and never a robot command. The simulation still requires a valid map with at least two cargo stations and one crate. You can save a structurally valid blocked draft in Map files.
