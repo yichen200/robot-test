@@ -41,7 +41,7 @@ function floor10(k){
  return {format:7,width:20,length:16,start:0,zones:[station('Home',-7,0),station(docks[a],-6,-4),station(docks[b],6,4,2)],boxes,cargo:[{id,color:'green',z:1,s:1}],project:{title:{hospital:'Hospital supplies',library:'Library returns',chemistry:'Chemistry teaching lab'}[k],goal:'',team:'',crate:id,to:2}}
 }
 // The thumbnails, studio and WebGL simulation share the same geometry.
-function parts10(k,x,y,w,h,turn=0){
+function parts10(k,x,y,w,h,turn=0,real=false){
  const parts=[],white='eef2ee',steel='809499',dark='314553',aqua='229b9b',wood='b78550',ink='25333b',gold='e8b43b',glass='a7d6df'
  function put(a,b,z,u,v,t,c){
   for(let i=0;i<turn;i++) [a,b,u,v]=[-b,a,v,u]
@@ -143,15 +143,74 @@ function parts10(k,x,y,w,h,turn=0){
    for(let i of [-1,1])put(.46*i,0,1.09,.08,1,1.22,white)
    put(0,.42,1.62,.84,.05,.45,glass);put(0,.42,1.58,.84,.06,.05,steel)
    put(0,0,2.07,1,1,.25,white);put(0,0,2.32,.37,.5,.23,steel);put(.29,.5,2.13,.2,.01,.11,aqua)
+   for(let j=-3;j<=3;j++)put(j*.044,0,2.55,.024,.4,.012,dark)
+   put(-.23,.04,1.09,.22,.34,.17,'e2ecee');put(-.23,.04,1.26,.13,.18,.24,'be7736')
+   put(-.23,.04,1.5,.09,.13,.056,'344958')
   }else if(k==='sink'){
    put(0,0,1.09,.76,.8,.05,steel);put(0,0,1.14,.66,.64,.01,ink)
+   put(-.18,.02,1.15,.05,.1,.01,steel)
+   put(.4,-.29,1.1,.09,.16,.25,aqua)
    put(0,-.37,1.14,.05,.06,.35,white);put(0,-.19,1.47,.05,.42,.05,white)
   }else{
    put(0,-.29,1.09,.82,.29,.39,steel);put(0,-.29,1.48,.89,.33,.055,white)
-   for(let j=-2;j<=2;j++){put(j*.15,-.28,1.535,.07,.16,.19,glass);put(j*.15,-.28,1.725,.04,.09,.05,j%2?gold:aqua)}
-   put(-.2,.18,1.09,.19,.31,.1,white)
+   if(!real)for(let j=-2;j<=2;j++){put(j*.15,-.28,1.535,.07,.16,.19,glass);put(j*.15,-.28,1.725,.04,.09,.05,j%2?gold:aqua)}
+   put(-.24,.18,1.09,.23,.38,.16,white)
+   put(-.24,.12,1.25,.17,.19,.025,steel);put(-.24,.30,1.25,.11,.056,.023,aqua)
+   put(-.24,.12,1.275,.1,.13,.15,glass)
+   put(-.24,.12,1.425,.1,.13,.032,'234e70')
+   put(.34,-.28,1.09,.2,.24,.13,'428eb0')
+   for(let j=0;j<4;j++)put(.27+j*.045,-.28,1.22,.025,.09,.115,j%2?'c37934':'e2ecee')
   }
  }
  return parts
 }
 function tint10(c,k){return '#'+[0,2,4].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('')}
+
+function chem115(map){
+ return /chemistry|chemical lab/i.test(map.project?.title||'')||map.boxes.some(o=>o.kind==='hood')
+}
+function finish115(g,W,H){
+ const w=100*W,h=100*H
+ g.fillStyle='#dce6e8';g.fillRect(-w,-h,2*w,2*h)
+ g.fillStyle='#bacfd2';g.fillRect(-w,-h,2*w,2*h)
+ for(let x=-w;x<w;x+=100)for(let y=-h;y<h;y+=100){
+  g.fillStyle=['#dbe6e8','#d9e5e7','#dce7e9'][Math.floor(rnd()*3)]
+  g.fillRect(x,y,99,99)
+ }
+ g.strokeStyle='#80b4ba';g.lineWidth=16;g.strokeRect(-w+12,-h+12,2*w-24,2*h-24)
+ if(W>=8&&H>=7&&!design.boxes.some(o=>Math.abs(o.x)<o.w/2+2.6&&Math.abs(o.y+2.6)<o.h/2+.8)&&!design.zones.some(q=>Math.abs(q.x)<4.3&&Math.abs(q.y+2.6)<3.8)){
+  g.save();g.translate(0,-260);g.fillStyle='#6b9ba6';g.strokeStyle='#6b9ba6';g.lineWidth=6;g.lineJoin='round'
+  g.beginPath();g.moveTo(-229,-52);g.lineTo(-191,-52);g.moveTo(-223,-52);g.lineTo(-223,-18);g.lineTo(-255,41);g.lineTo(-165,41);g.lineTo(-197,-18);g.lineTo(-197,-52);g.moveTo(-236,6);g.lineTo(-184,6);g.stroke()
+  g.font='bold 45px Arial';g.fillText('CHEMISTRY LAB',-130,-4)
+  g.font='24px Arial';g.fillText('S A M P L E   A N A L Y S I S',-128,35);g.restore()
+ }
+ for(const [i,q] of design.zones.entries()){
+  g.save();g.translate(q.x*100,q.y*100);g.rotate(q.d*pi/2)
+  if(!i){g.fillStyle='#28618a';g.fillRect(-90,-100,180,200);g.font='bold 80px Arial';g.textAlign='center';g.fillStyle='white';g.fillText('P',0,12)}
+  else{g.fillStyle='#b4d7d9';g.fillRect(-165,-288,330,166)}
+  g.strokeStyle=i?'#52919b':'white';g.lineWidth=3;g.setLineDash([16,10]);g.strokeRect(-78,-86,156,172)
+  g.fillStyle=i?'#366c77':'white';g.font='bold 24px Arial';g.textAlign='center';g.fillText(i?'0'+i:q.name.toUpperCase(),0,i?8:52,140);g.restore()
+ }
+}
+function vessels115(o){
+ const first=faces.length
+ const w=o.turn%2?o.h:o.w,h=o.turn%2?o.w:o.h
+ const F=(x,y,z,r,a,b,c)=>tube([x*w,y*h,z],[x*w,y*h,z+a],r,c,12,b)
+ if(o.kind==='bench'||o.kind==='hood'){
+  for(let j=0;j<2;j++){
+   const x=.12+j*.155,y=.1+j*.09,r=Math.min(w*.066,h*.095)*(1-j*.19)
+   F(x,y,1.09,r,.105,r*.82,j?'cf8739':'1c96ae')
+   F(x,y,1.195,r*.82,.14,r*.32,'b6dae1')
+   F(x,y,1.335,r*.32,.115,r*.32,'d7edf1')
+   F(x,y,1.45,r*.41,.02,r*.41,'85becd')
+  }
+ }
+ if(o.kind==='bench')for(let i=-2;i<=2;i++){
+  const r=Math.min(w*.031,h*.084)
+  F(i*.15,-.28,1.535,r,.19,r,i%2?'935129':'6ca4b5')
+  F(i*.15,-.28,1.595,r*1.015,.075,r*1.015,'f4f5ee')
+  F(i*.15,-.28,1.725,r,.038,r*.55,'91acb5')
+  F(i*.15,-.28,1.763,r*.61,.06,r*.61,'265883')
+ }
+ convert(first,(o.turn||0)*pi/2,o.x,o.y)
+}

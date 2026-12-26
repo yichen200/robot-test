@@ -1,4 +1,4 @@
-# RobotLab 11.4 | Scenario Designer
+# RobotLab 11.5 | Scenario Designer
 
 ## Save a layout
 
@@ -35,7 +35,7 @@ Use New map for a blank floor or select an example and press Load. Place two sta
 
 ## Option A | GitHub Pages
 
-Publish docs/index.html as v11-4.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
+Publish docs/index.html as v11.5.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
 
 ## Option B | Classroom LAN
 
@@ -57,3 +57,7 @@ A paired phone submits edits for computer review. After approval tap Move on the
 ## Build
 
 Use npm ci and npm run build. The generated docs/index.html contains the application and notices. Public Pages pairing and physical phones should be tested on the classroom network.
+
+## Chemistry lab visuals
+
+Maps with a fume hood or a title containing Chemistry or Chemical Lab use the laboratory finish. Try Go to Workbench and Go to Hood separately. The robot prefers the front of named benches, sinks and hoods when accessible. The equipment is illustrative. The editor and exported maps use simplified geometry.

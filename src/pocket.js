@@ -17,7 +17,7 @@ function grain(g){
  }
  return g.createPattern(grainTile,'repeat')
 }
-function glyph(g,pt,flat){
+function glyph(g,pt,flat,labStyle=false){
  const poly=(points,c,edge)=>{g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=c;g.fill();if(edge){g.strokeStyle=edge;g.lineWidth=1;g.stroke()}}
  function quad(x,y,w,h,z){return [[x-w/2,y-h/2],[x+w/2,y-h/2],[x+w/2,y+h/2],[x-w/2,y+h/2]].map(([a,b])=>pt(a,b,z))}
  function box(x,y,w,h,z,v,top,front,side){
@@ -34,6 +34,21 @@ function glyph(g,pt,flat){
    return
   }
   const rim=(z,height)=>box(x,y,w,h,z,height,'#e19b4d','#b76d30','#874f24')
+  if(labStyle&&k==='zone'){
+   box(x,y,w,h,0,.35,'#477784','#365967','#163b48')
+   box(x,y,w,h,.35,.1,'#f2f9fa','#b7d4d9','#799aa6')
+   for(let j=-1;j<=1;j++){
+    let X=x+(w>h?j*.89:0),Y=y+(w>h?0:j*.89)
+    box(X,Y,.79,.79,.45,.02,'#77adb7','#598792','#426571')
+    box(X,Y,.7,.7,.47,.01,'#d4e7eb','#72919e','#537780')
+   }
+   return
+  }
+  if(labStyle&&k==='wall'){
+   box(x,y,w,h,0,1.4,'#90adb3','#d8e5e9','#90acb4')
+   box(x,y,w,h,1.4,.09,'#528995','#2c6472','#124d62')
+   return
+  }
   if(k==='wall'){
    const across=w>=h,n=Math.max(1,Math.round(Math.max(w,h)/1.55)),dx=across?w/n:w,dy=across?h:h/n
    box(x,y,w,h,0,1.47,'#887e43','#373638','#28292c')
@@ -153,7 +168,7 @@ function shelf(){
   const s=Math.min(180/(w*.85+h*.53),127/((w*.53+h*.85)*.51+height*.85))
   const pt=(x,y,z=0)=>[105+s*(x*.85-y*.53),76+s*((x*.53+y*.85)*.51+(height/2-z)*.85)]
   g.fillStyle='#3e525f25';g.beginPath();g.ellipse(106,122,70,13,0,0,pi*2);g.fill()
-  glyph(g,pt,false).piece(type,0,0,w,h)
+  glyph(g,pt,false,patternTab==="chemistry").piece(type,0,0,w,h)
   btn.onclick=()=>{if(Date.now()<suppress)return;choose(tool===k?'':k);if(!tool)feedback();paint()}
   btn.onpointerdown=e=>{btn.setPointerCapture(e.pointerId);pull={x:e.clientX,y:e.clientY,k}}
   btn.onpointermove=e=>{
@@ -337,17 +352,21 @@ function renderFloor101(island,w,h,ratio,flat,night,zoomMap,panX,panY,selected,h
  const P=(a,b,z=0)=>[ox+scale*(a*c-b*s),oy+scale*((a*s+b*c)*f-(flat?0:z*.7332))]
  if(!out)projectMap=P
  if(!out)unprojectMap=([u,v])=>{const x=(u-ox)/scale,y=(v-oy)/(scale*f);return [(x*c+y*s)/(c*c+s*s),(y*c-x*s)/(c*c+s*s)]}
- const {box,quad,line,poly,piece,crateAt}=glyph(g,P,flat)
+ const {box,quad,line,poly,piece,crateAt}=glyph(g,P,flat,chem115(draft))
+ const labStyle=chem115(draft)
  g.lineJoin='round';g.save();g.shadowColor=out?'#1b3b414a':'#020b12ac';g.shadowBlur=22*ratio;g.shadowOffsetY=14*ratio
  box(0,0,A*2+.54,B*2+.54,-.64,.6,'#839299','#52636d','#364653');g.restore()
  const floor=quad(0,0,A*2,B*2,0);const wash=g.createRadialGradient(w*.42,h*.28,0,w*.5,h*.5,Math.max(w,h)*.68)
- ;['#e4e3df','#c7c8cb','#959699'].forEach((v,i)=>wash.addColorStop(i/2,v))
- poly(floor,night?'#344652':flat?'#d4dedb':wash);poly(floor,grain(g))
+ ;(labStyle?['#edf6f7','#d7e6e9','#adc5ce']:['#e4e3df','#c7c8cb','#959699']).forEach((v,i)=>wash.addColorStop(i/2,v))
+ poly(floor,night?'#344652':flat?'#d4dedb':wash);if(!labStyle)poly(floor,grain(g))
  for(let i=-Math.floor(A);i<=A;i++)line([P(i,-B),P(i,B)],night?'#ffffff25':flat?'#4054602e':'#50505814',.65)
  for(let j=-Math.floor(B);j<=B;j++)line([P(-A,j),P(A,j)],night?'#ffffff25':flat?'#4054602e':'#50505814',.65)
  box(0,-B,2*A+.34,.3,0,1.57,'#d9e1e5','#889ba6','#586b78')
  box(-A,0,.3,2*B,0,1.57,'#d9e1e5','#7d939f','#657987')
- for(let i=-A+1;i<A-.5;i+=2.5)box(i,-B+.16,1.1,.07,.51,.65,night?'#ffefad':'#a6bab0',night?'#ffd188':'#7b9e9a','#88755d')
+ if(labStyle){
+  box(0,-B+.18,A*2,.09,.49,.09,'#326a77','#47858a','#518590')
+  for(let i=-B+1.5;i<B-1;i+=3)box(-A+.17,i,.07,2.7,.55,.9,'#f5fafb','#92aeb4','#b6d9e5')
+ }else for(let i=-A+1;i<A-.5;i+=2.5)box(i,-B+.16,1.1,.07,.51,.65,night?'#ffefad':'#a6bab0',night?'#ffd188':'#7b9e9a','#88755d')
  // Dimension lines run parallel to the real floor boundaries.
  function dimension(start,end,txt){
   const [a,b]=start,[x,y]=end
@@ -366,7 +385,7 @@ function renderFloor101(island,w,h,ratio,flat,night,zoomMap,panX,panY,selected,h
   dimension(P(A+off,-B),P(A+off,B),draft.length+' m')
  }
  const border=quad(0,0,2*A-.84,2*B-.84,.01)
- line([...border,border[0]],'#f6d691',1)
+ line([...border,border[0]],labStyle?'#79adb5':'#f6d691',labStyle?2:1)
  for(let a=-A+.4;a<=A;a+=2)box(a,-B+.15,.105,.18,0,1.62,'#b3c5cf','#536671','#394d56')
  for(let b=-B+.4;b<B;b+=2)box(-A+.16,b,.18,.105,0,1.62,'#b3c5cf','#536671','#394d56')
  const all=draft.zones.map((q,i)=>({i,k:i?'zone':'parking',b:i?bay(q):bbox(q.x,q.y,1.8,2),q})).concat(draft.boxes.map((q,j)=>({i:j+draft.zones.length,k:q.kind,b:bbox(q.x,q.y,q.w,q.h),q})))
@@ -383,7 +402,7 @@ function renderFloor101(island,w,h,ratio,flat,night,zoomMap,panX,panY,selected,h
    poly(quad(obj.x,obj.y,obj.w,obj.h,0),'#211b2080')
   }
   g.restore()
-  if(obj.k==='zone'){
+  if(obj.k==='zone'&&!labStyle){
    const horiz=obj.w>obj.h,dx=horiz?obj.w:obj.h
    const stripe=(a,b)=>P(obj.x+(horiz?a:b),obj.y+(horiz?b:a))
    const L=dx/2+.1
@@ -453,7 +472,7 @@ function renderFloor101(island,w,h,ratio,flat,night,zoomMap,panX,panY,selected,h
    for(let v of [-1.52,1.52])line([F(v,0),F(v,1.94)],'#373738',Math.max(1,scale*.066))
    const face=(l,r,b,t,col)=>poly([F(l,b),F(r,b),F(r,t),F(l,t)],col)
    const paint=g.createLinearGradient(...F(-1.6,1.85),...F(1.6,.5))
-   ;['#525356','#b2b2b5','#77787f'].forEach((v,i)=>paint.addColorStop(i/2,v))
+   ;(labStyle?['#386777','#7299a6','#256071']:['#525356','#b2b2b5','#77787f']).forEach((v,i)=>paint.addColorStop(i/2,v))
    face(-1.62,1.62,.48,1.91,'#444349');face(-1.59,1.59,.55,1.88,paint)
    line([F(-1.6,1.89),F(1.6,1.89)],'#eeeeeec0',1)
    for(let t of [-1.51,0,1.51])for(let z of [.56,1.84]){
@@ -465,7 +484,7 @@ function renderFloor101(island,w,h,ratio,flat,night,zoomMap,panX,panY,selected,h
    const [a,b]=F(0,1.27),[r,t]=F(1,1.27)
    g.save();g.transform(r-a,t-b,0,scale*.7332,a,b);g.scale(.01,.01)
    g.font='bold 31px Arial';g.textBaseline='middle';g.textAlign='center';g.fillStyle='#15161a';g.fillText(q.name,0,-8,182)
-   g.font='17px monospace';g.fillText('BAY 0'+i,0,19,154);g.restore()
+   g.font='17px monospace';g.fillText((labStyle?'LAB 0':'BAY 0')+i,0,19,154);g.restore()
   }
   piece(k,x,y,ww,hh,q.turn)
   if(k==='zone')for(const o of draft.cargo.filter(m=>m.z===i)){
