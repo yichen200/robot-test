@@ -11,7 +11,7 @@
       "d": 0
     },
     {
-      "name": "Sample intake",
+      "name": "Intake",
       "x": -6,
       "y": -4,
       "d": 0
@@ -26,45 +26,42 @@
   "boxes": [
     {
       "kind": "bench",
-      "x": 0,
-      "y": -5,
-      "w": 2.8,
-      "h": 1.2
+      "x": 1,
+      "y": -5.6,
+      "w": 3,
+      "h": 1.2,
+      "name": "Workbench"
     },
     {
       "kind": "hood",
-      "x": 5,
-      "y": -4,
+      "x": 6,
+      "y": -5.6,
       "w": 2,
-      "h": 1.2
+      "h": 1.2,
+      "name": "Hood"
+    },
+    {
+      "kind": "sink",
+      "x": -6,
+      "y": 5,
+      "w": 1.6,
+      "h": 1,
+      "name": "Wash area"
     },
     {
       "kind": "cabinet",
-      "x": -6,
-      "y": 4,
+      "x": -2.6,
+      "y": 5,
       "w": 1.4,
       "h": 0.8
     },
     {
-      "kind": "sink",
-      "x": 1,
-      "y": 4,
-      "w": 1.6,
-      "h": 1
-    },
-    {
       "kind": "wall",
-      "x": -1,
-      "y": 0,
-      "w": 6,
-      "h": 0.8
-    },
-    {
-      "kind": "bench",
       "x": 0,
-      "y": -3,
-      "w": 2.8,
-      "h": 1.2
+      "y": 0,
+      "w": 9.6,
+      "h": 0.6,
+      "name": "Partition"
     }
   ],
   "cargo": [
@@ -76,9 +73,9 @@
     }
   ],
   "project": {
-    "title": "Chemistry teaching lab",
-    "goal": "",
+    "title": "Chemistry lab",
     "team": "",
+    "goal": "After the ID check, bring the sealed mock sample to the analyst.",
     "crate": "S1",
     "to": 2
   }

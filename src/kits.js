@@ -16,6 +16,14 @@ const kits={
 const isAsset=k=>Object.hasOwn(furniture,k),isDock=k=>Object.hasOwn(docks,k)
 kits.custom=['block','zone','building','canopy','booth','parcel','hedge','seat','desk','locker','kiosk','bench','rack','tank','wall','crate']
 function floor10(k){
+ if(k==='chemistry')return {format:7,width:20,length:16,start:0,
+ zones:[station('Home',-7,0),station('Intake',-6,-4),station('Analysis',6,4,2)],
+ boxes:[{...ob('bench',1,-5.6,3,1.2),name:'Workbench'},{...ob('hood',6,-5.6,2,1.2),name:'Hood'},
+ {...ob('sink',-6,5,1.6,1),name:'Wash area'},ob('cabinet',-2.6,5,1.4,.8),
+ {...ob('wall',0,0,9.6,.6),name:'Partition'}],
+ cargo:[{id:'S1',color:'green',z:1,s:1}],
+ project:{title:'Chemistry lab',team:'',goal:'After the ID check, bring the sealed mock sample to the analyst.',crate:'S1',to:2}}
+
  if(k==='neighborhood'){
   const item=(kind,name,x,y)=>({...ob(kind,x,y,...furniture[kind].slice(1)),name})
   return {format:7,width:22,length:18,start:0,zones:[station('Home',-8,1),station('Main gate',-7,-4),station('East lobby',7,4,2)],
@@ -50,7 +58,7 @@ function parts10(k,x,y,w,h,turn=0){
   }
  }
  if(k==='building'||k==='booth'){
-  const n=k==='building'?2:1
+  const n=1
   put(0,0,0,.98,.98,.14,dark)
   for(let j=0;j<n;j++){
    const z=.14+1.45*j

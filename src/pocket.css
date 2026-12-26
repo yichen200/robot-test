@@ -105,14 +105,14 @@
 @media(orientation:landscape) and (max-height:600px){
  #studio.hand #pocket{grid-template-columns:minmax(0,1fr) clamp(178px,29vw,246px);grid-template-rows:46px minmax(0,1fr) auto auto;padding-bottom:env(safe-area-inset-bottom)}
  #studio.hand #world{grid-column:1;grid-row:1/5}
- #studio.hand .pHead,#studio.hand #shelf,#studio.hand #pBottom,#studio.hand #pStatus{grid-column:2;min-width:0}
+ #studio.hand .pHead,#studio.hand #shelf,#studio.hand #pBottom,#studio.hand #phoneTask11{grid-column:2;min-width:0}
  #studio.hand .pHead{grid-row:1;justify-content:space-between;padding:2px 6px}
  #studio.hand .pHead div{display:none}
  #studio.hand #shelf{grid-row:2;overflow-y:auto;min-height:0}
  #studio.hand #cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;height:100%;min-height:118px;box-sizing:border-box}
  #studio.hand #pocket #cards button{width:100%;font-size:11px;touch-action:pan-y;padding:1px}
  #studio.hand #cards canvas{height:clamp(33px,12dvh,56px)}
- #studio.hand #pStatus{grid-row:3;display:block;font-size:11px;max-height:37px;padding:3px;line-height:1.25}
+ #studio.hand #phoneTask11{grid-row:3;}#studio.hand #pStatus{display:block;font-size:11px;max-height:37px;padding:3px;line-height:1.25}
  #studio.hand #pBottom{grid-row:4;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:4px}
  #studio.hand #pocket #pBottom button{min-height:38px;padding:4px}
  #studio.hand #pSave{grid-column:1;grid-row:1} #studio.hand #pTools{grid-column:2;grid-row:1}
@@ -310,3 +310,18 @@
 #studio #hint[data-error=true],#studio.hand #pStatus.bad{color:#fff4f4;background:#8e2031;border-radius:4px;padding:5px 8px;max-height:none}
 #studio #pBottom{grid-template-columns:1fr auto}
 #studio #toast:empty{display:none}
+#studio #task11{padding:14px;border-radius:7px;background:#eef5ef;margin-bottom:16px;border-left:3px solid #146753}
+#studio #task11 b{font: bold 20px Georgia;color:#104336}
+#studio #task11 p{color:#3e5950;line-height:1.45;margin:8px 0;font:14px/1.45 system-ui}
+#studio #task11 strong{display:block;color:#095746;font:600 14px system-ui}
+#studio #change11{background:none;border:0;text-decoration:underline;padding:6px 0;color:#165948}
+#studio .cargo11{display:grid;grid-template-columns:1fr 1.2fr auto;gap:6px;margin:5px 0}
+#studio .cargo11>*{min-width:0;width:auto}
+#studio .cargo11 button{font-size:18px}
+#studio #pTop,#studio #blue94{display:none}
+#studio.hand #pStatus:not(.bad){background:#063f35;color:#fff;font:600 13px/1.4 system-ui}
+#studio.hand .pHead strong{font-size:16px}
+#studio.hand.itemOnly #task11{display:none}
+#studio.hand #pocket #phoneTask11 #need11{display:block;width:100%;padding:6px 10px;font:13px/1.3 system-ui;color:#15463d;background:#edf3eb;border:0;border-radius:0;text-align:center;overflow:auto;max-height:58px}
+#studio.hand #pPick span{display:none}
+@media(orientation:landscape) and (max-height:600px){#studio.hand #pocket #phoneTask11 #need11{font-size:11px;max-height:30px;padding:2px 4px}#studio.hand #pStatus:not(.bad){font-size:11px}}

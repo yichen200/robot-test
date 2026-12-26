@@ -112,7 +112,7 @@ function host(){
       if(!map||JSON.stringify(map).length>30000)throw Error()
       const clean={format:7,project:map.project,width:map.width,length:map.length,start:map.start,blind:!!map.blind,
        zones:map.zones.map(({name,x,y,d})=>({name,x,y,d})),
-       boxes:map.boxes.map(({kind,x,y,w,h,turn})=>({kind,x,y,w,h,turn})),
+       boxes:map.boxes.map(({kind,x,y,w,h,turn,name})=>({kind,x,y,w,h,turn,name})),
        cargo:map.cargo.map(({id,color,s,z})=>({id,color,s,z}))}
       text=window.mobileStudio.review(clean,data.rev)
      }catch{text='Invalid layout.'}
@@ -170,7 +170,7 @@ function phone(){
  $('phoneDesign').onclick=()=>{if(layout&&approved)window.mobileStudio.open(layout,rev)}
  $('retry').onclick=()=>location.reload()
  if(!/^robotlab-[a-f0-9]{32}$/.test(id)||!key)return end('Invalid link. Scan the QR code again.')
- let stock=[],zones=[],lastRev,inventory='',commands=''
+ let lastTask11="",stock=[],zones=[],lastRev,inventory='',commands=''
  function optionsFor(node,list){
   const old=node.value
   node.replaceChildren(...list.map(([value,label])=>new Option(label,value)))
@@ -212,6 +212,10 @@ function phone(){
      inventory=sig;stock=m.stock;zones=m.zones
      optionsFor($('cargo'),stock.map(o=>[o.id,o.id+' · '+(zones[o.z]||'AGV')]))
      destinations()
+    }
+    if(sig+m.rev!==lastTask11&&!m.job&&m.phase==='Ready'&&layout?.project?.crate&&stock.some(o=>o.id===layout.project.crate)){
+     lastTask11=sig+m.rev;$("cargo").value=layout.project.crate;destinations()
+     const name=zones[layout.project.to];if([...$('dest').options].some(o=>o.value===name))$('dest').value=name
     }
     $('move').disabled=!!m.job||!$('dest').value
     $('cargo').disabled=$('dest').disabled=!!m.job

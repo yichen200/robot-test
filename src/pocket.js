@@ -1,6 +1,6 @@
 // The floor uses metres. Both projection and touch picking use this transform.
 const studio=$('studio'),island=$('island')
-let flat=false,night=false,zoomMap=1,panX=0,panY=0,patternTab='all',gesture=null,layoutRev=0,awaiting=false
+let flat=true,night=false,zoomMap=1,panX=0,panY=0,patternTab='all',gesture=null,layoutRev=0,awaiting=false
 let projectMap,unprojectMap,hotspots=[]
 let grainTile
 function grain(g){
@@ -134,9 +134,8 @@ function paint(){
  $('pPick').replaceChildren(title,metric,action)
  $('pUndo').disabled=!undo.length;$('pDelete').disabled=!selected
  $('pSave').disabled=awaiting||$('apply').disabled
- $('pSave').textContent=awaiting?'In review':isPhone?'Send layout':'Apply layout'
+ $('pSave').textContent=awaiting?'In review':isPhone?'Send layout':$('apply').textContent
  $('pZoom').textContent=(+zoomMap.toFixed(1))+'×'
- $('pTop').textContent=flat?'Iso view':'Top view'
  for(const b of $('cards').children)b.classList.toggle('chosen',tool===b.dataset.piece)
 }
 function shelf(){
@@ -252,11 +251,11 @@ $('sheetClose').onclick=()=>sheet()
 $('stay95').onclick=()=>$('confirm95').close()
 $('leave95').onclick=()=>{$('confirm95').close();studio.close()}
 function startStudio(l){
- original95=JSON.stringify(l)
+ $('reviewNote').hidden=true;$('pattern').value=l.project?.title==='Chemistry lab'?'chemistry':'empty';original95=JSON.stringify(l)
  lock95(false)
  const mobile=isPhone||innerWidth<=910||side93()
  switch94(mobile);studio.classList.toggle('hand',mobile);studio.classList.remove('preview','sheet','mapOnly','itemOnly')
- fingers93.clear();pinch93=null; $('pocket').inert=false;awaiting=false;gesture=null;zoomMap=1;panX=panY=0;flat=false;patternTab='all'
+ fingers93.clear();pinch93=null; $('pocket').inert=false;awaiting=false;gesture=null;zoomMap=1;panX=panY=0;flat=true;patternTab='all'
  patternTab=Object.keys(kits).find(key=>key!=='all'&&l.boxes.some(o=>isAsset(o.kind)&&kits[key].includes(o.kind)))||'all';draft=null;undo=[];$('toast').textContent='';loadDraft(l)
  studio.showModal()
  shelf();paint()
@@ -269,7 +268,6 @@ $('pTools').onclick=()=>sheet('allTools')
 $('pPick').onclick=()=>{if(tool){choose('');feedback()}else sheet('itemOnly')}
 
 $('pSave').onclick=()=>$('apply').click()
-$('pTop').onclick=()=>{flat=!flat;fit93()}
 $('pZoom').onclick=()=>{zoomMap=zoomMap<2?2:zoomMap<4?4:1;panX=panY=0;paint()
  if(zoomMap>1){
   const hit=hotspots.find(o=>o.i===selected)
@@ -292,7 +290,7 @@ window.mobileStudio={
   if(job||studio.open||$('guide').open||$('pairBox').open)return 'Close the computer dialog or finish the current mission first.'
   if(revision!==rev)return 'The computer layout changed. Reopen Layout to sync.'
   const error=check(map);if(error)return error
-  startStudio(map);$('reviewNote').hidden=false;return ''
+  startStudio(map);$('reviewNote').hidden=false;feedback();return ''
  },
  snapshot:()=>({map:design,rev:revision})
 }
@@ -303,7 +301,7 @@ function switch94(mobile){
  studio.classList.remove('blue')
  $('blue94').textContent='Blueprint'
  if(mobile){
-  $('pStatus').before($('world'))
+  $('phoneTask11').before($('world'))
   $('shelf').append($('groups'),$('cards'))
  }else{
   studio.querySelector('.mapHolder').append($('world'))
@@ -333,7 +331,7 @@ function renderFloor101(island,w,h,ratio,flat,night,zoomMap,panX,panY,selected,h
  const A=draft.width/2,B=draft.length/2,c=flat?1:.84,s=flat?0:.543,f=flat?1:.68
  const wide=!out&&side93(), dx=out?90:wide?155:desk94()?62:36, dy=out?78:wide?32:desk94()?95:143
  const scale=zoomMap*Math.max(.5,Math.min(Math.max(65,w-dx)/(2*A*c+2*B*s+.8),Math.max(65,h-dy)/(2*f*(A*s+B*c)+(flat?.6:2.1))))
- const ox=w/2+panX,oy=h/2+panY+(!out&&desk94()?13:0)+(flat?-2:scale*.49)
+ const ox=w/2+panX,oy=h/2+panY+(!out&&desk94()?14:0)+(flat?-2:scale*.49)
  const P=(a,b,z=0)=>[ox+scale*(a*c-b*s),oy+scale*((a*s+b*c)*f-(flat?0:z*.7332))]
  if(!out)projectMap=P
  if(!out)unprojectMap=([u,v])=>{const x=(u-ox)/scale,y=(v-oy)/(scale*f);return [(x*c+y*s)/(c*c+s*s),(y*c-x*s)/(c*c+s*s)]}
@@ -342,9 +340,9 @@ function renderFloor101(island,w,h,ratio,flat,night,zoomMap,panX,panY,selected,h
  box(0,0,A*2+.54,B*2+.54,-.64,.6,'#839299','#52636d','#364653');g.restore()
  const floor=quad(0,0,A*2,B*2,0);const wash=g.createRadialGradient(w*.42,h*.28,0,w*.5,h*.5,Math.max(w,h)*.68)
  ;['#e4e3df','#c7c8cb','#959699'].forEach((v,i)=>wash.addColorStop(i/2,v))
- poly(floor,night?'#344652':flat?'#b6c1c4':wash);poly(floor,grain(g))
- for(let i=-Math.floor(A);i<=A;i++)line([P(i,-B),P(i,B)],night?'#ffffff25':flat?'#40546050':'#50505814',.65)
- for(let j=-Math.floor(B);j<=B;j++)line([P(-A,j),P(A,j)],night?'#ffffff25':flat?'#40546050':'#50505814',.65)
+ poly(floor,night?'#344652':flat?'#d4dedb':wash);poly(floor,grain(g))
+ for(let i=-Math.floor(A);i<=A;i++)line([P(i,-B),P(i,B)],night?'#ffffff25':flat?'#4054602e':'#50505814',.65)
+ for(let j=-Math.floor(B);j<=B;j++)line([P(-A,j),P(A,j)],night?'#ffffff25':flat?'#4054602e':'#50505814',.65)
  box(0,-B,2*A+.34,.3,0,1.57,'#d9e1e5','#889ba6','#586b78')
  box(-A,0,.3,2*B,0,1.57,'#d9e1e5','#7d939f','#657987')
  for(let i=-A+1;i<A-.5;i+=2.5)box(i,-B+.16,1.1,.07,.51,.65,night?'#ffefad':'#a6bab0',night?'#ffd188':'#7b9e9a','#88755d')
@@ -405,9 +403,10 @@ function renderFloor101(island,w,h,ratio,flat,night,zoomMap,panX,panY,selected,h
   }
   g.restore()
  }
- if(out&&!out.plain){
+ if((out&&!out.plain)||(!out&&route11&&!pull?.on&&!gesture?.move)){
+  const routePreview=out?out.r:route11
   g.lineCap='round'
-  for(const [leg,tone] of [[out.r.pickup,'#c57706'],[out.r.delivery,'#007a62']]){
+  for(const [leg,tone] of [[routePreview.pickup,'#c57706'],[routePreview.delivery,'#007a62']]){
    const points=leg.map(p=>P(...p))
    if(points.length>1){line(points,'#ffffffdf',7);line(points,tone,4)}
    for(const [a,b] of points){g.fillStyle=tone;g.beginPath();g.arc(a,b,4,0,pi*2);g.fill()}
@@ -471,15 +470,15 @@ function renderFloor101(island,w,h,ratio,flat,night,zoomMap,panX,panY,selected,h
   const [x,y]=P(obj.x,obj.y,obj.i?(flat?1.4:3.2):1.1),name=obj.q.name
   const text=obj.i?name+(draft.cargo.some(o=>o.z===obj.i)?' · '+draft.cargo.filter(o=>o.z===obj.i).map(o=>o.id).join('/'):''):name
   g.font=out?'600 15px Arial':'600 11px system-ui'
-  const len=Math.min(out?214:112,g.measureText(text).width+20)
+  const len=Math.min(out?214:desk94()?158:112,g.measureText(text).width+20)
   let u,v
   const outward=cx<w/2?-1:1
-  const spots=!obj.i&&(out||desk94())?[[cx-62,cy-27],[cx+60,cy-24],[cx,cy-35]]:!obj.i?[[cx-39,cy-21],[cx+39,cy-21],[cx,cy-21]]:wide&&scale<16?[[cx+outward*(len/2+18),cy-6],[x,y-9],[cx,cy+18]]:[[x,y-11],[cx,cy+20],[cx+outward*(len/2+17),cy]]
+  const spots=flat&&obj.i?[[cx,cy+(cy<h/2?-1:1)*(obj.h*scale/2+14)],[cx,cy+(cy<h/2?1:-1)*(obj.h*scale/2+14)],[cx,cy]]:!obj.i&&(out||desk94())?[[cx-62,cy-27],[cx+60,cy-24],[cx,cy-35]]:!obj.i?[[cx-39,cy-21],[cx+39,cy-21],[cx,cy-21]]:wide&&scale<16?[[cx+outward*(len/2+18),cy-6],[x,y-9],[cx,cy+18]]:[[x,y-11],[cx,cy+20],[cx+outward*(len/2+17),cy]]
   for(let delta of (out?[0,-34,34,-68,68,102,-102]:[0,-23,23,-46,46])){
    for(const [a,b] of spots){
     const left=wide&&b+delta<182?77:1,right=wide?76:1
     const X=Math.max(left+len/2,Math.min(w-right-len/2,a)),Y=b+delta
-    if(X+len/2>w-right+1||Y<(out?19:wide?11:69)||Y>h-(out?19:wide?11:61)||occupied.some(([p,q,n])=>Math.abs(p-X)<(len+n)/2+3&&Math.abs(q-Y)<(out?32:22)))continue
+    if(X+len/2>w-right+1||Y<(out?19:wide?11:desk94()?53:69)||Y>h-(out?19:wide?11:desk94()?14:61)||occupied.some(([p,q,n])=>Math.abs(p-X)<(len+n)/2+3&&Math.abs(q-Y)<(out?32:22)))continue
     u=X;v=Y;break
    }
    if(u!==undefined)break
