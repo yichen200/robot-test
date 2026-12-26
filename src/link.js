@@ -170,20 +170,23 @@ function phone(){
  $('phoneDesign').onclick=()=>{if(layout&&approved)window.mobileStudio.open(layout,rev)}
  $('retry').onclick=()=>location.reload()
  if(!/^robotlab-[a-f0-9]{32}$/.test(id)||!key)return end('Invalid link. Scan the QR code again.')
- let lastTask11="",stock=[],zones=[],lastRev,inventory='',commands=''
+ let lastTask11="",stock=[],zones=[],places=[],lastRev,inventory='',commands=''
  function optionsFor(node,list){
   const old=node.value
   node.replaceChildren(...list.map(([value,label])=>new Option(label,value)))
   if(list.some(v=>v[0]===old))node.value=old
  }
  function destinations(){
+  const empty=$('cargo').value==='@empty'
+  $('move').textContent=empty?'Go':'Move'
+  if(empty){optionsFor($('dest'),places.map(n=>[n,n]));$('move').disabled=!$('dest').value;return}
   const obj=stock.find(o=>o.id===$('cargo').value)
   optionsFor($('dest'),zones.flatMap((name,i)=>i&&obj&&i!==obj.z&&stock.filter(o=>o.z===i).length<3?[[name,name]]:[]))
   $('move').disabled=!$('dest').value||!obj||obj.z<0
  }
  const send=text=>{if(approved&&link?.open)push({type:'command',text})}
  $('cargo').onchange=destinations
- $('move').onclick=()=>send('Move '+$('cargo').value+' to '+$('dest').value)
+ $('move').onclick=()=>send($('cargo').value==='@empty'?'Go to '+$('dest').value:'Move '+$('cargo').value+' to '+$('dest').value)
  $('pause').onclick=()=>send($('pause').textContent)
  $('cancel').onclick=()=>send('Cancel')
  $('snap').onclick=()=>push({type:'snapshot'})
@@ -209,8 +212,8 @@ function phone(){
     if(lastRev!==m.rev){lastRev=m.rev;$('timeline').replaceChildren();inventory=''}
     let sig=JSON.stringify([m.stock,m.zones])
     if(sig!==inventory){
-     inventory=sig;stock=m.stock;zones=m.zones
-     optionsFor($('cargo'),stock.map(o=>[o.id,o.id+' · '+(zones[o.z]||'AGV')]))
+     inventory=sig;stock=m.stock;zones=m.zones;places=m.places||zones
+     optionsFor($('cargo'),[...stock.map(o=>[o.id,o.id+' · '+(zones[o.z]||'AGV')]),['@empty','No cargo']])
      destinations()
     }
     if(sig+m.rev!==lastTask11&&!m.job&&m.phase==='Ready'&&layout?.project?.crate&&stock.some(o=>o.id===layout.project.crate)){

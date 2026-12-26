@@ -1,4 +1,16 @@
-# RobotLab 11.1 | Scenario Designer
+# RobotLab 11.3 | Scenario Designer
+
+## Travel without cargo
+
+Close the designer with × to use Mission control. Select No cargo and a destination, then press Send (Go on a paired phone). If the selectors are hidden, select Use command form. You can also type Go to Intake, Move to Hood or Go to Home. Send each command separately and wait for arrival. Named equipment requires a reachable stopping point beside it. The robot posts a simulated image on arrival.
+
+To deliver cargo, type Move S1 to Analysis. An explicit navigation command clears a pending clarification. Finish or cancel an active task first. To practice without any crates, import examples/Navigation.json and apply the layout.
+
+## Linked delivery on one floor
+
+Select Bay 3 to Analysis and Load. Alternatively import examples/Bay-3.json. The analyst requests a sealed mock sample via a transfer tray. In Edit task, set Pickup to S1 at Intake, Delivery to Bay 3 and Continue to to Analysis. Close the panel and select Run route. On a paired phone, submit the layout for approval, then select Run route in the replies. Move is still a single delivery.
+
+Orange shows the pickup path, green the first delivery and purple the onward trip. The same robot releases the box on the transfer tray and immediately collects it again. There is no simulated inspection or handoff to another robot. Select Finish here for a one-stop delivery. To start directly at Bay 3, put a crate there and select it under Pickup. Routes support a single intermediate stop.
 
 ## A single floor and one delivery
 
@@ -19,7 +31,7 @@ Use New map for a blank floor or select an example and press Load. Place two sta
 
 ## Option A | GitHub Pages
 
-Publish docs/index.html as v11-1.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
+Publish docs/index.html as v11-3.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
 
 ## Option B | Classroom LAN
 

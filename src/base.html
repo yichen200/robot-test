@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RobotLab 11.1 · Scenario Designer</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RobotLab 11.3 · Scenario Designer</title>
 <style>
 *{box-sizing:border-box}body{background:#0b1015;color:#e7ecf1;margin:0;font:14px/1.45 system-ui,sans-serif;--line:#2d3741;--a:#71e4ce;--mut:#98a9bc;color-scheme:dark}header,nav,.row,form,footer,.bar{display:flex;align-items:center;gap:10px}header{height:62px;border-bottom:1px solid var(--line);padding:0 2.4%;background:#10171e}header b{font-size:17px;letter-spacing:-.5px}header svg{color:var(--a)}header span{color:#adbcc9;border-left:1px solid #455262;padding-left:16px;margin-left:7px}small,label,footer,.cam span,.cam i,.tag{font:11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1px;color:var(--mut)}.tag{color:var(--a);margin-left:auto}main{width:95.2%;max-width:1760px;margin:auto}nav{justify-content:space-between;margin:17px 0;flex-wrap:wrap}h1{font-size:clamp(20px,2vw,29px);letter-spacing:-.8px;font-weight:560;margin:0}h1 em{color:var(--mut);font-size:.62em;font-style:normal;font-weight:400;margin-left:9px}
 button,select,input{font:inherit;border:1px solid #394653;color:inherit;background:#1a242f;padding:8px 11px;border-radius:6px;min-width:0}button,select{cursor:pointer}button:hover:enabled{border-color:var(--a);color:var(--a)}button:disabled{opacity:.45;cursor:default}
@@ -260,11 +260,12 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 /*POCKET*/</style>
 <dialog id="studio"><div id="reviewNote" hidden style="background:#ffe6b0;padding:10px;text-align:center">Phone layout · Review the floor, then Apply &amp; reset or Discard.</div><dialog id="maps99" aria-labelledby="mapHeading99">
 <div class="title99"><h2 id="mapHeading99">Scenario &amp; files</h2><button class="x95" id="close99" aria-label="Close map files">×</button></div>
-<p>Describe the need and choose one delivery. The map updates when you close this panel.</p>
+<p>Choose a delivery. Add a second stop to drop off and collect the same crate again.</p>
 <label>Scenario name<input id="title99" maxlength="54" placeholder="Campus library returns"></label>
 <label>Team<input id="team99" maxlength="32" placeholder="Team 01"></label>
 <label>Who needs the delivery and when?<textarea id="goal99" maxlength="180" rows="2" placeholder="Describe the task and who benefits."></textarea></label>
 <div class="example99"><label>Pickup<select id="cargo99"></select></label><label>Delivery<select id="dest99"></select></label></div>
+<label id="more112">Continue to (optional)<select id="next112"></select></label>
 <label>PNG style<select id="style101"><option value="scene">Scene + route · Presentation</option><option value="model">Scene only · Clean model</option><option value="blueprint">Blueprint · Top view</option></select></label>
 <p id="status99" role="status"></p>
 <div class="example99"><button id="export" class="accent">Download JSON</button><button id="png99">Download PNG</button></div>
@@ -277,7 +278,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <small>01 / SITE</small>
 <div class="pair"><label>Width · m<input type="number" id="sizeX" min="10" max="24" step=".2"></label><label>Length · m<input type="number" id="sizeY" min="10" max="24" step=".2"></label></div>
 <div class="row"><button id="resizeMap">Resize</button><button id="blank">New map</button></div>
-<div class="row"><select id="pattern" aria-label="Example floor"><option value="empty">Starter floor</option><option value="neighborhood">Neighborhood</option><option value="hospital">Hospital</option><option value="library">Library</option><option value="chemistry">Chemistry lab</option><option value="two11">Two analysis docks</option><option value="4">Process lab</option><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option></select><button id="loadSample">Load</button></div>
+<div class="row"><select id="pattern" aria-label="Example floor"><option value="empty">Starter floor</option><option value="neighborhood">Neighborhood</option><option value="hospital">Hospital</option><option value="library">Library</option><option value="chemistry">Chemistry lab</option><option value="chain112">Bay 3 to Analysis</option><option value="two11">Two analysis docks</option><option value="4">Process lab</option><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option></select><button id="loadSample">Load</button></div>
 <small>02 / BUILD KIT</small>
 <div id="tools"></div>
 <p>Dock cards accept crates. Equipment blocks the robot’s path. Load replaces the floor. Changing the build kit keeps your layout.</p>
@@ -308,7 +309,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <div id="phases"></div><div id="plan"></div><div id="trip"><select id="itemPick" aria-label="Cargo"></select> → <select id="dropPick" aria-label="Destination"></select><button id="go" class="accent">Dispatch</button><span id="routeRead"></span></div><div id="stations"></div></article>
 <aside id="missions"><div class="bar"><b>Mission control</b><div class="row"><button id="stop">Pause</button><button class="x95" id="hideChat" title="Close mission control" aria-label="Close mission control">×</button></div></div><div id="thread"></div><div id="feed" hidden></div><div class="compose"><div id="choices"></div><div id="composer"></div></div></aside></section>
 <footer><span>SIMULATED VIEWS &nbsp; / &nbsp; Drag to orbit · Scroll to zoom · Double-click to reset</span><span id="tele"></span></footer>
-</main><dialog id="guide"><div class="title95"><h2>Student guide</h2><button class="x95" id="closeGuide" title="Close Student guide" aria-label="Close Student guide">×</button></div><p>General view shows five synchronized views. Select a camera to enlarge it. Use General view to return. In Mission control, select a crate and destination to fill the command. Edit it or type a different command. Send or Enter runs the command. Open Menu to pair a phone, edit the layout or switch scenarios. For a close-up of the gripper choose Arm detail.</p><p>Select Hospital, Library or Chemistry lab in the build kit. Dock cards are robot stops. Other equipment occupies floor space. Drop a crate on a dock. Choose a floor and press Load to replace the layout, or choose New map to start from scratch. Use Map files to download the editable JSON and a PNG for your presentation. On a phone, open Settings → Map files. To replay a project, open its JSON and choose Apply &amp; reset.</p><p>In Edit layout, set width and length to 10–24 m in 0.2 m steps. New map starts a blank floor with one parking space. Resize keeps your pieces. Drag two stations onto the grid and a crate onto a tray. Move Parking to set the home base. Add walls, racks and tanks. Use R to rotate and Delete to remove a selected piece. Undo restores the previous edit. All stops must be reachable.</p><p>Edit layout → choose Starter floor or Detour challenge → Load. Drag stops and barriers. Edit names, directions and cargo slots. Preview a path, then Apply &amp; reset. Choose a crate and destination, then press Send. Export JSON before leaving to keep the initial plan. Names and IDs are used in chat, e.g. Move S1 to Clean lab.</p><p>Each station holds three crates. A white ring marks the start. Arrows point toward the trays. The teal line shows the current path, and gold shows the planned delivery. Try moving Wall 1 and recording the new distance.</p><p>Commands use keywords and station names. The simulation uses fixed obstacles and scripted grasping. It does not control physical equipment.</p></dialog>
+</main><dialog id="guide"><div class="title95"><h2>Student guide</h2><button class="x95" id="closeGuide" title="Close Student guide" aria-label="Close Student guide">×</button></div><p>General view shows five synchronized views. Select a camera to enlarge it. Use General view to return. Choose No cargo for navigation, or type Go to Home. Select a crate and destination to fill the command. Edit it or type a different command. Send or Enter runs the command. Open Menu to pair a phone, edit the layout or switch scenarios. For a close-up of the gripper choose Arm detail.</p><p>Select Hospital, Library or Chemistry lab in the build kit. Dock cards are robot stops. Other equipment occupies floor space. Drop a crate on a dock. Choose a floor and press Load to replace the layout, or choose New map to start from scratch. Use Map files to download the editable JSON and a PNG for your presentation. On a phone, open Settings → Map files. To replay a project, open its JSON and choose Apply &amp; reset.</p><p>In Edit layout, set width and length to 10–24 m in 0.2 m steps. New map starts a blank floor with one parking space. Resize keeps your pieces. Drag two stations onto the grid and a crate onto a tray. Move Parking to set the home base. Add walls, racks and tanks. Use R to rotate and Delete to remove a selected piece. Undo restores the previous edit. All stops must be reachable.</p><p>Edit layout → choose Starter floor or Detour challenge → Load. Drag stops and barriers. Edit names, directions and cargo slots. Preview a path, then Apply &amp; reset. Choose a crate and destination, then press Send. Export JSON before leaving to keep the initial plan. Names and IDs are used in chat, e.g. Move S1 to Clean lab.</p><p>Each station holds three crates. A white ring marks the start. Arrows point toward the trays. The teal line shows the current path, and gold shows the planned delivery. Try moving Wall 1 and recording the new distance.</p><p>Commands use keywords and station names. The simulation uses fixed obstacles and scripted grasping. It does not control physical equipment.</p></dialog>
 <dialog id="pairBox"><div class="title95"><h2>Pair a phone</h2><button class="x95" id="dismiss" title="Close Pair a phone" aria-label="Close Pair a phone">×</button></div><p id="notice" role="status"></p><canvas id="qr" hidden></canvas><div class="row"><button id="create" class="accent">New code</button><button id="copy" hidden>Copy link</button><button id="allow" hidden class="accent">Approve phone</button><button id="end" hidden>End session</button></div><p>Only approve your student's device. Keep this tab visible during the task. Only simulator images are shared.</p></dialog>
 <script>
 'use strict';
@@ -336,6 +337,11 @@ let design,draft,selected=0,editing=false,undoStack=[],dragItem=null,route=[],le
 const station=(name,x,y,d=0)=>({name,x,y,d}),ob=(kind,x,y,w,h)=>({kind,x,y,w,h})
 /*KITS10*/
 function sample(v='4'){
+ if(v==='chain112'){
+  const L=sample('two11');L.zones[3].name='Bay 3'
+  Object.assign(L.project,{goal:'Route the sealed mock sample through the Bay 3 transfer tray before delivery to Analysis.',to:3,follow:2})
+  return L
+ }
  if(v==='two11'){
   const L=floor10('chemistry');L.zones.push(station('Analysis 2',1.6,3.8,2));return L
  }
@@ -416,6 +422,7 @@ const pos=q=>[q.x,q.y]
 function check(L,structOnly=false){
  if(L?.project!=null){
  const t=L.project
+ if(t.follow!==undefined&&(!Number.isInteger(t.follow)||t.follow<0||t.follow>8))return 'Invalid second stop.'
  if(typeof t.title!=='string'||t.title.length>54||typeof t.team!=='string'||t.team.length>32||typeof t.goal!=='string'||t.goal.length>180||typeof t.crate!=='string'||t.crate.length>6||!Number.isInteger(t.to))return 'Invalid scenario details.'
  }
  if(L?.format===6){L.width=14;L.length=18.8;L.format=7}
@@ -426,8 +433,7 @@ function check(L,structOnly=false){
  for(const q of L.boxes)if(!q||!grid(q.x)||!grid(q.y)||!grid(q.w)||!grid(q.h)||Math.min(q.w,q.h)<.4||(!['rack','wall','tank'].includes(q.kind)&&!(typeof q.kind==='string'&&isAsset(q.kind)))||(q.turn!=null&&![0,1,2,3].includes(q.turn)))return 'Obstacle sizes must be at least 0.4 m, in 0.2 m steps.'
  for(const q of L.cargo)if(!q||typeof q.id!=='string'||!/^[A-Z][A-Z0-9]{0,4}[0-9]$/.test(q.id)||!Object.keys(palette).includes(q.color)||!Number.isInteger(q.z)||q.z<1||!L.zones[q.z]||![0,1,2].includes(q.s))return 'Crate ID must start with a letter and end in a digit, e.g. R2 or KIT12 (2–6 characters).'
  if(structOnly)return ''
- if(L.zones.length<3)return 'Add at least two cargo stations.'
- if(!L.cargo.length)return 'Place at least one crate.'
+ if(L.cargo.length&&L.zones.length<3)return 'Add a delivery station or remove cargo for navigation only.'
  for(let group of [L.zones.map(q=>q.name.trim().toLowerCase()).concat(L.cargo.map(q=>q.id.toLowerCase())),L.cargo.map(q=>q.z+'-'+q.s)])if(new Set(group).size!==group.length)return 'Use unique names, crate IDs and slots.'
  const rs=rects(L),B=expanded(L),desc=i=>i<L.zones.length-1?L.zones[i+1].name:'Obstacle '+(i-L.zones.length+2)
  for(let [i,[a,b,c,d]] of rs.entries()){
@@ -974,15 +980,17 @@ function mission11(L){
  const choices=L.zones.map((q,i)=>i).filter(i=>i&&i!==o.z&&L.cargo.filter(c=>c.z===i).length<3)
  const to=choices.includes(L.project?.to)?L.project.to:choices[0]
  if(!to)return null
- return {o,to,text:o.id+' · '+L.zones[o.z].name+' → '+L.zones[to].name}
+ const follow=L.project?.follow||0
+ return {o,to,follow,text:o.id+' · '+L.zones[o.z].name+' → '+L.zones[to].name+(follow?' → '+(L.zones[follow]?.name||'?'):'')}
 }
 function update11(issue){
  const t=draft.project||{},m=mission11(draft)
  $('title11').textContent=t.title||'Delivery task'
  $('goal11').textContent=t.goal||'Choose a crate and a destination. Keep an aisle open between them.'
- $('route11').textContent=m?.text||'Add a crate and two stations.'
+ $('route11').textContent=m?.text||'No cargo · Navigate only'
  route11=null
- const dest=preview111===selected&&selected>0&&draft.zones[selected]&&m&&selected!==m.o.z&&selected!==m.to?selected:0
+ if(m?.follow&&(!draft.zones[m.follow]||m.follow===m.to||m.follow===m.o.z||draft.cargo.filter(c=>c.z===m.follow).length>=3))issue='Edit task to choose an available second stop.'
+ const dest=!m?.follow&&preview111===selected&&selected>0&&draft.zones[selected]&&m&&selected!==m.o.z&&selected!==m.to?selected:0
  const full=dest&&draft.cargo.filter(o=>o.z===dest).length>=3
  const info=$('route111')
  info.replaceChildren()
@@ -994,9 +1002,10 @@ function update11(issue){
  if(!issue&&m&&!full){
   const B=expanded(draft),a=pos(draft.zones[draft.start]),b=pos(draft.zones[m.o.z]),c=pos(draft.zones[m.to])
   const pickup=path(a,b,B),original=path(b,c,B),delivery=dest?path(b,pos(draft.zones[dest]),B):original
-  if(pickup&&delivery&&original){
+  const onward=m.follow?path(c,pos(draft.zones[m.follow]),B):null
+  if(pickup&&delivery&&original&&(!m.follow||onward)){
    const first=lengthOf(pickup),second=lengthOf(delivery)
-   route11={pickup,original,delivery,alt:dest,total:(first+second).toFixed(1)}
+   route11={pickup,original,delivery,onward,alt:dest,total:(first+second+(onward?lengthOf(onward):0)).toFixed(1)}
    row('gold111','Pickup · '+first.toFixed(1)+' m')
    row('green111',draft.zones[m.to].name+' · '+lengthOf(original).toFixed(1)+' m')
    if(dest){
@@ -1004,11 +1013,12 @@ function update11(issue){
     const delta=second-lengthOf(original)
     row('',Math.abs(delta)<.05?'Same travel distance.':Math.abs(delta).toFixed(1)+' m '+(delta<0?'shorter':'longer')+' than current route.')
    }
-   else if(draft.zones.length>3)row('','Tap another dock to preview its route.')
+   else if(onward)row('purple112',draft.zones[m.to].name+' → '+draft.zones[m.follow].name+' · '+lengthOf(onward).toFixed(1)+' m')
+   else if(draft.zones.length>3)row('','Tap a dock to compare. To add a stop, choose Edit task.')
   }
  }
  const alt=route11?.alt,ready=route11&&!isPhone&&$('reviewNote').hidden
- $('apply').textContent=alt?'Use destination':ready?'Run delivery':'Apply layout'
+ $('apply').textContent=alt?'Use destination':ready?(m.follow?'Run route':'Run delivery'):'Apply layout'
  const msg=issue||(full?'Destination full. Free a slot or choose another dock.':route11?(alt?'Preview · '+m.o.id+' → '+draft.zones[dest].name:m.text)+'  ·  '+route11.total+' m total':'All stations reachable.')
  note(msg,!!issue||!!full)
  for(const k of ['hint','pStatus','need11'])$(k).dataset.preview=alt?'yes':'no'
@@ -1092,8 +1102,9 @@ function feedback(){
  warnings103=result.marks;unreachable103=result.bad
  const issue=result.message||err
  update11(issue)
- $('apply').disabled=!!issue||!route11
- if(!issue&&!route11&&!mission11(draft))note('Free a tray slot at the destination.',true)
+ $('apply').disabled=!!issue||(!route11&&!!draft.cargo.length)
+ if(!issue&&!draft.cargo.length)note('Navigation only · Apply the layout, then select a destination.')
+ else if(!issue&&!route11&&!mission11(draft))note('Free a tray slot at the destination.',true)
  plot(G,draft);paint()
 }
 function remember(){undo.push([copy(draft),selected]);if(undo.length>50)undo.shift();$('undo').disabled=false;$('toast').textContent=''}
@@ -1176,6 +1187,10 @@ $('remove').onclick=()=>{
  if(!selected)return
  preview111=0;remember()
  if(zoneIndex()){
+ if(draft.project?.follow){
+  if(draft.project.to===selected||draft.project.follow===selected)draft.project.follow=0
+  else if(draft.project.follow>selected)draft.project.follow--
+ }
  if(draft.project&&draft.project.to>=selected)draft.project.to=draft.project.to===selected?0:draft.project.to-1
  draft.zones.splice(selected,1);draft.cargo=draft.cargo.filter(o=>o.z!==selected);draft.cargo.forEach(o=>{if(o.z>selected)o.z--})
  if(draft.start===selected)draft.start=0;else if(draft.start>selected)draft.start--
@@ -1334,11 +1349,14 @@ function plan99(){
  if(blocked>=0)return {issue:'No route from the start to '+draft.zones[blocked].name+'.'}
  const pickup=network[cargo.z],delivery=path(pos(draft.zones[cargo.z]),pos(draft.zones[to]),expanded(draft))
  if(!delivery)return {issue:'No delivery route.'}
- return {pickup,delivery,cargo,to,total:(lengthOf(pickup)+lengthOf(delivery)).toFixed(1)}
+ const follow=+$('next112').value
+ const onward=follow?path(pos(draft.zones[to]),pos(draft.zones[follow]),expanded(draft)):null
+ if(follow&&!onward)return {issue:'No route to the next stop.'}
+ return {pickup,delivery,cargo,to,onward,follow,total:(lengthOf(pickup)+lengthOf(delivery)+(onward?lengthOf(onward):0)).toFixed(1)}
 }
 function status99(){
  const result=plan99(),err=check(draft,true),plain=$('style101').value==='model'
- $('status99').textContent=result.issue?'Draft only. '+result.issue:result.total+' m planned from start through pickup to delivery.'
+ $('status99').textContent=result.issue?'Draft only. '+result.issue:result.total+' m total'+(result.follow?' · '+draft.zones[result.to].name+' → '+draft.zones[result.follow].name+' · '+lengthOf(result.onward).toFixed(1)+' m':' · One delivery')
  $('status99').classList.toggle('incomplete',!!result.issue)
  $('export').disabled=!!err
  $('png99').disabled=plain?!!err:!!result.issue
@@ -1347,10 +1365,17 @@ function status99(){
 function targets99(){
  const obj=draft.cargo.find(o=>o.id===$('cargo99').value)
  opts($('dest99'),draft.zones.map((q,i)=>[i,q.name]).filter(([i])=>obj&&i&&i!==obj.z&&draft.cargo.filter(o=>o.z===i).length<3),draft.project?.to||2)
+ stops112(draft.project?.follow||0)
+}
+function stops112(value){
+ const to=+$('dest99').value,o=draft.cargo.find(c=>c.id===$('cargo99').value)
+ const list=draft.zones.map((z,i)=>[i,z.name]).filter(([i])=>i&&to&&i!==to&&o&&i!==o.z&&draft.cargo.filter(c=>c.z===i).length<3)
+ opts($('next112'),[[0,'Finish here'],...list],value)
+ $('more112').hidden=!list.length
  status99()
 }
 function store99(){
- const project={title:$('title99').value.trim(),team:$('team99').value.trim(),goal:$('goal99').value.trim(),crate:$('cargo99').value,to:+$('dest99').value}
+ const project={title:$('title99').value.trim(),team:$('team99').value.trim(),goal:$('goal99').value.trim(),crate:$('cargo99').value,to:+$('dest99').value,follow:+$('next112').value}
  if(JSON.stringify(project)!==JSON.stringify(draft.project)&&(draft.project||project.title||project.team||project.goal||filesTouched99))draft.project=project
  return project
 }
@@ -1364,7 +1389,8 @@ $('files99').onclick=$('mobileFiles99').onclick=()=>{
  maps99.showModal();maps99.scrollTop=0
 }
 $('cargo99').onchange=()=>{filesTouched99=true;targets99()}
-$('dest99').onchange=()=>{filesTouched99=true;status99()}
+$('dest99').onchange=()=>{filesTouched99=true;stops112(+$('next112').value)}
+$('next112').onchange=()=>{filesTouched99=true;status99()}
 $('close99').onclick=()=>{store99();maps99.close()}
 maps99.onclose=()=>{preview111=0;if(studio.open)feedback()}
 maps99.oncancel=()=>{store99()}
@@ -1392,7 +1418,7 @@ $('png99').onclick=()=>{
  }
  filesTouched99=true
  const t=store99(),m=document.createElement('canvas')
- plot(m.getContext('2d'),draft,false,[[r.pickup,'#ffce70'],[r.delivery,'#69ead1']],true)
+ plot(m.getContext('2d'),draft,false,[[r.pickup,'#ffce70'],[r.delivery,'#69ead1'],[r.onward,'#c3a5ff']],true)
  const c=document.createElement('canvas'),g=c.getContext('2d'),width=c.width=Math.max(1000,m.width+96)
  c.height=m.height+416
  g.fillStyle='#f6f7f1';g.fillRect(0,0,width,c.height)
@@ -1402,7 +1428,7 @@ $('png99').onclick=()=>{
  text99(draft.width+' × '+draft.length+' m     /     '+draft.zones.length+' stations     /     '+draft.cargo.length+' crates     /     Start at '+draft.zones[draft.start].name,48,151,'23px Arial','#355b53')
  g.drawImage(m,(width-m.width)/2,180)
  const y=180+m.height
- text99('Move '+t.crate+' from '+draft.zones[r.cargo.z].name+' to '+draft.zones[r.to].name,48,y+47,'bold 29px Arial','#0b433a')
+ text99('Move '+t.crate+' from '+draft.zones[r.cargo.z].name+' to '+draft.zones[r.to].name+(r.follow?' → '+draft.zones[r.follow].name:''),48,y+47,'bold 29px Arial','#0b433a')
  g.fillStyle='#dc9e30';g.fillRect(48,y+74,40,8)
  g.fillStyle='#19ab90';g.fillRect(285,y+74,40,8)
  text99('To pickup',103,y+86,'22px Arial','#29463e')
@@ -1427,8 +1453,8 @@ $('file').onchange=async e=>{
  e.target.value=''
 }
 $('apply').onclick=()=>{
- if(check(draft)||!route11)return
- if(route11.alt){
+ if(check(draft)||(!route11&&draft.cargo.length))return
+ if(route11?.alt){
   remember()
   const m=mission11(draft)
   draft.project={title:'',goal:'',team:'',...draft.project,crate:m.o.id,to:route11.alt}
@@ -1443,8 +1469,9 @@ $('apply').onclick=()=>{
  }
  const run=$('reviewNote').hidden&&!!route11,task=mission11(draft)
  design=copy(draft)
+ if(!design.cargo.length&&design.project)Object.assign(design.project,{crate:'',to:0,follow:0})
  if(task)design.project={title:'',goal:'',team:'',...design.project,crate:task.o.id,to:task.to}
- mode='general';$('view').value=mode;$('count').value='custom';$('studio').close();reset();if(run)dispatch()
+ mode='general';$('view').value=mode;$('count').value='custom';$('studio').close();reset();if(run){if(task?.follow)runLinked112();else dispatch()}
 }
 // Project the same crate centers the 3D renderer uses, including a moving gripper.
 function drawLabels(){
@@ -1609,21 +1636,21 @@ function log(msg,me=false,view=false){
  if(view){
  if(phase==='obscured'){ $('feed').append(d);$('feed').scrollTop=$('feed').scrollHeight;return }
  const c=document.createElement('canvas');scene(c,1,angle,640,499,pan)
- const im=document.createElement('img');im.src=c.toDataURL('image/jpeg',.91);im.alt='Simulated capture · '+names[loc];im.onload=()=>{$('feed').scrollTop=$('feed').scrollHeight};d.append(im)
+ const im=document.createElement('img');im.src=c.toDataURL('image/jpeg',.91);im.alt='Simulated capture · '+place113(loc);im.onload=()=>{$('feed').scrollTop=$('feed').scrollHeight};d.append(im)
  }
  $('feed').append(d);$('feed').scrollTop=$('feed').scrollHeight
 }
-function photo(){const list=at(loc);log(names[loc]+' · '+list.length+' / 3 slots · '+(list.map(tag).join(', ')||'Tray empty')+'.',false,true)}
+function photo(){const list=at(loc);log(place113(loc)+' · '+list.length+' / 3 slots · '+(list.map(tag).join(', ')||'Tray empty')+'.',false,true)}
 function active(){return ['approach','carry','visit','return'].includes(phase)}
 function render(){
  if(gpu){$('warn').hidden=phase!=='obscured';if(phase==='obscured')$('warn').textContent='Inspection camera blocked · Recheck to use the offset camera'}
  draw()
  $('state').textContent=paused?'Paused':({obscured:'View blocked',ask:'Choose a crate',dest:'Choose destination',approach:'Collecting',carry:'In transit',visit:'Navigating',return:'Returning item',ready:'Ready',done:'Complete',missing:'No match',cancelled:'Cancelled'})[phase]
- $('plan').textContent=job?(job.kind==='delivery'?((held()?tag(held()):(job.id||job.color||'Select item')+(job.source?' at '+names[job.source]:''))+' → '+(names[job.to]||'Choose destination')):'Go to '+names[job.to]):'At '+names[loc]+' · Ready for a new task'
+ $('plan').textContent=job?(job.kind==='delivery'?((held()?tag(held()):(job.id||job.color||'Select item')+(job.source?' at '+names[job.source]:''))+' → '+(names[job.to]||'Choose destination')):'Go to '+place113(job.to)):'At '+place113(loc)+' · Ready for a new task'
  $('edit').disabled=!!job;$('go').disabled=!!job;$('play').disabled=!!job
  if(!job)dispatchMenus()
  $('routeRead').textContent=job&&routeLen?routeLen.toFixed(1)+' m planned':''
- const stages=['Approach','Pick','Transit','Place','Done']
+ const stages=job?.kind==='visit'&&!held()?['Navigate','Arrive']:['Approach','Pick','Transit','Place','Done']
  const current=phase==='done'?4:armTask?armTask.picking?1:3:held()?2:phase==='approach'||phase==='visit'?0:-1
  $('phases').innerHTML=stages.map((v,i)=>'<span class="'+(current===i?'on':'')+'">'+('0'+(i+1))+' '+v+'</span>').join('')
  if(armTask)$('state').textContent=paused?'Paused':gripStage+' · '+armTask.o.id
@@ -1631,6 +1658,7 @@ function render(){
  $('count').disabled=active()
  $('choices').replaceChildren()
  function chip(label,cmd){let b=document.createElement('button');b.textContent=label;b.onclick=()=>send(cmd);$('choices').append(b)}
+ if(!job&&phase==='ready'&&design.project?.follow)chip('Run route','Run route')
  if(phase==='obscured'){chip('Recheck','Recheck')}
  else if(phase==='ask'){
  for(const o of job.options)chip(o.id+' · '+names[o.z],o.id)
@@ -1657,7 +1685,8 @@ function reset(){
  render()
  const cargo=$('itemPick').value,dest=names[+$('dropPick').value]
  initialCommand=delivery98()
- updateComposer();log('Ready at '+names[loc]+'. '+(dest?'Choose a crate and destination below or type a command. Press Send to start. I’ll post photos here.':'Open Menu and select Edit layout to free up a tray slot.'))
+ if(items.length&&design.project?.follow){updateComposer();log('Run route to move '+design.project.crate+' via '+names[design.project.to]+' to '+names[design.project.follow]+'. Move commands run a single trip.');return}
+ updateComposer();log('Ready at '+place113(loc)+'. To travel empty, select No cargo or type Go to Intake. '+(items.length&&dest?'Choose a crate and destination below or type a command. Press Send to start. I’ll post photos here.':'Choose a destination and press Send.'))
 }
 let lastSource
 function parseText(s){
@@ -1674,12 +1703,75 @@ function parseText(s){
  }
  return {zones,ids,rest}
 }
+const empty113='@empty'
+function places113(){
+ const seen=new Set(names.map(n=>n.toLowerCase()))
+ return [...names,...design.boxes.flatMap(o=>{
+  const n=o.name?.trim(),key=n?.toLowerCase()
+  if(!n||seen.has(key)||design.boxes.filter(b=>b.name?.trim().toLowerCase()===key).length!==1)return []
+  seen.add(key);return [n]
+ })]
+}
+function place113(i){return names[i]??places113()[i]??'destination'}
+function approach113(i){
+ // Aim at a named fixture from outside its expanded footprint.
+ const o=design.boxes.find(b=>b.name?.trim()===place113(i))
+ if(!o)return false
+ const candidates=[]
+ for(const side of [-1,1])for(const axis of [0,1]){
+  const span=(axis?o.w:o.h)/2
+  for(const offset of [0,-span*.7,span*.7])for(const gap of [1.5,1.2,2]){
+   const p=[o.x,o.y]
+   p[axis]+=side*((axis?o.h:o.w)/2+gap);p[1-axis]+=offset
+   const q=p.map(snap)
+   if(safe(q,blocks))candidates.push(q)
+  }
+ }
+ candidates.sort((a,b)=>dist(a,[x,y])-dist(b,[x,y]))
+ for(const q of candidates)if(path([x,y],q)){
+  xy[i]=q;headings[i]=Math.atan2(o.x-q[0],q[1]-o.y);return true
+ }
+ return false
+}
+function navigate113(i){
+ if(held()||armTask||active()||job&&phase!=='ask'&&phase!=='dest'){
+  log('Finish or cancel the current task before navigating without cargo.');return
+ }
+ if(i<0||!place113(i)){log('Unknown destination. Choose a place under No cargo.');return}
+ if(i>=names.length&&!approach113(i)){log('No accessible stopping point near '+place113(i)+'.');return}
+ if(!path([x,y],xy[i])){log('No route to '+place113(i)+'.');return}
+ if(job)log('Cleared the unfinished delivery request.')
+ job={kind:'visit',to:i};paused=false;phase='ready';start()
+}
+function navigationText113(s){
+ const command=s.match(/^(?:please\s+)?(?:go|drive|navigate|return|travel|head|move|visit|inspect)(?:\s+back)?(?:\s+to)?\s+(?:the\s+)?(.+)$/i)
+ const target=(command?.[1]||s).replace(/\s+(?:without (?:cargo|a load)|empty|please)$/,'')
+ const normalize=v=>v.toLowerCase().trim().replace(/\s+/g,' ')
+ const list=places113()
+ let i=list.findIndex(n=>normalize(n)===normalize(target))
+ if(i<0&&target==='home')i=0
+ if(i<0){
+  const compact=normalize(target).replace(/ /g,'')
+  const matches=list.map((n,j)=>normalize(n).replace(/ /g,'')===compact?j:-1).filter(j=>j>=0)
+  if(matches.length===1)i=matches[0]
+ }
+ if(i>=0&&(command||!job||i===0)){navigate113(i);return true}
+ if(command&&/^(?:please )?(?:go|drive|navigate|travel|return|visit|inspect|head|move (?:back )?to)\b/.test(s)){
+  log('Unknown destination. Try Go to Home or select No cargo to see available places.');return true
+ }
+ return false
+}
 function dispatchMenus(){
  const old=$('itemPick').value
- opts($('itemPick'),items.map(o=>[o.id,o.id+' · '+names[o.z]]),old||design.project?.crate||($('count').value==='4'?'R2':items[0].id))
+ opts($('itemPick'),[[empty113,'No cargo'],...items.map(o=>[o.id,o.id+' · '+names[o.z]])],old||design.project?.crate||($('count').value==='4'?'R2':items[0]?.id||empty113))
  destMenus()
 }
 function destMenus(){
+ if($('itemPick').value===empty113){
+  opts($('dropPick'),places113().map((n,i)=>[i,n]),$('dropPick').value||0)
+  $('go').disabled=$('play').disabled=!!job
+  return
+ }
  let o=items.find(t=>t.id===$('itemPick').value)
  if(!o)return
  const last=+$('dropPick').value
@@ -1687,9 +1779,18 @@ function destMenus(){
  opts($('dropPick'),list,last||design.project?.to||($('count').value==='4'?4:2))
  $('go').disabled=$('play').disabled=!list.length||!!job
 }
+function runLinked112(){
+ const t=design.project
+ if(job||!t?.follow)return
+ const o=items.find(c=>c.id===t.crate)
+ if(!o||o.z!==design.cargo.find(c=>c.id===t.crate)?.z||freeSlot(t.to)==null||freeSlot(t.follow)==null){log('Check the starting crate and tray space, or reset the layout.');return}
+ log('Route: '+t.crate+' · '+names[o.z]+' → '+names[t.to]+' → '+names[t.follow],true)
+ job={kind:'delivery',id:t.crate,to:t.to,follow:t.follow};start()
+}
 function dispatch(){
  if(job)return
  let id=$('itemPick').value,to=+$('dropPick').value
+ if(id===empty113){send('Go to '+place113(to));return}
  if(!id||!to)return
  initialCommand='';log('Move '+id+' to '+names[to],true);job={kind:'delivery',id,to};start()
 }
@@ -1708,6 +1809,7 @@ function validateDrop(i){
  job.destSlot=s;return true
 }
 function changeTo(i){
+ if(job?.follow&&i!==job.to){log('Cancel the linked route before changing stops.');return false}
  if(i===job.source||freeSlot(i)==null){log('Choose a different station with an empty slot.');return false}
  const p=path(held()&&!armTask?[x,y]:xy[job.source],xy[i])
  if(!p){log('No clear path. Keeping the current destination.');return false}
@@ -1724,10 +1826,18 @@ function planTo(i){
  return true
 }
 function end(state){
- if(state==='done'&&job?.kind==='delivery')log('Delivered · '+distance11.toFixed(1)+' m driven · '+time11.toFixed(1)+' s simulated, including pickup and placement.')
+ if(state==='done'&&job?.follow&&!job.cancel&&items.some(o=>o.id===job.id&&o.z===job.to)){
+  const {id,to,follow}=job
+  log('Handoff at '+names[to]+' · '+distance11.toFixed(1)+' m. Collecting '+id+' again for '+names[follow]+'.')
+  route=[];legGoal=null;gripStage='Standby';paused=false;delay=0
+  job={kind:'delivery',id,to:follow,prior:distance11,elapsed:time11}
+  start();return
+ }
+ if(state==='done'&&job?.prior!=null)log('Route complete · '+(job.prior+distance11).toFixed(1)+' m total · '+(job.elapsed+time11).toFixed(1)+' s simulated.')
+ else if(state==='done'&&job?.kind==='delivery')log('Delivered · '+distance11.toFixed(1)+' m driven · '+time11.toFixed(1)+' s simulated, including pickup and placement.')
  route=[];legGoal=null;gripStage='Standby';phase=state;job=null;paused=false;delay=0;render()}
 function start(){
- if(job.kind==='visit'){if(!planTo(job.to))return;phase='visit';log('Heading to '+names[job.to]+'.');delay=150;render();return}
+ if(job.kind==='visit'){if(!planTo(job.to))return;phase='visit';log('Heading to '+place113(job.to)+' without cargo.');delay=150;render();return}
  let list=items.filter(o=>(!job.id||job.id===o.id)&&(!job.color||o.color===job.color)&&(!job.from||job.from===o.z))
  if(!list.length){log('No matching crate'+(job.from?' at '+names[job.from]:'')+'. Check the inventory.');end('missing');return}
  if(list.length===1)job.id=list[0].id
@@ -1751,7 +1861,7 @@ function pick(){
 function arrive(){
  if(blind&&loc===1&&!job.cancel){phase='obscured';log('Camera obstructed. I cannot confirm the target. Recheck from another angle?',false,true);render();return}
  if(phase==='approach'){photo();pick();return}
- if(phase==='visit'){if(job.cancel){log('Cancelled at '+names[loc]+'.');end('cancelled');return}if(loc)photo();else log('Back at '+names[0]+'.');end('done');return}
+ if(phase==='visit'){if(job.cancel){log('Cancelled at '+place113(loc)+'.');end('cancelled');return}if(loc&&loc<names.length)photo();else log((loc?'Stopped beside ':'Arrived at ')+place113(loc)+' · No cargo.',false,true);end('done');return}
  if(!held())return end('cancelled')
  if(!job.cancel)held().s=job.destSlot
  beginArm(held(),false)
@@ -1776,8 +1886,8 @@ function armStep(dt){
  a.time=Math.min(duration,a.time+dt)
  let t=ease(a.time/duration);hand=mix(a.point,point,t);gap=a.opening+(opening-a.opening)*t;dirty=true
  if(a.time<duration)return
- if(event==='attach'){a.o.z=-1;log('Gripped '+a.o.id+' at '+names[loc]+'.',false,true);draw()}
- if(event==='detach'){a.o.z=loc;draw();log('Released '+a.o.id+' at '+names[loc]+'.')}
+ if(event==='attach'){a.o.z=-1;log('Gripped '+a.o.id+' at '+place113(loc)+'.',false,true);draw()}
+ if(event==='detach'){a.o.z=loc;draw();log('Released '+a.o.id+' at '+place113(loc)+'.')}
  a.i++;a.time=0;a.point=point;a.opening=opening
  if(a.i<a.seq.length){gripStage=a.seq[a.i][0];render();return}
  armTask=null;gripStage='Standby'
@@ -1842,6 +1952,7 @@ function frame(t){
  refresh(t);requestAnimationFrame(frame)
 }
 function send(raw){
+ if(raw.trim().toLowerCase()==='run route'&&design.project?.follow){runLinked112();return}
  const s=raw.toLowerCase().trim().replace(/[.!?,。！？，]+$/,'')
  if(!s)return
  log(raw,true)
@@ -1861,6 +1972,7 @@ function send(raw){
  if(phase==='obscured'){
  if(/recheck|another angle/.test(s)){blind=false;pan=.22;phase=job.kind==='delivery'?'approach':'visit';log('Camera shifted. Checking the tray again.');arrive()}
  else log('View blocked. Recheck or cancel.');return}
+ if(navigationText113(s))return
  const parsed=parseText(s),zones=parsed.zones
  if(job&&zones.length===1&&s===names[zones[0]].toLowerCase()){stationAction(zones[0]);return}
  if(/(?:^|[^a-z0-9])[a-z][a-z0-9]{0,4}[0-9](?![a-z0-9])/.test(parsed.rest)){log('Unknown ID. Check the crate and station names.');return}
@@ -1903,7 +2015,7 @@ $('stop').onclick=()=>send(paused?'Resume':'Pause')
 $('play').onclick=()=>{$('view').value=mode;resetCam();dispatch()}
 $('go').onclick=dispatch
 $('itemPick').onchange=destMenus
-function delivery98(){const id=$('itemPick').value,to=$('dropPick').value;return id&&to?'Move '+id+' to '+names[+to]:''}
+function delivery98(){const id=$('itemPick').value,to=$('dropPick').value;return id===empty113&&to!==''?'Go to '+place113(+to):id&&to?'Move '+id+' to '+names[+to]:''}
 function setup96(){
  const nav=$('lab').querySelector('nav .row'),bar=$('lab').querySelector('article .bar')
  const panel=document.createElement('dialog')
@@ -1925,7 +2037,7 @@ function setup96(){
  bar.innerHTML='<div id="brief96"><small id="kicker96"></small><strong id="route96"></strong></div><div id="actions96"></div>'
  bar.append(...cached)
  const trip=$('trip'),cargo=$('itemPick'),dest=$('dropPick'),go=$('go'),read=$('routeRead')
- trip.innerHTML='<label>Crate · Pickup</label><span aria-hidden="true">→</span><label>Destination</label>'
+ trip.innerHTML='<label>Cargo</label><span aria-hidden="true">→</span><label>Destination</label>'
  trip.firstChild.append(cargo);trip.lastChild.append(dest)
  read.hidden=go.hidden=true
  bar.append(read,go)
@@ -1933,7 +2045,7 @@ function setup96(){
  $('thread').before(bar)
  $('choices').after(trip)
  const restore=document.createElement('button')
- restore.id='restore98';restore.textContent='Use delivery form'
+ restore.id='restore98';restore.textContent='Use command form'
  restore.onclick=()=>{syncSelection();$('composer').querySelector('textarea').focus()}
  trip.before(restore)
  window.addEventListener('draft98',e=>{
@@ -1969,7 +2081,7 @@ function updateComposer(){
  window.dispatchEvent(new Event('robot-update'))
 }
 window.lab={
- mobile:()=>({phase:$('state').textContent,task:$('plan').textContent,stock:items,zones:names,paused,active:active(),job:!!job,rev:revision,choices:['ask','dest','obscured'].includes(phase)?Array.from($('choices').children,b=>b.textContent).filter(s=>s!=='Cancel'):[]}),
+ mobile:()=>({phase:$('state').textContent,task:$('plan').textContent,stock:items,zones:names,places:places113(),paused,active:active(),job:!!job,rev:revision,choices:phase==='ready'&&design.project?.follow?['Run route']:['ask','dest','obscured'].includes(phase)?Array.from($('choices').children,b=>b.textContent).filter(s=>s!=='Cancel'):[]}),
  capture:()=>{if(gpu)log('Front camera · '+$('state').textContent,false,true)},
  send,
  submit98:text=>{
