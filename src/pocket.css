@@ -318,10 +318,19 @@
 #studio .cargo11{display:grid;grid-template-columns:1fr 1.2fr auto;gap:6px;margin:5px 0}
 #studio .cargo11>*{min-width:0;width:auto}
 #studio .cargo11 button{font-size:18px}
-#studio #pTop,#studio #blue94{display:none}
+#studio #blue94{display:none}
 #studio.hand #pStatus:not(.bad){background:#063f35;color:#fff;font:600 13px/1.4 system-ui}
 #studio.hand .pHead strong{font-size:16px}
 #studio.hand.itemOnly #task11{display:none}
 #studio.hand #pocket #phoneTask11 #need11{display:block;width:100%;padding:6px 10px;font:13px/1.3 system-ui;color:#15463d;background:#edf3eb;border:0;border-radius:0;text-align:center;overflow:auto;max-height:58px}
 #studio.hand #pPick span{display:none}
 @media(orientation:landscape) and (max-height:600px){#studio.hand #pocket #phoneTask11 #need11{font-size:11px;max-height:30px;padding:2px 4px}#studio.hand #pStatus:not(.bad){font-size:11px}}
+
+#studio #route111{font:14px/1.5 system-ui;margin:9px 0 4px;color:#21483e}
+#studio #route111 strong{font-weight:650;color:#095746}
+#studio #apply,#studio.hand #pocket #pBottom #pSave{overflow-wrap:anywhere}
+#studio #hint[data-preview=yes],#studio.hand #pStatus[data-preview=yes]{background:#164c72;color:white}
+#studio.hand #pocket #phoneTask11 #need11[data-preview=yes]{background:#e3f2fc;color:#14466c}
+#studio #route111 .sample111{display:inline-block;width:19px;border-bottom:3px solid #b96900;vertical-align:middle;margin-right:7px}
+#studio #route111 .green111{border-color:#00775d}
+#studio #route111 .blue111{border-color:#1667ae;border-bottom-style:dashed}

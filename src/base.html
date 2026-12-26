@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RobotLab · Scenario Designer</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RobotLab 11.1 · Scenario Designer</title>
 <style>
 *{box-sizing:border-box}body{background:#0b1015;color:#e7ecf1;margin:0;font:14px/1.45 system-ui,sans-serif;--line:#2d3741;--a:#71e4ce;--mut:#98a9bc;color-scheme:dark}header,nav,.row,form,footer,.bar{display:flex;align-items:center;gap:10px}header{height:62px;border-bottom:1px solid var(--line);padding:0 2.4%;background:#10171e}header b{font-size:17px;letter-spacing:-.5px}header svg{color:var(--a)}header span{color:#adbcc9;border-left:1px solid #455262;padding-left:16px;margin-left:7px}small,label,footer,.cam span,.cam i,.tag{font:11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1px;color:var(--mut)}.tag{color:var(--a);margin-left:auto}main{width:95.2%;max-width:1760px;margin:auto}nav{justify-content:space-between;margin:17px 0;flex-wrap:wrap}h1{font-size:clamp(20px,2vw,29px);letter-spacing:-.8px;font-weight:560;margin:0}h1 em{color:var(--mut);font-size:.62em;font-style:normal;font-weight:400;margin-left:9px}
 button,select,input{font:inherit;border:1px solid #394653;color:inherit;background:#1a242f;padding:8px 11px;border-radius:6px;min-width:0}button,select{cursor:pointer}button:hover:enabled{border-color:var(--a);color:var(--a)}button:disabled{opacity:.45;cursor:default}
@@ -277,7 +277,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <small>01 / SITE</small>
 <div class="pair"><label>Width · m<input type="number" id="sizeX" min="10" max="24" step=".2"></label><label>Length · m<input type="number" id="sizeY" min="10" max="24" step=".2"></label></div>
 <div class="row"><button id="resizeMap">Resize</button><button id="blank">New map</button></div>
-<div class="row"><select id="pattern" aria-label="Example floor"><option value="empty">Starter floor</option><option value="neighborhood">Neighborhood</option><option value="hospital">Hospital</option><option value="library">Library</option><option value="chemistry">Chemistry lab</option><option value="4">Process lab</option><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option></select><button id="loadSample">Load</button></div>
+<div class="row"><select id="pattern" aria-label="Example floor"><option value="empty">Starter floor</option><option value="neighborhood">Neighborhood</option><option value="hospital">Hospital</option><option value="library">Library</option><option value="chemistry">Chemistry lab</option><option value="two11">Two analysis docks</option><option value="4">Process lab</option><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option></select><button id="loadSample">Load</button></div>
 <small>02 / BUILD KIT</small>
 <div id="tools"></div>
 <p>Dock cards accept crates. Equipment blocks the robot’s path. Load replaces the floor. Changing the build kit keeps your layout.</p>
@@ -285,7 +285,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 </div>
 <div class="stage7"><div class="desktopBar"><div id="readout"></div><button id="blue94">Blueprint</button></div><div class="mapHolder"><canvas id="board" width="840" height="1128" aria-label="Interactive facility plan"></canvas></div><div id="hint" role="status"></div></div>
 <div class="controls">
-<div id="task11"><b id="title11"></b><p id="goal11"></p><strong id="route11"></strong><button id="change11">Edit task</button></div>
+<div id="task11"><b id="title11"></b><p id="goal11"></p><strong id="route11"></strong><div id="route111"></div><button id="change11">Edit task</button></div>
 
 <small>03 / SELECTED OBJECT</small><h3 id="selected103"></h3>
 <div class="row"><button id="rotate">Rotate ↻</button><button id="remove">Delete</button></div>
@@ -336,6 +336,9 @@ let design,draft,selected=0,editing=false,undoStack=[],dragItem=null,route=[],le
 const station=(name,x,y,d=0)=>({name,x,y,d}),ob=(kind,x,y,w,h)=>({kind,x,y,w,h})
 /*KITS10*/
 function sample(v='4'){
+ if(v==='two11'){
+  const L=floor10('chemistry');L.zones.push(station('Analysis 2',1.6,3.8,2));return L
+ }
  if(['hospital','library','chemistry','neighborhood'].includes(v))return floor10(v)
  if(v==='kit')return {"format": 7, "width": 20, "length": 14, "start": 0, "zones": [{"name": "Home", "x": -7, "y": 4, "d": 0}, {"name": "Bay 1", "x": -6, "y": -2.8, "d": 0}, {"name": "Bay 2", "x": 6, "y": -2.8, "d": 0}], "boxes": [{"kind": "wall", "x": 0, "y": -3, "w": 3.2, "h": 0.6}, {"kind": "rack", "x": -4, "y": 3, "w": 3.2, "h": 1.2}, {"kind": "tank", "x": 4, "y": 2, "w": 2, "h": 2}], "cargo": [{"id": "K1", "z": 1, "s": 1, "color": "green"}]}
  let zones=[station('Home',-3.6,5.2,2),station('Loading dock',-3.6,-5.2),station('Lab A',3.6,-5.2),station('Production',3.6,5.2,2),station('Lab B',3.6,0,1)]
@@ -964,7 +967,7 @@ function opts(node,list,index=0){
  node.value=String(index);if(node.selectedIndex<0)node.selectedIndex=0
 }
 // A diagnostic walk can cross clearance masks at high cost. Never send it to the robot.
-let route11=null,distance11=0,time11=0
+let preview111=0,route11=null,distance11=0,time11=0
 function mission11(L){
  const o=L.cargo.find(q=>q.id===L.project?.crate)||L.cargo[0]
  if(!o)return null
@@ -979,16 +982,37 @@ function update11(issue){
  $('goal11').textContent=t.goal||'Choose a crate and a destination. Keep an aisle open between them.'
  $('route11').textContent=m?.text||'Add a crate and two stations.'
  route11=null
- if(!issue&&m){
-  const B=expanded(draft),a=pos(draft.zones[draft.start]),b=pos(draft.zones[m.o.z]),c=pos(draft.zones[m.to])
-  const pickup=path(a,b,B),delivery=path(b,c,B)
-  if(pickup&&delivery)route11={pickup,delivery,total:(lengthOf(pickup)+lengthOf(delivery)).toFixed(1)}
+ const dest=preview111===selected&&selected>0&&draft.zones[selected]&&m&&selected!==m.o.z&&selected!==m.to?selected:0
+ const full=dest&&draft.cargo.filter(o=>o.z===dest).length>=3
+ const info=$('route111')
+ info.replaceChildren()
+ const row=(color,text)=>{
+  const d=document.createElement('div'),sw=document.createElement('i')
+  if(color){sw.className='sample111 '+color;d.append(sw)}
+  d.append(text);info.append(d)
  }
- const ready=route11&&!isPhone&&$('reviewNote').hidden
- $('apply').textContent=ready?'Run delivery':'Apply layout'
- const msg=issue||(route11?m.text+'  ·  '+route11.total+' m':'All stations reachable.')
- note(msg,!!issue)
- $('need11').textContent=t.goal||'Set a delivery task'
+ if(!issue&&m&&!full){
+  const B=expanded(draft),a=pos(draft.zones[draft.start]),b=pos(draft.zones[m.o.z]),c=pos(draft.zones[m.to])
+  const pickup=path(a,b,B),original=path(b,c,B),delivery=dest?path(b,pos(draft.zones[dest]),B):original
+  if(pickup&&delivery&&original){
+   const first=lengthOf(pickup),second=lengthOf(delivery)
+   route11={pickup,original,delivery,alt:dest,total:(first+second).toFixed(1)}
+   row('gold111','Pickup · '+first.toFixed(1)+' m')
+   row('green111',draft.zones[m.to].name+' · '+lengthOf(original).toFixed(1)+' m')
+   if(dest){
+    row('blue111',draft.zones[dest].name+' · '+second.toFixed(1)+' m')
+    const delta=second-lengthOf(original)
+    row('',Math.abs(delta)<.05?'Same travel distance.':Math.abs(delta).toFixed(1)+' m '+(delta<0?'shorter':'longer')+' than current route.')
+   }
+   else if(draft.zones.length>3)row('','Tap another dock to preview its route.')
+  }
+ }
+ const alt=route11?.alt,ready=route11&&!isPhone&&$('reviewNote').hidden
+ $('apply').textContent=alt?'Use destination':ready?'Run delivery':'Apply layout'
+ const msg=issue||(full?'Destination full. Free a slot or choose another dock.':route11?(alt?'Preview · '+m.o.id+' → '+draft.zones[dest].name:m.text)+'  ·  '+route11.total+' m total':'All stations reachable.')
+ note(msg,!!issue||!!full)
+ for(const k of ['hint','pStatus','need11'])$(k).dataset.preview=alt?'yes':'no'
+ $('need11').textContent=alt?'Current: '+draft.zones[m.to].name+' · '+(lengthOf(route11.original)+lengthOf(route11.pickup)).toFixed(1)+' m total':t.goal||'Set a delivery task'
  $('pStatus').title=t.goal||''
 }
 $('need11').onclick=$('change11').onclick=()=>$('files99').click()
@@ -1069,7 +1093,7 @@ function feedback(){
  const issue=result.message||err
  update11(issue)
  $('apply').disabled=!!issue||!route11
- if(!issue&&!route11)note('Free a tray slot at the destination.',true)
+ if(!issue&&!route11&&!mission11(draft))note('Free a tray slot at the destination.',true)
  plot(G,draft);paint()
 }
 function remember(){undo.push([copy(draft),selected]);if(undo.length>50)undo.shift();$('undo').disabled=false;$('toast').textContent=''}
@@ -1124,7 +1148,7 @@ function properties(){
 function loadDraft(l){
  const e=check(l,true);if(e)throw Error(e)
  if(draft)remember()
- choose('');draft=copy(l);selected=1<l.zones.length?1:0;properties()
+ choose('');preview111=0;draft=copy(l);selected=draft.cargo.find(q=>q.id===l.project?.crate)?.z??(l.zones.length>1?1:0);properties()
 }
 $('showGuide').onclick=()=>$('guide').showModal()
 $('closeGuide').onclick=()=>$('guide').close()
@@ -1146,11 +1170,11 @@ $('edit').onclick=()=>{
 }
 $('closeEdit').onclick=()=>$('studio').close()
 $('clearance').onchange=feedback
-$('undo').onclick=()=>{if(undo.length){[draft,selected]=undo.pop();properties()}}
+$('undo').onclick=()=>{if(undo.length){preview111=0;[draft,selected]=undo.pop();properties()}}
 $('loadSample').onclick=()=>loadDraft(sample($('pattern').value))
 $('remove').onclick=()=>{
  if(!selected)return
- remember()
+ preview111=0;remember()
  if(zoneIndex()){
  if(draft.project&&draft.project.to>=selected)draft.project.to=draft.project.to===selected?0:draft.project.to-1
  draft.zones.splice(selected,1);draft.cargo=draft.cargo.filter(o=>o.z!==selected);draft.cargo.forEach(o=>{if(o.z>selected)o.z--})
@@ -1254,7 +1278,7 @@ function place(p,preview){
  }
  if(err){draft=before;selected=old;note(err,true);return}
  const result=draft,id=selected;draft=before;selected=old;remember()
- draft=result;selected=id;choose('')
+ draft=result;selected=id;preview111=id;choose('')
  properties()
 }
 for(const [k,[title,art]] of Object.entries(icons)){
@@ -1342,7 +1366,7 @@ $('files99').onclick=$('mobileFiles99').onclick=()=>{
 $('cargo99').onchange=()=>{filesTouched99=true;targets99()}
 $('dest99').onchange=()=>{filesTouched99=true;status99()}
 $('close99').onclick=()=>{store99();maps99.close()}
-maps99.onclose=()=>{if(studio.open)feedback()}
+maps99.onclose=()=>{preview111=0;if(studio.open)feedback()}
 maps99.oncancel=()=>{store99()}
 maps99.onkeydown=e=>e.stopPropagation()
 function save99(blob,name){
@@ -1403,7 +1427,13 @@ $('file').onchange=async e=>{
  e.target.value=''
 }
 $('apply').onclick=()=>{
- if(check(draft))return
+ if(check(draft)||!route11)return
+ if(route11.alt){
+  remember()
+  const m=mission11(draft)
+  draft.project={title:'',goal:'',team:'',...draft.project,crate:m.o.id,to:route11.alt}
+  preview111=0;properties();return
+ }
  const routes=connections(draft),blocked=draft.zones.filter((q,i)=>!routes[i])
  if(blocked.length){feedback();return}
  if(isPhone){

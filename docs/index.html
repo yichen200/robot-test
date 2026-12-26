@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RobotLab · Scenario Designer</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RobotLab 11.1 · Scenario Designer</title>
 <style>
 *{box-sizing:border-box}body{background:#0b1015;color:#e7ecf1;margin:0;font:14px/1.45 system-ui,sans-serif;--line:#2d3741;--a:#71e4ce;--mut:#98a9bc;color-scheme:dark}header,nav,.row,form,footer,.bar{display:flex;align-items:center;gap:10px}header{height:62px;border-bottom:1px solid var(--line);padding:0 2.4%;background:#10171e}header b{font-size:17px;letter-spacing:-.5px}header svg{color:var(--a)}header span{color:#adbcc9;border-left:1px solid #455262;padding-left:16px;margin-left:7px}small,label,footer,.cam span,.cam i,.tag{font:11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1px;color:var(--mut)}.tag{color:var(--a);margin-left:auto}main{width:95.2%;max-width:1760px;margin:auto}nav{justify-content:space-between;margin:17px 0;flex-wrap:wrap}h1{font-size:clamp(20px,2vw,29px);letter-spacing:-.8px;font-weight:560;margin:0}h1 em{color:var(--mut);font-size:.62em;font-style:normal;font-weight:400;margin-left:9px}
 button,select,input{font:inherit;border:1px solid #394653;color:inherit;background:#1a242f;padding:8px 11px;border-radius:6px;min-width:0}button,select{cursor:pointer}button:hover:enabled{border-color:var(--a);color:var(--a)}button:disabled{opacity:.45;cursor:default}
@@ -578,13 +578,22 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 #studio .cargo11{display:grid;grid-template-columns:1fr 1.2fr auto;gap:6px;margin:5px 0}
 #studio .cargo11>*{min-width:0;width:auto}
 #studio .cargo11 button{font-size:18px}
-#studio #pTop,#studio #blue94{display:none}
+#studio #blue94{display:none}
 #studio.hand #pStatus:not(.bad){background:#063f35;color:#fff;font:600 13px/1.4 system-ui}
 #studio.hand .pHead strong{font-size:16px}
 #studio.hand.itemOnly #task11{display:none}
 #studio.hand #pocket #phoneTask11 #need11{display:block;width:100%;padding:6px 10px;font:13px/1.3 system-ui;color:#15463d;background:#edf3eb;border:0;border-radius:0;text-align:center;overflow:auto;max-height:58px}
 #studio.hand #pPick span{display:none}
 @media(orientation:landscape) and (max-height:600px){#studio.hand #pocket #phoneTask11 #need11{font-size:11px;max-height:30px;padding:2px 4px}#studio.hand #pStatus:not(.bad){font-size:11px}}
+
+#studio #route111{font:14px/1.5 system-ui;margin:9px 0 4px;color:#21483e}
+#studio #route111 strong{font-weight:650;color:#095746}
+#studio #apply,#studio.hand #pocket #pBottom #pSave{overflow-wrap:anywhere}
+#studio #hint[data-preview=yes],#studio.hand #pStatus[data-preview=yes]{background:#164c72;color:white}
+#studio.hand #pocket #phoneTask11 #need11[data-preview=yes]{background:#e3f2fc;color:#14466c}
+#studio #route111 .sample111{display:inline-block;width:19px;border-bottom:3px solid #b96900;vertical-align:middle;margin-right:7px}
+#studio #route111 .green111{border-color:#00775d}
+#studio #route111 .blue111{border-color:#1667ae;border-bottom-style:dashed}
 </style>
 <dialog id="studio"><div id="reviewNote" hidden style="background:#ffe6b0;padding:10px;text-align:center">Phone layout · Review the floor, then Apply &amp; reset or Discard.</div><dialog id="maps99" aria-labelledby="mapHeading99">
 <div class="title99"><h2 id="mapHeading99">Scenario &amp; files</h2><button class="x95" id="close99" aria-label="Close map files">×</button></div>
@@ -603,7 +612,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <div class="pHead"><button id="pClose" aria-label="Close layout studio" title="Close layout studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div><strong>Scenario Designer</strong><small id="pSize"></small></div><button id="pMap">Size</button></div>
 <div id="world">
 <canvas id="island" aria-label="Isometric layout editor"></canvas>
-<div id="pView"><button id="pZoom" aria-label="Zoom">1×</button><button id="fit93" aria-label="Fit floor">Fit</button><button id="pNight" aria-label="Toggle lighting" title="Toggle lighting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18M12 3v18M15 5v14M18 7v10"/></svg></button></div>
+<div id="pView"><button id="pTop">Top view</button><button id="pZoom" aria-label="Zoom">1×</button><button id="fit93" aria-label="Fit floor">Fit</button><button id="pNight" aria-label="Toggle lighting" title="Toggle lighting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18M12 3v18M15 5v14M18 7v10"/></svg></button></div>
 <div id="pRail"><button id="pRotate" aria-label="Rotate" title="Rotate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button><button id="pDelete" aria-label="Delete" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></svg></button><button id="pUndo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L2 10l6 6M3 10h11q7 0 7 9"/></svg></button></div>
 <button id="pPick"></button>
 </div>
@@ -617,7 +626,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <small>01 / SITE</small>
 <div class="pair"><label>Width · m<input type="number" id="sizeX" min="10" max="24" step=".2"></label><label>Length · m<input type="number" id="sizeY" min="10" max="24" step=".2"></label></div>
 <div class="row"><button id="resizeMap">Resize</button><button id="blank">New map</button></div>
-<div class="row"><select id="pattern" aria-label="Example floor"><option value="empty">Starter floor</option><option value="neighborhood">Neighborhood</option><option value="hospital">Hospital</option><option value="library">Library</option><option value="chemistry">Chemistry lab</option><option value="4">Process lab</option><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option></select><button id="loadSample">Load</button></div>
+<div class="row"><select id="pattern" aria-label="Example floor"><option value="empty">Starter floor</option><option value="neighborhood">Neighborhood</option><option value="hospital">Hospital</option><option value="library">Library</option><option value="chemistry">Chemistry lab</option><option value="two11">Two analysis docks</option><option value="4">Process lab</option><option value="detour">Detour challenge</option><option value="kit">Build kit · K1</option></select><button id="loadSample">Load</button></div>
 <small>02 / BUILD KIT</small>
 <div id="tools"></div>
 <p>Dock cards accept crates. Equipment blocks the robot’s path. Load replaces the floor. Changing the build kit keeps your layout.</p>
@@ -625,7 +634,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 </div>
 <div class="stage7"><div class="desktopBar"><div id="readout"></div><button id="blue94">Blueprint</button></div><div class="mapHolder"><canvas id="board" width="840" height="1128" aria-label="Interactive facility plan"></canvas></div><div id="hint" role="status"></div></div>
 <div class="controls">
-<div id="task11"><b id="title11"></b><p id="goal11"></p><strong id="route11"></strong><button id="change11">Edit task</button></div>
+<div id="task11"><b id="title11"></b><p id="goal11"></p><strong id="route11"></strong><div id="route111"></div><button id="change11">Edit task</button></div>
 
 <small>03 / SELECTED OBJECT</small><h3 id="selected103"></h3>
 <div class="row"><button id="rotate">Rotate ↻</button><button id="remove">Delete</button></div>
@@ -833,6 +842,9 @@ function parts10(k,x,y,w,h,turn=0){
 function tint10(c,k){return '#'+[0,2,4].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('')}
 
 function sample(v='4'){
+ if(v==='two11'){
+  const L=floor10('chemistry');L.zones.push(station('Analysis 2',1.6,3.8,2));return L
+ }
  if(['hospital','library','chemistry','neighborhood'].includes(v))return floor10(v)
  if(v==='kit')return {"format": 7, "width": 20, "length": 14, "start": 0, "zones": [{"name": "Home", "x": -7, "y": 4, "d": 0}, {"name": "Bay 1", "x": -6, "y": -2.8, "d": 0}, {"name": "Bay 2", "x": 6, "y": -2.8, "d": 0}], "boxes": [{"kind": "wall", "x": 0, "y": -3, "w": 3.2, "h": 0.6}, {"kind": "rack", "x": -4, "y": 3, "w": 3.2, "h": 1.2}, {"kind": "tank", "x": 4, "y": 2, "w": 2, "h": 2}], "cargo": [{"id": "K1", "z": 1, "s": 1, "color": "green"}]}
  let zones=[station('Home',-3.6,5.2,2),station('Loading dock',-3.6,-5.2),station('Lab A',3.6,-5.2),station('Production',3.6,5.2,2),station('Lab B',3.6,0,1)]
@@ -1461,7 +1473,7 @@ function opts(node,list,index=0){
  node.value=String(index);if(node.selectedIndex<0)node.selectedIndex=0
 }
 // A diagnostic walk can cross clearance masks at high cost. Never send it to the robot.
-let route11=null,distance11=0,time11=0
+let preview111=0,route11=null,distance11=0,time11=0
 function mission11(L){
  const o=L.cargo.find(q=>q.id===L.project?.crate)||L.cargo[0]
  if(!o)return null
@@ -1476,16 +1488,37 @@ function update11(issue){
  $('goal11').textContent=t.goal||'Choose a crate and a destination. Keep an aisle open between them.'
  $('route11').textContent=m?.text||'Add a crate and two stations.'
  route11=null
- if(!issue&&m){
-  const B=expanded(draft),a=pos(draft.zones[draft.start]),b=pos(draft.zones[m.o.z]),c=pos(draft.zones[m.to])
-  const pickup=path(a,b,B),delivery=path(b,c,B)
-  if(pickup&&delivery)route11={pickup,delivery,total:(lengthOf(pickup)+lengthOf(delivery)).toFixed(1)}
+ const dest=preview111===selected&&selected>0&&draft.zones[selected]&&m&&selected!==m.o.z&&selected!==m.to?selected:0
+ const full=dest&&draft.cargo.filter(o=>o.z===dest).length>=3
+ const info=$('route111')
+ info.replaceChildren()
+ const row=(color,text)=>{
+  const d=document.createElement('div'),sw=document.createElement('i')
+  if(color){sw.className='sample111 '+color;d.append(sw)}
+  d.append(text);info.append(d)
  }
- const ready=route11&&!isPhone&&$('reviewNote').hidden
- $('apply').textContent=ready?'Run delivery':'Apply layout'
- const msg=issue||(route11?m.text+'  ·  '+route11.total+' m':'All stations reachable.')
- note(msg,!!issue)
- $('need11').textContent=t.goal||'Set a delivery task'
+ if(!issue&&m&&!full){
+  const B=expanded(draft),a=pos(draft.zones[draft.start]),b=pos(draft.zones[m.o.z]),c=pos(draft.zones[m.to])
+  const pickup=path(a,b,B),original=path(b,c,B),delivery=dest?path(b,pos(draft.zones[dest]),B):original
+  if(pickup&&delivery&&original){
+   const first=lengthOf(pickup),second=lengthOf(delivery)
+   route11={pickup,original,delivery,alt:dest,total:(first+second).toFixed(1)}
+   row('gold111','Pickup · '+first.toFixed(1)+' m')
+   row('green111',draft.zones[m.to].name+' · '+lengthOf(original).toFixed(1)+' m')
+   if(dest){
+    row('blue111',draft.zones[dest].name+' · '+second.toFixed(1)+' m')
+    const delta=second-lengthOf(original)
+    row('',Math.abs(delta)<.05?'Same travel distance.':Math.abs(delta).toFixed(1)+' m '+(delta<0?'shorter':'longer')+' than current route.')
+   }
+   else if(draft.zones.length>3)row('','Tap another dock to preview its route.')
+  }
+ }
+ const alt=route11?.alt,ready=route11&&!isPhone&&$('reviewNote').hidden
+ $('apply').textContent=alt?'Use destination':ready?'Run delivery':'Apply layout'
+ const msg=issue||(full?'Destination full. Free a slot or choose another dock.':route11?(alt?'Preview · '+m.o.id+' → '+draft.zones[dest].name:m.text)+'  ·  '+route11.total+' m total':'All stations reachable.')
+ note(msg,!!issue||!!full)
+ for(const k of ['hint','pStatus','need11'])$(k).dataset.preview=alt?'yes':'no'
+ $('need11').textContent=alt?'Current: '+draft.zones[m.to].name+' · '+(lengthOf(route11.original)+lengthOf(route11.pickup)).toFixed(1)+' m total':t.goal||'Set a delivery task'
  $('pStatus').title=t.goal||''
 }
 $('need11').onclick=$('change11').onclick=()=>$('files99').click()
@@ -1566,7 +1599,7 @@ function feedback(){
  const issue=result.message||err
  update11(issue)
  $('apply').disabled=!!issue||!route11
- if(!issue&&!route11)note('Free a tray slot at the destination.',true)
+ if(!issue&&!route11&&!mission11(draft))note('Free a tray slot at the destination.',true)
  plot(G,draft);paint()
 }
 function remember(){undo.push([copy(draft),selected]);if(undo.length>50)undo.shift();$('undo').disabled=false;$('toast').textContent=''}
@@ -1621,7 +1654,7 @@ function properties(){
 function loadDraft(l){
  const e=check(l,true);if(e)throw Error(e)
  if(draft)remember()
- choose('');draft=copy(l);selected=1<l.zones.length?1:0;properties()
+ choose('');preview111=0;draft=copy(l);selected=draft.cargo.find(q=>q.id===l.project?.crate)?.z??(l.zones.length>1?1:0);properties()
 }
 $('showGuide').onclick=()=>$('guide').showModal()
 $('closeGuide').onclick=()=>$('guide').close()
@@ -1643,11 +1676,11 @@ $('edit').onclick=()=>{
 }
 $('closeEdit').onclick=()=>$('studio').close()
 $('clearance').onchange=feedback
-$('undo').onclick=()=>{if(undo.length){[draft,selected]=undo.pop();properties()}}
+$('undo').onclick=()=>{if(undo.length){preview111=0;[draft,selected]=undo.pop();properties()}}
 $('loadSample').onclick=()=>loadDraft(sample($('pattern').value))
 $('remove').onclick=()=>{
  if(!selected)return
- remember()
+ preview111=0;remember()
  if(zoneIndex()){
  if(draft.project&&draft.project.to>=selected)draft.project.to=draft.project.to===selected?0:draft.project.to-1
  draft.zones.splice(selected,1);draft.cargo=draft.cargo.filter(o=>o.z!==selected);draft.cargo.forEach(o=>{if(o.z>selected)o.z--})
@@ -1751,7 +1784,7 @@ function place(p,preview){
  }
  if(err){draft=before;selected=old;note(err,true);return}
  const result=draft,id=selected;draft=before;selected=old;remember()
- draft=result;selected=id;choose('')
+ draft=result;selected=id;preview111=id;choose('')
  properties()
 }
 for(const [k,[title,art]] of Object.entries(icons)){
@@ -1839,7 +1872,7 @@ $('files99').onclick=$('mobileFiles99').onclick=()=>{
 $('cargo99').onchange=()=>{filesTouched99=true;targets99()}
 $('dest99').onchange=()=>{filesTouched99=true;status99()}
 $('close99').onclick=()=>{store99();maps99.close()}
-maps99.onclose=()=>{if(studio.open)feedback()}
+maps99.onclose=()=>{preview111=0;if(studio.open)feedback()}
 maps99.oncancel=()=>{store99()}
 maps99.onkeydown=e=>e.stopPropagation()
 function save99(blob,name){
@@ -1900,7 +1933,13 @@ $('file').onchange=async e=>{
  e.target.value=''
 }
 $('apply').onclick=()=>{
- if(check(draft))return
+ if(check(draft)||!route11)return
+ if(route11.alt){
+  remember()
+  const m=mission11(draft)
+  draft.project={title:'',goal:'',team:'',...draft.project,crate:m.o.id,to:route11.alt}
+  preview111=0;properties();return
+ }
  const routes=connections(draft),blocked=draft.zones.filter((q,i)=>!routes[i])
  if(blocked.length){feedback();return}
  if(isPhone){
@@ -2456,7 +2495,7 @@ $('dropPick').onchange=syncSelection
 $('itemPick').onchange=()=>{destMenus();syncSelection()}
 // The floor uses metres. Both projection and touch picking use this transform.
 const studio=$('studio'),island=$('island')
-let flat=true,night=false,zoomMap=1,panX=0,panY=0,patternTab='all',gesture=null,layoutRev=0,awaiting=false
+let flat=false,night=false,zoomMap=1,panX=0,panY=0,patternTab='all',gesture=null,layoutRev=0,awaiting=false
 let projectMap,unprojectMap,hotspots=[]
 let grainTile
 function grain(g){
@@ -2590,7 +2629,8 @@ function paint(){
  $('pPick').replaceChildren(title,metric,action)
  $('pUndo').disabled=!undo.length;$('pDelete').disabled=!selected
  $('pSave').disabled=awaiting||$('apply').disabled
- $('pSave').textContent=awaiting?'In review':isPhone?'Send layout':$('apply').textContent
+ $('pTop').textContent=flat?'3D view':'Top view'
+ $('pSave').textContent=awaiting?'In review':route11?.alt?'Use destination':isPhone?'Send layout':$('apply').textContent
  $('pZoom').textContent=(+zoomMap.toFixed(1))+'×'
  for(const b of $('cards').children)b.classList.toggle('chosen',tool===b.dataset.piece)
 }
@@ -2657,7 +2697,7 @@ island.onpointerdown=e=>{
   else if(inside(p))place(p,false);else note('Tap inside the floor.',true)
   paint();return
  }
- if(hit>=0&&!preview){selected=hit;properties()}
+ if(hit>=0&&!preview){selected=hit;preview111=hit;properties()}
  gesture={id:e.pointerId,p,screen:uv(e),start:pos(current()),x:panX,y:panY,move:hit>=0&&!preview}
  paint()
 }
@@ -2711,7 +2751,7 @@ function startStudio(l){
  lock95(false)
  const mobile=isPhone||innerWidth<=910||side93()
  switch94(mobile);studio.classList.toggle('hand',mobile);studio.classList.remove('preview','sheet','mapOnly','itemOnly')
- fingers93.clear();pinch93=null; $('pocket').inert=false;awaiting=false;gesture=null;zoomMap=1;panX=panY=0;flat=true;patternTab='all'
+ fingers93.clear();pinch93=null; $('pocket').inert=false;awaiting=false;gesture=null;zoomMap=1;panX=panY=0;flat=false;patternTab='all'
  patternTab=Object.keys(kits).find(key=>key!=='all'&&l.boxes.some(o=>isAsset(o.kind)&&kits[key].includes(o.kind)))||'all';draft=null;undo=[];$('toast').textContent='';loadDraft(l)
  studio.showModal()
  shelf();paint()
@@ -2724,6 +2764,7 @@ $('pTools').onclick=()=>sheet('allTools')
 $('pPick').onclick=()=>{if(tool){choose('');feedback()}else sheet('itemOnly')}
 
 $('pSave').onclick=()=>$('apply').click()
+$('pTop').onclick=()=>{flat=!flat;fit93()}
 $('pZoom').onclick=()=>{zoomMap=zoomMap<2?2:zoomMap<4?4:1;panX=panY=0;paint()
  if(zoomMap>1){
   const hit=hotspots.find(o=>o.i===selected)
@@ -2733,7 +2774,7 @@ $('pNight').onclick=()=>{night=!night;$('world').classList.toggle('dark',night);
 for(let k of ['Rotate','Delete','Undo'])$('p'+k).onclick=()=>{choose('');$(k==='Delete'?'remove':k.toLowerCase()).click()}
 $('kit10').onchange=e=>{patternTab=e.target.value;choose('');shelf();feedback()}
 $('loadSample').addEventListener('click',()=>{
- patternTab=Object.hasOwn(kits,$('pattern').value)?$('pattern').value:'all';shelf();paint()
+ patternTab=$('pattern').value==='two11'?'chemistry':Object.hasOwn(kits,$('pattern').value)?$('pattern').value:'all';shelf();paint()
 })
 new ResizeObserver(paint).observe(island)
 studio.addEventListener('click',e=>{if(e.target===studio&&studio.classList.contains('sheet'))sheet()})
@@ -2862,11 +2903,28 @@ function renderFloor101(island,w,h,ratio,flat,night,zoomMap,panX,panY,selected,h
  if((out&&!out.plain)||(!out&&route11&&!pull?.on&&!gesture?.move)){
   const routePreview=out?out.r:route11
   g.lineCap='round'
-  for(const [leg,tone] of [[routePreview.pickup,'#c57706'],[routePreview.delivery,'#007a62']]){
+  g.save()
+  const alt=!out&&routePreview.alt
+  if(alt){
+   const pts=routePreview.original.map(p=>P(...p))
+   line(pts,'#ffffffdd',7);line(pts,'#00775d',4.5)
+  }
+  for(const [leg,tone] of [[routePreview.pickup,'#bd6600'],[routePreview.delivery,alt?'#1264b0':'#007a62']]){
    const points=leg.map(p=>P(...p))
-   if(points.length>1){line(points,'#ffffffdf',7);line(points,tone,4)}
+   if(points.length>1){
+    if(alt&&leg===routePreview.delivery)g.setLineDash([8,8])
+    line(points,'#ffffffdf',7)
+    line(points,tone,4);g.setLineDash([])
+    for(let j=1;j<points.length;j++){
+     const [a,b]=points[j-1],[u,v]=points[j]
+     if(Math.hypot(u-a,v-b)<36)continue
+     g.save();g.translate((a+u)/2,(b+v)/2);g.rotate(Math.atan2(v-b,u-a))
+     line([[-4,-5],[3,0],[-4,5]],'white',5);line([[-4,-5],[3,0],[-4,5]],tone,2.5);g.restore()
+    }
+   }
    for(const [a,b] of points){g.fillStyle=tone;g.beginPath();g.arc(a,b,4,0,pi*2);g.fill()}
   }
+  g.restore()
  }
  // Draw rear footprints first. The center of a long wall can lie in front of its nearer neighbour.
  const behind=(a,b)=>{
@@ -2920,20 +2978,23 @@ function renderFloor101(island,w,h,ratio,flat,night,zoomMap,panX,panY,selected,h
  if(!out)warningOverlay103(g,P,wide?8:10)
  if(out?.plain)return
  const occupied=[]
+ const reserved=!out&&route11?[...route11.pickup,...route11.original,...route11.delivery].map(p=>P(...p)):[]
  for(const obj of all.filter(o=>o.q.name).sort((a,b)=>(b.i===selected)-(a.i===selected))){
   const [cx,cy]=P(obj.x,obj.y)
   if(cx<0||cy<0||cx>w||cy>h)continue
   const [x,y]=P(obj.x,obj.y,obj.i?(flat?1.4:3.2):1.1),name=obj.q.name
   const text=obj.i?name+(draft.cargo.some(o=>o.z===obj.i)?' · '+draft.cargo.filter(o=>o.z===obj.i).map(o=>o.id).join('/'):''):name
-  g.font=out?'600 15px Arial':'600 11px system-ui'
+  g.font=out?'600 15px Arial':desk94()?'600 13px system-ui':'600 11px system-ui'
   const len=Math.min(out?214:desk94()?158:112,g.measureText(text).width+20)
   let u,v
   const outward=cx<w/2?-1:1
   const spots=flat&&obj.i?[[cx,cy+(cy<h/2?-1:1)*(obj.h*scale/2+14)],[cx,cy+(cy<h/2?1:-1)*(obj.h*scale/2+14)],[cx,cy]]:!obj.i&&(out||desk94())?[[cx-62,cy-27],[cx+60,cy-24],[cx,cy-35]]:!obj.i?[[cx-39,cy-21],[cx+39,cy-21],[cx,cy-21]]:wide&&scale<16?[[cx+outward*(len/2+18),cy-6],[x,y-9],[cx,cy+18]]:[[x,y-11],[cx,cy+20],[cx+outward*(len/2+17),cy]]
-  for(let delta of (out?[0,-34,34,-68,68,102,-102]:[0,-23,23,-46,46])){
+  for(let delta of (out?[0,-34,34,-68,68,102,-102]:[0,-23,23,-46,46,-69,69,0,-23,23,-46,46]).entries()){
+   const [attempt,shift]=delta;delta=shift
    for(const [a,b] of spots){
     const left=wide&&b+delta<182?77:1,right=wide?76:1
     const X=Math.max(left+len/2,Math.min(w-right-len/2,a)),Y=b+delta
+    if(attempt<7&&reserved.some(([px,py])=>Math.abs(px-X)<len/2+6&&Math.abs(py-Y)<15))continue
     if(X+len/2>w-right+1||Y<(out?19:wide?11:desk94()?53:69)||Y>h-(out?19:wide?11:desk94()?14:61)||occupied.some(([p,q,n])=>Math.abs(p-X)<(len+n)/2+3&&Math.abs(q-Y)<(out?32:22)))continue
     u=X;v=Y;break
    }
@@ -2942,8 +3003,8 @@ function renderFloor101(island,w,h,ratio,flat,night,zoomMap,panX,panY,selected,h
   if(u===undefined)continue
   occupied.push([u,v,len])
   if(Math.hypot(cx-u,cy-v)>23){line([[cx,cy],[u,v]],'#fff9',2.4);line([[cx,cy],[u,v]],'#203640',1)}
-  g.fillStyle=!out&&unreachable103.has(obj.i)?'#b21029':obj.i===selected?'#005842':'#102631f2';g.beginPath();g.roundRect(u-len/2,v-(out?14:9),len,out?28:18,out?6:3);g.fill()
-  label(g,text,u,v,'#fff9e8',out?15:11,len-9);hotspots.push({i:obj.i,x:obj.x,y:obj.y,uv:[u,v],len})
+  g.fillStyle=!out&&unreachable103.has(obj.i)?'#b21029':!out&&route11?.alt===obj.i?'#125898':obj.i===selected?'#005842':'#102631f2';g.beginPath();g.roundRect(u-len/2,v-(out?14:9),len,out?28:18,out?6:3);g.fill()
+  label(g,text,u,v,'#fff9e8',out?15:desk94()?13:11,len-9);hotspots.push({i:obj.i,x:obj.x,y:obj.y,uv:[u,v],len})
  }
 }
 function image101(t,r,kind){

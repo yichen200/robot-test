@@ -1,4 +1,4 @@
-# RobotLab 11.0 | Scenario Designer
+# RobotLab 11.1 | Scenario Designer
 
 ## A single floor and one delivery
 
@@ -9,13 +9,17 @@ Open docs/index.html in a WebGL 2 browser. The editor opens directly on the chem
 3. Predict the path, then choose Run delivery. Observe pickup, movement and release. The mission thread reports simulated travel and time. For a close-up choose Arm detail.
 4. Reopen Menu → Edit layout. Suppose staff need to extend a work area. Move the partition to the left so the west aisle narrows. Does the robot use the other end? Record the new distance and explain the difference. A red mark indicates an access or layout problem. Undo restores the previous edit.
 
+## Compare destinations
+
+Select Two analysis docks and press Load. The isometric editor shows one floor. Top view changes only the camera. Select Analysis 2 on the floor or tap its label. Orange leads to the pickup, green shows the assigned delivery, and dashed blue previews the other delivery. The overall distances include pickup. Select the original dock to leave preview mode. Use destination confirms a new choice without starting the robot. Run delivery starts the simulation. On a paired phone choose Send layout, wait for approval and tap Move. Save after confirmation to export the new assignment. The same example is in examples/Two-Analysis.json.
+
 ## Design your own map
 
 Use New map for a blank floor or select an example and press Load. Place two stations, then drag a crate onto one of them. Equipment is solid. Choose an object and edit its name and size. On a phone tap Edit. Advanced contains coordinates and clearance. Edit task or tap the phone task text to set a need, a crate and a destination. Map files (Settings → Map files on phones) saves a starting layout as JSON or exports a PNG. The exported isometric picture depicts the same single floor. Only a structurally valid map can be saved. Blocked drafts can be saved as JSON but cannot run. Use examples/chemistry.json to restore the demonstration.
 
 ## Option A | GitHub Pages
 
-Publish docs/index.html as v11.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
+Publish docs/index.html as v11-1.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
 
 ## Option B | Classroom LAN
 
