@@ -223,7 +223,8 @@
 #menu96 .body96 div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #menu96 label{display:grid;gap:5px;font:600 13px system-ui}
 #menu96 button,#menu96 select{font:500 14px system-ui;height:41px;width:100%;color:#173f36;background:#f6f9f6;border:1px solid #c9d8d2;border-radius:6px}
-#menu96 #quit96{width:38px;font-size:24px}
+#menu96 #quit96{display:grid;place-items:center;padding:0;width:40px;height:40px;flex:none;line-height:1}
+#menu96 #quit96 svg{display:block;pointer-events:none}
 #lab nav #toggle96{background:#fff;border:1px solid #c9d8d2;color:#173f36;font-weight:600}
 #lab nav .row{width:auto}
 #lab nav #openChat{position:static}

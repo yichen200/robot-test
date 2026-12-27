@@ -1,4 +1,4 @@
-# RobotLab 11.7.1 | Scenario Designer
+# RobotLab 11.7.2 | Scenario Designer
 
 ## Save a layout
 

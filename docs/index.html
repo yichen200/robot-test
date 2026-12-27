@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RobotLab 11.7.1 · Scenario Designer</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RobotLab 11.7.2 · Scenario Designer</title>
 <style>
 *{box-sizing:border-box}body{background:#0b1015;color:#e7ecf1;margin:0;font:14px/1.45 system-ui,sans-serif;--line:#2d3741;--a:#71e4ce;--mut:#98a9bc;color-scheme:dark}header,nav,.row,form,footer,.bar{display:flex;align-items:center;gap:10px}header{height:62px;border-bottom:1px solid var(--line);padding:0 2.4%;background:#10171e}header b{font-size:17px;letter-spacing:-.5px}header svg{color:var(--a)}header span{color:#adbcc9;border-left:1px solid #455262;padding-left:16px;margin-left:7px}small,label,footer,.cam span,.cam i,.tag{font:11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1px;color:var(--mut)}.tag{color:var(--a);margin-left:auto}main{width:95.2%;max-width:1760px;margin:auto}nav{justify-content:space-between;margin:17px 0;flex-wrap:wrap}h1{font-size:clamp(20px,2vw,29px);letter-spacing:-.8px;font-weight:560;margin:0}h1 em{color:var(--mut);font-size:.62em;font-style:normal;font-weight:400;margin-left:9px}
 button,select,input{font:inherit;border:1px solid #394653;color:inherit;background:#1a242f;padding:8px 11px;border-radius:6px;min-width:0}button,select{cursor:pointer}button:hover:enabled{border-color:var(--a);color:var(--a)}button:disabled{opacity:.45;cursor:default}
@@ -483,7 +483,8 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 #menu96 .body96 div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #menu96 label{display:grid;gap:5px;font:600 13px system-ui}
 #menu96 button,#menu96 select{font:500 14px system-ui;height:41px;width:100%;color:#173f36;background:#f6f9f6;border:1px solid #c9d8d2;border-radius:6px}
-#menu96 #quit96{width:38px;font-size:24px}
+#menu96 #quit96{display:grid;place-items:center;padding:0;width:40px;height:40px;flex:none;line-height:1}
+#menu96 #quit96 svg{display:block;pointer-events:none}
 #lab nav #toggle96{background:#fff;border:1px solid #c9d8d2;color:#173f36;font-weight:600}
 #lab nav .row{width:auto}
 #lab nav #openChat{position:static}
@@ -2805,7 +2806,7 @@ function setup96(){
  const panel=document.createElement('dialog')
  panel.id='menu96'
  panel.setAttribute('aria-labelledby','settingsTitle')
- panel.innerHTML=`<div class="title95"><h2 id="settingsTitle">Simulation settings</h2><button id="quit96" class="x95" aria-label="Close settings">×</button></div>
+ panel.innerHTML=`<div class="title95"><h2 id="settingsTitle">Simulation settings</h2><button id="quit96" class="x95" aria-label="Close settings"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5L15 15M15 5L5 15"/></svg></button></div>
  <div class="body96">
  <section><h3>View &amp; speed</h3><div class="viewFields"><label>Camera view</label><label>Simulation speed</label></div>
  <p>Changes take effect immediately.</p></section>
