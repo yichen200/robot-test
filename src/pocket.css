@@ -344,3 +344,49 @@
 #studio #saved114 button{background:transparent;border:0;color:white;white-space:nowrap;padding:6px;text-decoration:underline;font-size:13px}
 #studio #saved114 #dismiss114{font-size:22px;text-decoration:none}
 #studio #saved114 [hidden]{display:none}
+#lab nav .row button:not(#openChat){display:inline-flex;align-items:center;gap:7px;justify-content:center;white-space:nowrap;font:600 14px/1.2 system-ui;min-height:36px;border-radius:7px}
+#lab nav h1 em{max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lab nav button svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#lab nav :is(#toggle96,#pair):hover{background:#e6efeb}
+#toggle96 span:last-child{display:none}
+#menu96{width:min(430px,95vw);color-scheme:light}
+#menu96 .title95{z-index:2}
+#menu96 .body96{display:block;padding:0 20px}
+#menu96 section{display:block;margin:0;padding:16px 0;border-bottom:1px solid #dce5e0;min-height:0}
+#menu96 section:last-child{border:none}
+#menu96 h3{margin:0 0 10px;font:650 16px system-ui;color:#123f35}
+#menu96 .viewFields{grid-template-columns:1.35fr 1fr}
+#menu96 label{min-width:0;color:#486159}
+#menu96 select{min-width:0;padding:0 8px;background:white}
+#menu96 p{margin:7px 0 0;font:13px/1.5 system-ui;color:#52635e}
+#menu96 [hidden]{display:none!important}
+#menu96 #confirm117{grid-template-columns:1fr}
+#menu96 #reset{background:#933c2b;color:white}
+#menu96 #load117{background:#00523f;color:white;margin-top:10px}
+#menu96 #showGuide{background:none;border:0;text-decoration:underline;height:30px}
+#menu96 #reset117{color:#85372a;background:white}
+@media(max-width:910px){#toggle96 span:first-of-type{display:none}#toggle96 span:last-child{display:inline}#lab nav .row button:not(#openChat){font-size:13px}}
+@media(max-width:580px){
+#lab nav{display:grid;grid-template-columns:1fr auto;gap:3px;padding:4px 0 6px}
+#lab nav .row{display:contents}
+#lab nav #openChat{grid-column:2;grid-row:1;justify-self:end;min-height:33px;padding:5px 12px}
+#lab nav .row button:not(#openChat){min-height:39px;gap:4px;font-size:12px;padding:5px 3px}
+#lab nav{grid-template-columns:repeat(3,1fr)}
+#lab nav h1{grid-column:1/3;grid-row:1;align-self:center;margin:0}
+#lab nav #openChat{grid-column:3}
+#lab nav button svg{width:14px;height:14px}
+}
+@media(max-width:365px){#lab nav button svg{display:none}#menu96 .viewFields{grid-template-columns:1fr}}
+
+/* Keep the layout action legible in both the toolbar and the menu. */
+#lab nav #edit, #menu96 #edit {
+  background: #00523f;
+  border-color: #00523f;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
+:is(#lab nav, #menu96) #edit:is(:hover, :active, :focus-visible):enabled {
+  background: #003529;
+  border-color: #003529;
+  color: #fff;
+}

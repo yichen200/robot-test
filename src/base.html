@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RobotLab 11.6 · Scenario Designer</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RobotLab 11.7.1 · Scenario Designer</title>
 <style>
 *{box-sizing:border-box}body{background:#0b1015;color:#e7ecf1;margin:0;font:14px/1.45 system-ui,sans-serif;--line:#2d3741;--a:#71e4ce;--mut:#98a9bc;color-scheme:dark}header,nav,.row,form,footer,.bar{display:flex;align-items:center;gap:10px}header{height:62px;border-bottom:1px solid var(--line);padding:0 2.4%;background:#10171e}header b{font-size:17px;letter-spacing:-.5px}header svg{color:var(--a)}header span{color:#adbcc9;border-left:1px solid #455262;padding-left:16px;margin-left:7px}small,label,footer,.cam span,.cam i,.tag{font:11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1px;color:var(--mut)}.tag{color:var(--a);margin-left:auto}main{width:95.2%;max-width:1760px;margin:auto}nav{justify-content:space-between;margin:17px 0;flex-wrap:wrap}h1{font-size:clamp(20px,2vw,29px);letter-spacing:-.8px;font-weight:560;margin:0}h1 em{color:var(--mut);font-size:.62em;font-style:normal;font-weight:400;margin-left:9px}
 button,select,input{font:inherit;border:1px solid #394653;color:inherit;background:#1a242f;padding:8px 11px;border-radius:6px;min-width:0}button,select{cursor:pointer}button:hover:enabled{border-color:var(--a);color:var(--a)}button:disabled{opacity:.45;cursor:default}
@@ -309,7 +309,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <div id="phases"></div><div id="plan"></div><div id="trip"><select id="itemPick" aria-label="Cargo"></select> → <select id="dropPick" aria-label="Destination"></select><button id="go" class="accent">Dispatch</button><span id="routeRead"></span></div><div id="stations"></div></article>
 <aside id="missions"><div class="bar"><b>Mission control</b><div class="row"><button id="stop">Pause</button><button class="x95" id="hideChat" title="Close mission control" aria-label="Close mission control">×</button></div></div><div id="thread"></div><div id="feed" hidden></div><div class="compose"><div id="choices"></div><div id="composer"></div></div></aside></section>
 <footer><span>SIMULATED VIEWS &nbsp; / &nbsp; Drag to orbit · Scroll to zoom · Double-click to reset</span><span id="tele"></span></footer>
-</main><dialog id="guide"><div class="title95"><h2>Student guide</h2><button class="x95" id="closeGuide" title="Close Student guide" aria-label="Close Student guide">×</button></div><p>General view shows five synchronized views. Select a camera to enlarge it. Use General view to return. Choose No cargo for navigation, or type Go to Home. Select a crate and destination to fill the command. Edit it or type a different command. Send or Enter runs the command. Open Menu to pair a phone, edit the layout or switch scenarios. For a close-up of the gripper choose Arm detail.</p><p>Select Hospital, Library or Chemistry lab in the build kit. Dock cards are robot stops. Other equipment occupies floor space. Drop a crate on a dock. Choose a floor and press Load to replace the layout, or choose New map to start from scratch. Use Map files to download the editable JSON and a PNG for your presentation. On a phone, open Settings → Map files. To replay a project, open its JSON and choose Apply &amp; reset.</p><p>In Edit layout, set width and length to 10–24 m in 0.2 m steps. New map starts a blank floor with one parking space. Resize keeps your pieces. Drag two stations onto the grid and a crate onto a tray. Move Parking to set the home base. Add walls, racks and tanks. Use R to rotate and Delete to remove a selected piece. Undo restores the previous edit. All stops must be reachable.</p><p>Edit layout → choose Starter floor or Detour challenge → Load. Drag stops and barriers. Edit names, directions and cargo slots. Preview a path, then Apply &amp; reset. Choose a crate and destination, then press Send. Export JSON before leaving to keep the initial plan. Names and IDs are used in chat, e.g. Move S1 to Clean lab.</p><p>Each station holds three crates. A white ring marks the start. Arrows point toward the trays. The teal line shows the current path, and gold shows the planned delivery. Try moving Wall 1 and recording the new distance.</p><p>Commands use keywords and station names. The simulation uses fixed obstacles and scripted grasping. It does not control physical equipment.</p></dialog>
+</main><dialog id="guide"><div class="title95"><h2>Student guide</h2><button class="x95" id="closeGuide" title="Close Student guide" aria-label="Close Student guide">×</button></div><p>General view shows five synchronized views. Select a camera to enlarge it. Use General view to return. Choose No cargo for navigation, or type Go to Home. Select a crate and destination to fill the command. Edit it or type a different command. Send or Enter runs the command. Select Edit layout to build a map or Pair phone to use your phone as a controller. Open Simulation settings to change cameras, adjust speed or switch scenarios. For a close-up of the gripper choose Arm detail.</p><p>Select Hospital, Library or Chemistry lab in the build kit. Dock cards are robot stops. Other equipment occupies floor space. Drop a crate on a dock. Choose a floor and press Load to replace the layout, or choose New map to start from scratch. Use Map files to download the editable JSON and a PNG for your presentation. On a phone, open Settings → Map files. To replay a project, open its JSON and choose Apply &amp; reset.</p><p>In Edit layout, set width and length to 10–24 m in 0.2 m steps. New map starts a blank floor with one parking space. Resize keeps your pieces. Drag two stations onto the grid and a crate onto a tray. Move Parking to set the home base. Add walls, racks and tanks. Use R to rotate and Delete to remove a selected piece. Undo restores the previous edit. All stops must be reachable.</p><p>Edit layout → choose Starter floor or Detour challenge → Load. Drag stops and barriers. Edit names, directions and cargo slots. Preview a path, then Apply &amp; reset. Choose a crate and destination, then press Send. Export JSON before leaving to keep the initial plan. Names and IDs are used in chat, e.g. Move S1 to Clean lab.</p><p>Each station holds three crates. A white ring marks the start. Arrows point toward the trays. The teal line shows the current path, and gold shows the planned delivery. Try moving Wall 1 and recording the new distance.</p><p>Commands use keywords and station names. The simulation uses fixed obstacles and scripted grasping. It does not control physical equipment.</p></dialog>
 <dialog id="pairBox"><div class="title95"><h2>Pair a phone</h2><button class="x95" id="dismiss" title="Close Pair a phone" aria-label="Close Pair a phone">×</button></div><p id="notice" role="status"></p><canvas id="qr" hidden></canvas><div class="row"><button id="create" class="accent">New code</button><button id="copy" hidden>Copy link</button><button id="allow" hidden class="accent">Approve phone</button><button id="end" hidden>End session</button></div><p>Only approve your student's device. Keep this tab visible during the task. Only simulator images are shared.</p></dialog>
 <script>
 'use strict';
@@ -1749,6 +1749,7 @@ function reset(){
  travel=turn=armTask=null;hand=rest.slice();gap=opened;wheel=0;gripStage='Standby';resetCam()
  angle=0;pan=0
  if($('count').value!=='custom')design=sample($('count').value)
+ $('lab').querySelector('nav h1 em').textContent=design.project?.title||$('count').selectedOptions[0]?.textContent||'Simulator'
  W=design.width/2;H=design.length/2;blind=!!design.blind;names.splice(0,names.length,...design.zones.map(q=>q.name))
  xy.splice(0,xy.length,...design.zones.map(pos))
  headings.splice(0,headings.length,...design.zones.map(q=>q.d*pi/2))
@@ -2089,7 +2090,7 @@ function send(raw){
  if(to!=null){job={kind:'visit',to};start();return}
  log('Choose a crate and destination, or type Move ID to station.')
 }
-$('reset').onclick=$('count').onchange=reset
+
 $('stop').onclick=()=>send(paused?'Resume':'Pause')
 
 $('play').onclick=()=>{$('view').value=mode;resetCam();dispatch()}
@@ -2100,17 +2101,57 @@ function setup96(){
  const nav=$('lab').querySelector('nav .row'),bar=$('lab').querySelector('article .bar')
  const panel=document.createElement('dialog')
  panel.id='menu96'
- panel.innerHTML='<div class="title95"><h2>Menu</h2><button id="quit96" class="x95" aria-label="Close menu">×</button></div><div class="body96"><div id="tools96"></div><label>Scenario</label><label>Camera view</label><label>Playback speed</label><div id="other96"></div></div>'
+ panel.setAttribute('aria-labelledby','settingsTitle')
+ panel.innerHTML=`<div class="title95"><h2 id="settingsTitle">Simulation settings</h2><button id="quit96" class="x95" aria-label="Close settings">×</button></div>
+ <div class="body96">
+ <section><h3>View &amp; speed</h3><div class="viewFields"><label>Camera view</label><label>Simulation speed</label></div>
+ <p>Changes take effect immediately.</p></section>
+ <section><h3>Switch scenario</h3><label aria-label="Scenario"></label><p id="loadHint"></p><button id="load117" hidden>Load scenario</button></section>
+ <section id="resetArea"><button id="reset117">Reset simulation</button><div id="confirm117" hidden><p>Return the robot and cargo to their starting positions and clear mission history? Your layout stays in place.</p><div id="resetActions"><button id="keep117">Cancel</button></div></div></section>
+ <section id="help117"></section></div>`
  document.body.append(panel)
- for(const id of ['edit','pair'])$('tools96').append($(id))
- for(const id of ['reset','showGuide'])$('other96').append($(id))
- panel.querySelectorAll('label').forEach((l,i)=>l.append($(['count','view','speed'][i])))
+ $('reset').textContent='Confirm reset';$('resetActions').append($('reset'))
+ $('showGuide').textContent='Student guide';$('help117').append($('showGuide'))
+ panel.querySelectorAll('label').forEach((l,i)=>l.append($(['view','speed','count'][i])))
  const menu=document.createElement('button')
- menu.id='toggle96';menu.innerHTML='☰ &nbsp; Menu';menu.onclick=()=>panel.showModal()
- nav.append(menu)
- $('quit96').onclick=()=>panel.close()
- panel.addEventListener('click',e=>{if(e.target.closest('#tools96 button,#other96 button'))panel.close()},true)
- panel.addEventListener('change',()=>panel.close())
+ menu.id='toggle96';menu.innerHTML='<span>Simulation settings</span><span>Settings</span>'
+ menu.setAttribute('aria-haspopup','dialog')
+ $('edit').textContent='Edit layout'
+ $('edit').title='Open Scenario Designer to build, save or import a map'
+ $('pair').title='Scan a QR code to control the robot from your phone'
+ nav.append($('edit'),$('pair'),menu)
+ const icons={edit:'M4 4h7v7H4z M15 4h5v7h-5z M4 15h7v5H4z M15 17.5h6 M18 14.5v6',pair:'M8 2.5h8q2 0 2 2v15q0 2-2 2H8q-2 0-2-2v-15q0-2 2-2z M11 18.5h2',toggle96:'M3 7h4 M11 7h10 M3 17h10 M17 17h4 M11 7a2 2 0 1 0-4 0a2 2 0 1 0 4 0 M17 17a2 2 0 1 0-4 0a2 2 0 1 0 4 0'}
+ for(const [id,path] of Object.entries(icons)){
+  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true')
+  icon.innerHTML='<path d="'+path+'"/>'
+  $(id).prepend(icon)
+ }
+ const count=$('count')
+ let original=count.value
+ function showLoad(){
+  const pending=count.value!==original&&!count.disabled
+  $('load117').hidden=!pending
+  $('loadHint').textContent=count.disabled?'Finish or cancel the current mission to switch scenarios.':pending?'Loading replaces the current layout and clears mission history.':'Choose another scenario to load a new layout.'
+  if(pending)confirmReset(false)
+ }
+ function confirmReset(show){
+  $('confirm117').hidden=!show;$('reset117').hidden=show
+  if(show)$('keep117').focus()
+ }
+ menu.onclick=()=>{
+  original=count.value;confirmReset(false);showLoad();panel.showModal()
+ }
+ function dismiss(){count.value=original;panel.close()}
+ $('quit96').onclick=dismiss
+ panel.oncancel=()=>{count.value=original}
+ count.onchange=showLoad
+ $('load117').onclick=()=>{if(!count.disabled&&count.value!==original){original=count.value;panel.close();reset()}}
+ $('reset117').onclick=()=>{count.value=original;showLoad();confirmReset(true)}
+ $('keep117').onclick=()=>{confirmReset(false);$('reset117').focus()}
+ $('reset').onclick=()=>{dismiss();reset()}
+ $('showGuide').onclick=()=>{dismiss();$('guide').showModal()}
+ $('view').addEventListener('change',dismiss)
  $('play').hidden=true
  bar.id='task96'
  const cached=['state','full','play'].map(id=>$(id))

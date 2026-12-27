@@ -1,4 +1,4 @@
-# RobotLab 11.6 | Scenario Designer
+# RobotLab 11.7.1 | Scenario Designer
 
 ## Save a layout
 
@@ -23,7 +23,7 @@ Open docs/index.html in a WebGL 2 browser. The editor opens directly on the chem
 1. Read the task. The analyst needs a sealed mock sample after the intake team checks its ID. The operator decides when the box is ready.
 2. Find Home, Intake and Analysis on the 24 × 22 m floor. Six double-sided benches form two cross aisles and a central passage. The robot must leave clearance around the partition and equipment. Orange connects the start to pickup and green connects pickup to delivery.
 3. Predict the path, then choose Run delivery. Observe pickup, movement and release. The mission thread reports simulated travel and time. For a close-up choose Arm detail.
-4. Reopen Menu → Edit layout. Suppose a team needs more work space. Extend Bench C eastward by increasing its width from 5.8 m to 7.0 m and changing its X position from −4.4 to −3.8 m. Can the robot still use the central passage? Record the new distance and explain the difference. A red mark indicates an access or layout problem. Undo restores the previous edit.
+4. Reopen Edit layout. Suppose a team needs more work space. Extend Bench C eastward by increasing its width from 5.8 m to 7.0 m and changing its X position from −4.4 to −3.8 m. Can the robot still use the central passage? Record the new distance and explain the difference. A red mark indicates an access or layout problem. Undo restores the previous edit.
 
 ## Compare destinations
 
@@ -35,7 +35,7 @@ Use New map for a blank floor or select an example and press Load. Place two sta
 
 ## Option A | GitHub Pages
 
-Publish docs/index.html as v11.6.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
+Publish docs/index.html as v11.7.html in the existing Pages publishing folder. Open the resulting HTTPS URL on the computer. Do not publish the source ZIP or personal credentials. The page uses PeerJS Cloud for signaling and Google STUN for direct WebRTC connectivity only when pairing. It does not use a paid TURN relay. The provider sees connection metadata. Some networks prevent a direct connection. If pairing fails, use option B on a trusted network that allows communication between devices.
 
 ## Option B | Classroom LAN
 
@@ -46,7 +46,7 @@ Publish docs/index.html as v11.6.html in the existing Pages publishing folder. O
 
 ## Pair and run
 
-- On the computer, close the starting editor with × and select Menu → Pair phone. Scan the QR with the phone camera and open the link in a browser within two minutes. Alternatively use Copy link on HTTPS. Do not post the invitation publicly.
+- On the computer, close the starting editor with × and select Pair phone. Scan the QR with the phone camera and open the link in a browser within two minutes. Alternatively use Copy link on HTTPS. Do not post the invitation publicly.
 - Check that both devices show the same confirmation code before clicking Approve phone. Do not approve unexpected requests.
 - Select S1 and Analysis on the phone and tap Move. Alternatively type Move S1 to Analysis. The computer shows five synchronized views. Select Arm detail for the close-up.
 - On the phone, watch status changes and scroll through the received images. Snapshot requests a new simulated front camera still. Pause and Resume control motion. Cancel requests a return where supported. Edit layout is available between missions.

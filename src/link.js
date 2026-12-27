@@ -13,7 +13,7 @@ function end(text){
  const p=peer;peer=null;link=null;approved=false
  p?.destroy()
  if(remote){$('phoneDesign').disabled=true;if($('studio').open)window.mobileStudio.message(text);$('pad').disabled=true;$('retry').hidden=false}
- else{$('qr').hidden=true;$('allow').hidden=true;$('copy').hidden=true;$('create').hidden=false;$('end').hidden=true;$('pair').textContent='Pair phone'}
+ else{$('qr').hidden=true;$('allow').hidden=true;$('copy').hidden=true;$('create').hidden=false;$('end').hidden=true;$('pair').lastChild.textContent='Pair phone'}
  notify(text)
 }
 // Classroom LAN mode uses only the computer running lan.mjs.
@@ -126,7 +126,7 @@ function host(){
  $('allow').onclick=()=>{
   if(!link?.open)return end('The phone disconnected.')
   approved=true;clearTimeout(timeout);last=Date.now()
-  $('allow').hidden=true;$('pair').textContent='Phone linked'
+  $('allow').hidden=true;$('pair').lastChild.textContent='Phone linked'
   notify('One phone connected. End this session before handing control to another student.')
   push({type:'ready'});status();dialog.close()
  }
