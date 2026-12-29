@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RobotLab 11.7.2 · Scenario Designer</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RobotLab 11.8 · Scenario Designer</title>
 <style>
 *{box-sizing:border-box}body{background:#0b1015;color:#e7ecf1;margin:0;font:14px/1.45 system-ui,sans-serif;--line:#2d3741;--a:#71e4ce;--mut:#98a9bc;color-scheme:dark}header,nav,.row,form,footer,.bar{display:flex;align-items:center;gap:10px}header{height:62px;border-bottom:1px solid var(--line);padding:0 2.4%;background:#10171e}header b{font-size:17px;letter-spacing:-.5px}header svg{color:var(--a)}header span{color:#adbcc9;border-left:1px solid #455262;padding-left:16px;margin-left:7px}small,label,footer,.cam span,.cam i,.tag{font:11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1px;color:var(--mut)}.tag{color:var(--a);margin-left:auto}main{width:95.2%;max-width:1760px;margin:auto}nav{justify-content:space-between;margin:17px 0;flex-wrap:wrap}h1{font-size:clamp(20px,2vw,29px);letter-spacing:-.8px;font-weight:560;margin:0}h1 em{color:var(--mut);font-size:.62em;font-style:normal;font-weight:400;margin-left:9px}
 button,select,input{font:inherit;border:1px solid #394653;color:inherit;background:#1a242f;padding:8px 11px;border-radius:6px;min-width:0}button,select{cursor:pointer}button:hover:enabled{border-color:var(--a);color:var(--a)}button:disabled{opacity:.45;cursor:default}
@@ -309,7 +309,7 @@ details p{max-width:82ch;font-size:15px}#routeRead:empty{display:none}
 <div id="phases"></div><div id="plan"></div><div id="trip"><select id="itemPick" aria-label="Cargo"></select> → <select id="dropPick" aria-label="Destination"></select><button id="go" class="accent">Dispatch</button><span id="routeRead"></span></div><div id="stations"></div></article>
 <aside id="missions"><div class="bar"><b>Mission control</b><div class="row"><button id="stop">Pause</button><button class="x95" id="hideChat" title="Close mission control" aria-label="Close mission control">×</button></div></div><div id="thread"></div><div id="feed" hidden></div><div class="compose"><div id="choices"></div><div id="composer"></div></div></aside></section>
 <footer><span>SIMULATED VIEWS &nbsp; / &nbsp; Drag to orbit · Scroll to zoom · Double-click to reset</span><span id="tele"></span></footer>
-</main><dialog id="guide"><div class="title95"><h2>Student guide</h2><button class="x95" id="closeGuide" title="Close Student guide" aria-label="Close Student guide">×</button></div><p>General view shows five synchronized views. Select a camera to enlarge it. Use General view to return. Choose No cargo for navigation, or type Go to Home. Select a crate and destination to fill the command. Edit it or type a different command. Send or Enter runs the command. Select Edit layout to build a map or Pair phone to use your phone as a controller. Open Simulation settings to change cameras, adjust speed or switch scenarios. For a close-up of the gripper choose Arm detail.</p><p>Select Hospital, Library or Chemistry lab in the build kit. Dock cards are robot stops. Other equipment occupies floor space. Drop a crate on a dock. Choose a floor and press Load to replace the layout, or choose New map to start from scratch. Use Map files to download the editable JSON and a PNG for your presentation. On a phone, open Settings → Map files. To replay a project, open its JSON and choose Apply &amp; reset.</p><p>In Edit layout, set width and length to 10–24 m in 0.2 m steps. New map starts a blank floor with one parking space. Resize keeps your pieces. Drag two stations onto the grid and a crate onto a tray. Move Parking to set the home base. Add walls, racks and tanks. Use R to rotate and Delete to remove a selected piece. Undo restores the previous edit. All stops must be reachable.</p><p>Edit layout → choose Starter floor or Detour challenge → Load. Drag stops and barriers. Edit names, directions and cargo slots. Preview a path, then Apply &amp; reset. Choose a crate and destination, then press Send. Export JSON before leaving to keep the initial plan. Names and IDs are used in chat, e.g. Move S1 to Clean lab.</p><p>Each station holds three crates. A white ring marks the start. Arrows point toward the trays. The teal line shows the current path, and gold shows the planned delivery. Try moving Wall 1 and recording the new distance.</p><p>Commands use keywords and station names. The simulation uses fixed obstacles and scripted grasping. It does not control physical equipment.</p></dialog>
+</main><dialog id="guide"><div class="title95"><h2>Student guide</h2><button class="x95" id="closeGuide" title="Close Student guide" aria-label="Close Student guide">×</button></div><p>On small screens, tap equipment on the map to see its name. Use Commands to send a task, 3D to follow the robot, or Camera to select a view. Pair phone is in Settings on small screens. General view shows five synchronized views. Select a camera to enlarge it. Use General view to return. Choose No cargo for navigation, or type Go to Home. Select a crate and destination to fill the command. Edit it or type a different command. Send or Enter runs the command. Select Edit layout to build a map or Pair phone to use your phone as a controller. Open Simulation settings to change cameras, adjust speed or switch scenarios. For a close-up of the gripper choose Arm detail.</p><p>Select Hospital, Library or Chemistry lab in the build kit. Dock cards are robot stops. Other equipment occupies floor space. Drop a crate on a dock. Choose a floor and press Load to replace the layout, or choose New map to start from scratch. Use Map files to download the editable JSON and a PNG for your presentation. On a phone, open Settings → Map files. To replay a project, open its JSON and choose Apply &amp; reset.</p><p>In Edit layout, set width and length to 10–24 m in 0.2 m steps. New map starts a blank floor with one parking space. Resize keeps your pieces. Drag two stations onto the grid and a crate onto a tray. Move Parking to set the home base. Add walls, racks and tanks. Use R to rotate and Delete to remove a selected piece. Undo restores the previous edit. All stops must be reachable.</p><p>Edit layout → choose Starter floor or Detour challenge → Load. Drag stops and barriers. Edit names, directions and cargo slots. Preview a path, then Apply &amp; reset. Choose a crate and destination, then press Send. Export JSON before leaving to keep the initial plan. Names and IDs are used in chat, e.g. Move S1 to Clean lab.</p><p>Each station holds three crates. A white ring marks the start. Arrows point toward the trays. The teal line shows the current path, and gold shows the planned delivery. Try moving Wall 1 and recording the new distance.</p><p>Commands use keywords and station names. The simulation uses fixed obstacles and scripted grasping. It does not control physical equipment.</p></dialog>
 <dialog id="pairBox"><div class="title95"><h2>Pair a phone</h2><button class="x95" id="dismiss" title="Close Pair a phone" aria-label="Close Pair a phone">×</button></div><p id="notice" role="status"></p><canvas id="qr" hidden></canvas><div class="row"><button id="create" class="accent">New code</button><button id="copy" hidden>Copy link</button><button id="allow" hidden class="accent">Approve phone</button><button id="end" hidden>End session</button></div><p>Only approve your student's device. Keep this tab visible during the task. Only simulator images are shared.</p></dialog>
 <script>
 'use strict';
@@ -1545,7 +1545,7 @@ $('apply').onclick=()=>{
  design=copy(draft)
  if(!design.cargo.length&&design.project)Object.assign(design.project,{crate:'',to:0,follow:0})
  if(task)design.project={title:'',goal:'',team:'',...design.project,crate:task.o.id,to:task.to}
- mode='general';$('view').value=mode;$('count').value='custom';$('studio').close();reset();if(run){if(task?.follow)runLinked112();else dispatch()}
+ mode=compact118.matches?'top':'general';$('view').value=mode;$('count').value='custom';$('studio').close();reset();if(run){if(task?.follow)runLinked112();else dispatch()}
 }
 // Project the same crate centers the 3D renderer uses, including a moving gripper.
 function drawLabels(){
@@ -1602,9 +1602,15 @@ function drawLabels(){
   return {i,name:q.name,ax,ay,bx,by,cx:(ax+bx)/2,cy:(ay+by)/2,
    w:Math.min(Math.ceil(g.measureText(q.name).width)+20,W*.45),color:i?'#fffef3':'#87d9ff'}
  })
- for(const o of design.boxes.filter(o=>o.name)){
+ targets118=[]
+ for(const o of design.boxes.filter(o=>o.name||compact118.matches)){
+  const label118=o.name||furniture[o.kind]?.[0]||o.kind
   const [ax,ay]=project([o.x-o.w/2,o.y-o.h/2]),[bx,by]=project([o.x+o.w/2,o.y+o.h/2])
-  sites.push({i:-1,name:o.name,ax,ay,bx,by,cx:(ax+bx)/2,cy:(ay+by)/2,w:Math.min(g.measureText(o.name).width+18,W*.4),color:'#cee3ed'})
+  if(compact118.matches){
+   targets118.push({o,ax,ay,bx,by,cx:(ax+bx)/2,cy:(ay+by)/2})
+   if(o!==detail118&&o.name!==place113(job?.kind==='visit'?job.to:loc))continue
+  }
+  sites.push({i:-1,name:label118,ax,ay,bx,by,cx:(ax+bx)/2,cy:(ay+by)/2,w:Math.min(g.measureText(label118).width+18,W*.4),color:'#cee3ed'})
  }
  layer.setAttribute('aria-label',sites.map(s=>s.name).join(', ')+'. '+layer.getAttribute('aria-label'))
  const blockers=sites.map(s=>[s.ax,s.ay,s.bx,s.by])
@@ -1659,6 +1665,8 @@ function drawLabels(){
 
 function refresh(t){
  if(!gpu||!dirty)return
+ if(compact118.matches&&$('view').value!==mode)$('view').value=mode
+ if(compact118.matches&&$('dock118').dataset.view!==mode)sync118()
  $('stage').classList.toggle('over',mode==='general')
  $('general').hidden=mode!=='general'
  $('backView').hidden=mode==='general'
@@ -1745,6 +1753,7 @@ function render(){
 }
 let initialCommand='',revision=0
 function reset(){
+ detail118=null
  revision++
  travel=turn=armTask=null;hand=rest.slice();gap=opened;wheel=0;gripStage='Standby';resetCam()
  angle=0;pan=0
@@ -2097,6 +2106,56 @@ $('play').onclick=()=>{$('view').value=mode;resetCam();dispatch()}
 $('go').onclick=dispatch
 $('itemPick').onchange=destMenus
 function delivery98(){const id=$('itemPick').value,to=$('dropPick').value;return id===empty113&&to!==''?'Go to '+place113(+to):id&&to?'Move '+id+' to '+names[+to]:''}
+const compact118=matchMedia('(max-width:910px)')
+let detail118=null,targets118=[]
+function setup118(){
+ const dock=document.createElement('div')
+ dock.id='dock118'
+ dock.innerHTML=`<button data-mode="top">Map</button><button data-mode="auto">3D</button><label id="lens118"><span>Camera</span><select aria-label="Choose a camera" id="camera118"><option disabled value="">Camera</option><option value="front">Front</option><option value="left">Left</option><option value="right">Right</option><option value="rear">Rear</option><option value="arm">Arm detail</option><option value="chase">Follow</option><option value="multi">Four cameras</option><option value="general">General view</option></select></label>`
+ $('lab').append(dock)
+ const status=document.createElement('div')
+ status.id='state118'
+ status.innerHTML='<div><b id="title118"></b><small id="hint118"></small></div><button id="pause118">Pause</button>'
+ $('stage').before(status)
+ $('pause118').onclick=()=>$('stop').click()
+ function change(v){mode=v;$('view').value=v;resetCam();sync118()}
+ dock.querySelectorAll('button').forEach(b=>b.onclick=()=>change(b.dataset.mode))
+ $('camera118').onchange=e=>change(e.target.value)
+ const nav=$('lab').querySelector('nav .row')
+ function adapt(){
+  if(compact118.matches){
+   dock.append($('openChat'));$('help117').prepend($('pair'))
+   change('top')
+  }else{
+   nav.prepend($('openChat'));$('toggle96').before($('pair'))
+   $('missions').classList.remove('chatOpen');$('lab').classList.remove('chatClosed')
+   change('general')
+  }
+ }
+ compact118.addEventListener('change',adapt);adapt()
+ $('pair').addEventListener('click',()=>{if($('menu96').open)$('quit96').click()},true)
+ canvas.addEventListener('click',e=>{
+  if(!compact118.matches||mode!=='top')return
+  const b=canvas.getBoundingClientRect(),X=e.clientX-b.left,Y=e.clientY-b.top
+  const picked=targets118.filter(q=>X>=q.ax-6&&X<=q.bx+6&&Y>=q.ay-6&&Y<=q.by+6).sort((a,b)=>Math.hypot(a.cx-X,a.cy-Y)-Math.hypot(b.cx-X,b.cy-Y))[0]
+  detail118=picked?.o===detail118?null:picked?.o||null;dirty=true
+ })
+}
+function sync118(){
+ if(!design||!compact118.matches||!$('dock118'))return
+ $('dock118').dataset.view=mode
+ const cam=$('camera118'),lens=$('lens118')
+ cam.value=['top','auto'].includes(mode)?'':mode
+ lens.firstChild.textContent=({multi:'Four views',general:'All views',arm:'Arm',chase:'Follow'})[mode]||cam.selectedOptions[0]?.textContent||'Camera'
+ lens.classList.toggle('selected',!!cam.value)
+ for(const b of $('dock118').querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(mode===b.dataset.mode))
+ $('openChat').textContent=job&&!active()?'Reply':'Commands'
+ $('title118').textContent='AGV 01  ·  '+$('state').textContent
+ $('hint118').textContent=job?$('plan').textContent:'At '+place113(loc)+(mode==='top'?'  ·  Tap equipment to see its name':'')
+ $('pause118').hidden=!active()
+ $('pause118').textContent=paused?'Resume':'Pause'
+}
+
 function setup96(){
  const nav=$('lab').querySelector('nav .row'),bar=$('lab').querySelector('article .bar')
  const panel=document.createElement('dialog')
@@ -2151,7 +2210,7 @@ function setup96(){
  $('keep117').onclick=()=>{confirmReset(false);$('reset117').focus()}
  $('reset').onclick=()=>{dismiss();reset()}
  $('showGuide').onclick=()=>{dismiss();$('guide').showModal()}
- $('view').addEventListener('change',dismiss)
+ $('view').addEventListener('change',()=>{dismiss();sync118()})
  $('play').hidden=true
  bar.id='task96'
  const cached=['state','full','play'].map(id=>$(id))
@@ -2198,7 +2257,7 @@ function guide96(){
  }
 }
 function updateComposer(){
- guide96()
+ guide96();sync118()
  window.dispatchEvent(new Event('robot-update'))
 }
 window.lab={
@@ -2206,8 +2265,8 @@ window.lab={
  capture:()=>{if(gpu)log('Front camera · '+$('state').textContent,false,true)},
  send,
  submit98:text=>{
-  if(!job&&text===delivery98()&&text){dispatch();return}
-  send(text)
+  if(!job&&text===delivery98()&&text)dispatch();else send(text)
+  if(compact118.matches&&active()&&!paused){document.activeElement?.blur();chatVisible(false)}
  },
  state:()=>({revision,initialCommand,job:!!job,busy:active()&&!paused,delivery:job?'':delivery98()})
 }
@@ -2222,7 +2281,7 @@ $('dropPick').onchange=syncSelection
 $('itemPick').onchange=()=>{destMenus();syncSelection()}
 /*POCKETJS*/
 if(!isPhone){
- setup96()
+ setup96();setup118()
  $('count').value='chemistry';reset()
 try{gpu=initGL()}catch(e){errorGL(e)}
 requestAnimationFrame(frame)
